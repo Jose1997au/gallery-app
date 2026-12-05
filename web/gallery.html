@@ -2010,7 +2010,7 @@ const Sauce = {
   async search(it) {
     const pic = await sauceImage(it);
     if (!pic) return { s: 'error', t: Date.now(), msg: 'This file couldn’t be read.' };
-    this.next = Date.now() + 8000;   // free accounts get 4 searches every 30 seconds
+    this.next = Date.now() + Math.max(300, +LS.get('sauceGap', 8000) || 8000);   // free accounts get 4 searches every 30 seconds
     let r;
     try { r = await Net.req({ url: `https://saucenao.com/search.php?output_type=2&numres=8&db=999&api_key=${encodeURIComponent(this.key)}`, method: 'POST', file: { field: 'file', name: 'image.jpg', type: 'image/jpeg', blob: pic } }); }
     catch (e) { this.state = 'offline'; this.until = Date.now() + 30000; return 'retry'; }
@@ -2657,7 +2657,7 @@ $('#bsort').onclick = () => {
   if (view.tab !== 'gallery') opts.unshift(['added', view.tab === 'likes' ? 'Recently liked first' : 'Recently added first']);
   openSheet(`<h3>Sort ${view.tab === 'gallery' ? 'the gallery' : view.tab === 'likes' ? 'Likes' : 'Favorites'}</h3>${opts.map(([k, l]) => `<button class="row" data-sort="${k}"><span>${l}</span>${sortOf() === k ? icon('check', 'i chk') : ''}</button>`).join('')}`, { type: 'sort' });
 };
-$('#bset').onclick = openSettings;
+$('#bset').onclick = () => openSettings();
 // one tap shuffles the grid (and so the slideshow's "As shown" order); tap again for a new order
 $('#bshuffle').onclick = () => {
   for (const it of items) it.rnd = Math.random();

@@ -1,0 +1,68 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Each GitHub build gets the next version number, so a new APK installs over the old one.
+def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+def webDir = layout.buildDirectory.dir('web').get().asFile
+
+android {
+    namespace 'io.github.jose1997au.gallery'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.jose1997au.gallery'
+        minSdk 29
+        targetSdk 35
+        versionCode run
+        versionName "2.0.${run}"
+    }
+
+    // A fixed key (kept in this private repo) so every update has the same signature and keeps your data.
+    signingConfigs {
+        release {
+            storeFile file('release.jks')
+            storeType 'PKCS12'
+            storePassword 'nightgallery'
+            keyAlias 'gallery'
+            keyPassword 'nightgallery'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += [webDir]
+        }
+    }
+}
+
+// The page lives in web/gallery.html (shared with the Termux version) and is copied in as assets/index.html.
+def copyWeb = tasks.register('copyWeb', Copy) {
+    from(rootProject.file('../web/gallery.html')) {
+        rename { 'index.html' }
+    }
+    into webDir
+}
+tasks.named('preBuild') {
+    dependsOn copyWeb
+}

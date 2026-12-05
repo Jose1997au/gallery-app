@@ -107,7 +107,7 @@ public class MainActivity extends Activity {
     final ExecutorService net = Executors.newFixedThreadPool(2);
     int pickId = -1;
     ValueCallback<Uri[]> fileCb;
-    boolean launching, locked, prompting;
+    boolean launching, locked, prompting, autoPrompt;
     long stoppedAt;
     volatile String insetsJson = "{\"top\":0,\"bottom\":0,\"left\":0,\"right\":0}";
 
@@ -163,6 +163,7 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(new Chrome());
 
         locked = prefs.getBoolean("lock", false) && canLock();
+        autoPrompt = locked;
         cover.setVisibility(locked ? View.VISIBLE : View.GONE);
         web.loadUrl(ORIGIN + "/");
     }
@@ -176,18 +177,24 @@ public class MainActivity extends Activity {
             launching = false;
             return;
         }
+        if (prompting) return;   // back from the phone's own PIN screen
         if (!locked && stoppedAt > 0 && prefs.getBoolean("lock", false) && canLock()
                 && SystemClock.elapsedRealtime() - stoppedAt >= prefs.getInt("lockAfter", 0) * 1000L) {
             locked = true;
+            autoPrompt = true;
             cover.setVisibility(View.VISIBLE);
         }
+        stoppedAt = 0;
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         web.onResume();
-        if (locked) cover.post(this::promptUnlock);
+        if (locked && autoPrompt) {   // ask once by itself; after that, tapping the screen asks again
+            autoPrompt = false;
+            cover.post(this::promptUnlock);
+        }
         event("resume", "{}");
     }
 
@@ -200,7 +207,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
-        if (!launching) stoppedAt = SystemClock.elapsedRealtime();
+        if (!launching && !prompting && !locked) stoppedAt = SystemClock.elapsedRealtime();
     }
 
     @Override
@@ -256,6 +263,7 @@ public class MainActivity extends Activity {
 
     void unlock() {
         locked = false;
+        stoppedAt = 0;
         cover.setVisibility(View.GONE);
     }
 

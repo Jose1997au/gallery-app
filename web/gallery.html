@@ -378,94 +378,6 @@ html.starry { background: var(--night); }
 .dupt[aria-pressed="true"] { border-color: var(--acc); }
 .dupt[aria-pressed="false"] img { opacity: .55; }
 .dupt[aria-pressed="false"] .keepb { display: none; }
-/* the rest screen: limits, quiet hours and breaks */
-#rest { position: fixed; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center; padding: calc(var(--top) + 18px) 22px calc(var(--bot) + 22px); overflow-y: auto; background: var(--night); color: var(--ink); text-align: center; }
-#rest[hidden] { display: none; }
-#restSky { position: fixed; inset: 0; width: 100%; height: 100%; }
-#rest .rbox { position: relative; display: flex; flex-direction: column; align-items: center; gap: 13px; width: min(100%, 380px); margin: auto; }
-#rest h2 { margin: 2px 0 0; font-size: 25px; font-weight: 720; letter-spacing: -.01em; }
-#rest p { margin: 0; color: var(--mist); line-height: 1.5; }
-.moon { position: relative; flex: none; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fffaeb, #f4e2ad 55%, #dcc07f); box-shadow: 0 0 44px 8px rgba(255, 224, 150, .26), 0 0 130px 34px rgba(255, 210, 120, .1); }
-.moon i { position: absolute; display: block; }
-.moon .crater { border-radius: 50%; background: rgba(170, 135, 70, .16); }
-.moon .crater.a { left: 16px; top: 20px; width: 18px; height: 18px; }
-.moon .crater.b { right: 18px; bottom: 18px; width: 12px; height: 12px; }
-.moon .eye { top: 47px; width: 15px; height: 7px; border-bottom: 3px solid #6b5426; border-radius: 0 0 15px 15px; transition: all .2s; }
-.moon .eye.l { left: 27px; }
-.moon .eye.r { right: 27px; }
-.moon .blush { top: 58px; width: 13px; height: 7px; border-radius: 50%; background: rgba(255, 140, 120, .42); }
-.moon .blush.l { left: 19px; }
-.moon .blush.r { right: 19px; }
-.moon .mouth { left: 46px; top: 64px; width: 12px; height: 6px; border-bottom: 2.5px solid #6b5426; border-radius: 0 0 10px 10px; }
-.moon.awake .eye { top: 43px; width: 10px; height: 11px; border: 0; border-radius: 50%; background: #6b5426; }
-.moon.awake .eye.l { left: 31px; }
-.moon.awake .eye.r { right: 31px; }
-#moonSay { min-height: 22px; font-size: 14.5px; font-style: italic; color: #f3e3b8 !important; }
-#breath { display: grid; place-items: center; width: 122px; height: 122px; border: 1px solid rgba(143, 199, 255, .38); border-radius: 50%; background: radial-gradient(circle, rgba(143, 199, 255, .3), rgba(143, 199, 255, .07) 70%); color: var(--ink); font-size: 13.5px; font-weight: 650; line-height: 1.25; transform: scale(.8); transition: transform 4s cubic-bezier(.35, 0, .25, 1); touch-action: none; -webkit-user-select: none; user-select: none; }
-#breath.in { transform: scale(1.12); }
-#breathCount { min-height: 20px; font-size: 13.5px; }
-.idea { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; padding: 14px 16px; border: 1px solid var(--gl-brd); border-radius: 18px; background: var(--gl); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); text-align: left; }
-.idea small { color: var(--mist); font-size: 12.5px; }
-.idea b { font-size: 16.5px; font-weight: 650; line-height: 1.35; }
-.idea .link { margin-top: 6px; padding: 0; border: 0; background: none; color: var(--acc); font-weight: 650; }
-.rbtns { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-.rbtns .btn { width: 100%; }
-.rbtns .btn[hidden] { display: none; }
-#restSkyText { font-size: 13px; }
-#care { position: fixed; left: 50%; bottom: calc(var(--bot) + 92px); z-index: 40; width: min(calc(100% - 32px), 380px); padding: 14px 16px; transform: translateX(-50%); border: 1px solid var(--gl-brd); border-radius: 20px; background: var(--gl); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: var(--gl-hi), 0 10px 30px rgba(0, 0, 0, .35); }
-#care[hidden] { display: none; }
-#care p { margin: 0 0 12px; line-height: 1.45; }
-#care .btns { margin: 0; }
-#care .btn[hidden] { display: none; }
-.shoot { position: fixed; left: 0; top: 0; z-index: 8; width: 54px; height: 54px; padding: 0; border: 0; background: none; }
-.shoot i { position: absolute; right: 14px; top: 26px; width: 96px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(255, 240, 200, .9)); }
-.shoot b { position: absolute; right: 10px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 12px 4px rgba(255, 230, 160, .8); }
-#bplay[hidden] { display: none; }
-/* Groups tab */
-.gsec { padding: 6px 12px 4px; }
-.gsec h2 { display: flex; align-items: baseline; gap: 8px; margin: 14px 4px 10px; font-size: 18px; font-weight: 700; }
-.gsec h2 span { color: var(--mist); font-size: 13.5px; font-weight: 500; }
-.gcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
-.gcard { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 0 0 4px; border: 0; background: none; color: var(--ink); text-align: left; font: inherit; }
-.gpic { display: grid; place-items: center; width: 100%; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--gl-brd); border-radius: 16px; background: var(--dusk2); }
-.gpic img { width: 100%; height: 100%; object-fit: cover; }
-.gpic .i { width: 30px; height: 30px; color: var(--mist); }
-.gcard b { overflow: hidden; font-size: 14px; font-weight: 620; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
-.gcard small { margin-top: -4px; color: var(--mist); font-size: 12.5px; }
-.gchips { display: flex; flex-wrap: wrap; gap: 8px; }
-.gchip { padding: 8px 12px; border: 1px solid var(--gl-brd); border-radius: 18px; background: var(--gl); color: var(--ink); font: inherit; font-size: 14px; }
-.gchip span { margin-left: 4px; color: var(--mist); font-size: 12.5px; }
-.gmore { margin: 10px 0 0; padding: 8px 2px; border: 0; background: none; color: var(--acc); font: inherit; font-weight: 650; }
-.gnote { margin: 18px 16px 8px; color: var(--mist); font-size: 13.5px; line-height: 1.45; }
-.ghead { display: flex; align-items: center; gap: 4px; padding: 8px 8px 0; }
-.ghead h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 19px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.ghead small { display: block; color: var(--mist); font-size: 12.5px; font-weight: 500; }
-.games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-.game { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-height: 118px; padding: 14px; border: 1px solid var(--gl-brd); border-radius: 18px; background: var(--gl); color: var(--ink); font: inherit; text-align: left; }
-.game .i { width: 26px; height: 26px; margin-bottom: 4px; color: var(--acc); }
-.game b { font-size: 16px; font-weight: 680; }
-.game small { color: var(--mist); font-size: 12.5px; line-height: 1.35; }
-.pnote { margin: 2px 0 0; color: var(--mist); line-height: 1.45; }
-.deal { display: flex; justify-content: center; gap: 10px; margin: 14px 0; perspective: 900px; }
-.pcard { position: relative; flex: 0 1 31%; aspect-ratio: 3 / 4; padding: 0; border: 0; background: none; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3, .7, .3, 1); }
-.pcard .back, .pcard .face { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; border-radius: 14px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.pcard .back { border: 1px solid rgba(255, 232, 184, .35); background: radial-gradient(circle at 30% 22%, var(--sky1), var(--night) 75%); }
-.pcard .back .i { width: 34px; height: 34px; color: #ffe8b8; }
-.pcard .face { transform: rotateY(180deg); background: #000; }
-.pcard.up { transform: rotateY(180deg); }
-.pcard.dim .face { opacity: .45; }
-.pic img, .pcard .face img, .duel img { width: 100%; height: 100%; object-fit: cover; }
-.fblur img { filter: blur(18px) saturate(.8); }
-.pic .i, .pcard .face .i, .duel .i { width: 34px; height: 34px; color: var(--mist); }
-.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 10px; }
-.duel button { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 16px; background: #000; }
-.duel .champ { border-color: var(--gold); }
-.duel .champ::after { content: ''; position: absolute; left: 8px; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.8 8.2l4.2 3.9 4-6.3 4 6.3 4.2-3.9-1.7 10.3H5.5z' fill='%23302308'/%3E%3C/svg%3E") center / 16px no-repeat; }
-.pshow { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 12px 0; text-align: center; }
-.pshow .pic { position: relative; display: grid; place-items: center; width: 64%; aspect-ratio: 3 / 4; overflow: hidden; padding: 0; border: 0; border-radius: 18px; background: #000; box-shadow: 0 0 44px rgba(255, 210, 120, .3); }
-.pshow .cr { width: 40px; height: 40px; color: var(--gold); }
-.pshow h4 { margin: 0; font-size: 19px; }
-textarea[data-set] { width: 100%; min-height: 92px; padding: 10px 12px; border: 0; border-radius: 12px; background: rgba(0, 0, 0, .25); color: var(--ink); font: inherit; font-size: 15px; resize: vertical; }
 .icons .emoji { display: grid; place-items: center; height: 46px; border-radius: 13px; background: rgba(255, 255, 255, .06); }
 .icons .emoji.on { background: color-mix(in srgb, var(--c) 20%, transparent); box-shadow: inset 0 0 0 2px var(--c); }
 .cell .ico .emo { width: 20px; height: 20px; font-size: 17px; }
@@ -568,7 +480,6 @@ textarea[data-set] { width: 100%; min-height: 92px; padding: 10px 12px; border: 
       <h1 id="ftitle">Gallery</h1>
       <button class="ib" id="badd" aria-label="Add files" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
       <button class="ib" id="bsearch" aria-label="Search names and tags"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
-      <button class="ib" id="bplay" aria-label="Play" hidden><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg></button>
       <button class="ib" id="bshuffle" aria-label="Shuffle"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
       <button class="ib" id="bslides" aria-label="Slideshow"><svg class="i" aria-hidden="true"><use href="#i-slides"/></svg></button>
       <button class="ib" id="bsort" aria-label="Sort"><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg></button>
@@ -591,7 +502,6 @@ textarea[data-set] { width: 100%; min-height: 92px; padding: 10px 12px; border: 
     <button data-tab="gallery" aria-current="page"><span class="pill"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Gallery</span></button>
     <button data-tab="likes"><span class="pill" id="plikes"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><span><span id="llikes">Likes</span> <span class="n" id="nlikes"></span></span></button>
     <button data-tab="favs"><span class="pill" id="pfavs"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span><span id="lfavs">Favorites</span> <span class="n" id="nfavs"></span></span></button>
-    <button data-tab="groups"><span class="pill"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></span><span>Groups</span></button>
   </nav>
 </div>
 
@@ -627,26 +537,6 @@ textarea[data-set] { width: 100%; min-height: 92px; padding: 10px 12px; border: 
 </div>
 
 <div class="scrim" id="scrim" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Details"><div class="grab"></div><div id="sheetBody"></div></div></div>
-<div id="rest" hidden role="dialog" aria-modal="true" aria-labelledby="restTitle">
-  <canvas id="restSky" aria-hidden="true"></canvas>
-  <div class="rbox">
-    <button class="moon" id="moon" type="button" aria-label="Say hi to the moon"><i class="crater a"></i><i class="crater b"></i><i class="eye l"></i><i class="eye r"></i><i class="blush l"></i><i class="blush r"></i><i class="mouth"></i></button>
-    <p id="moonSay" aria-live="polite"></p>
-    <h2 id="restTitle"></h2>
-    <p id="restMsg"></p>
-    <button id="breath" type="button">Hold to breathe in</button>
-    <p id="breathCount"></p>
-    <div class="idea"><small>Something else for now</small><b id="idea"></b><button class="link" id="ideaNext" type="button">Another idea</button></div>
-    <div class="rbtns">
-      <button class="btn primary" id="restNow" type="button">Rest now</button>
-      <button class="btn ghost" id="restSnooze" type="button" hidden></button>
-      <button class="btn ghost" id="restAnyway" type="button" hidden>Open anyway</button>
-      <button class="btn ghost" id="restBack" type="button" hidden>Back to the gallery</button>
-    </div>
-    <p id="restSkyText"></p>
-  </div>
-</div>
-<div id="care" hidden role="status"><p id="careText"></p><div class="btns"><button class="btn primary" id="careYes" type="button"></button><button class="btn ghost" id="careNo" type="button"></button></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="dirInput" webkitdirectory multiple hidden>
 <input type="file" id="importInput" accept="application/json,.json" hidden>
@@ -709,7 +599,7 @@ function setInsets(i) {
 }
 function onNative(name, d) {
   if (name === 'insets') setInsets(d);
-  else if (name === 'resume') { rescan(false); Awake.refresh(); WB.check(); }
+  else if (name === 'resume') { rescan(false); Awake.refresh(); }
   else if (name === 'shared') importShared();
   else if (name === 'importing' && d && d.count) toast(d.count === 1 ? 'Adding 1 file…' : `Adding ${d.count} files…`);
 }
@@ -735,7 +625,6 @@ const DEF = {
   lock: false, lockAfter: 0, secure: false, sauceMode: 'auto', sauceMin: 80, bkPosts: true, bkKeys: false,
   likeName: 'Likes', favName: 'Favorites', likeIcon: 'heart', favIcon: 'star', likeEmoji: '', favEmoji: '', likeColor: 'rose', favColor: 'gold',
   font: 'system', gifPlay: false, viewerBg: 'black', edgeTap: false, vspeed: 1, autoNext: false, title: '', stars: false, navLabels: true, trashDays: 30, importMove: true,
-  wbLimit: 0, wbSnooze: 1, wbQuiet: false, wbFrom: 1, wbTo: 7, wbStrict: false, wbBreak: 0, wbNudge: true, wbMine: '', fun: false, autoAst: 0,
 };
 const CHOICES = {
   theme: THEMES.map(t => t.id), accent: ACCENTS, glass: ['full', 'subtle', 'off'], cols: [2, 3, 4, 5], tiles: ['square', 'round'], startTab: ['gallery', 'likes', 'favs'],
@@ -743,7 +632,6 @@ const CHOICES = {
   dtap: ['zoom', 'like'], rail: ['right', 'left'], lockAfter: [0, 60, 300], sauceMode: ['auto', 'ask'], sauceMin: [70, 80, 90],
   likeIcon: LICONS, favIcon: LICONS, likeColor: Object.keys(COLORS), favColor: Object.keys(COLORS), font: ['system', 'condensed', 'serif', 'mono', 'casual'],
   viewerBg: ['black', 'blur'], vspeed: [0.5, 0.75, 1, 1.25, 1.5, 2], trashDays: [7, 30, 90, 0],
-  wbLimit: [0, 15, 30, 45, 60, 90, 120], wbSnooze: [0, 1, 2, 3], wbFrom: [21, 22, 23, 0, 1, 2], wbTo: [5, 6, 7, 8, 9], wbBreak: [0, 15, 20, 30, 45], autoAst: [0, 30, 60, 120, 300],
 };
 function cleanSetting(k, v) {
   const d = DEF[k];
@@ -753,7 +641,6 @@ function cleanSetting(k, v) {
   if (/^(fin|ast|like|fav)Name$/.test(k)) { const t = String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 16); return t || d; }
   if (/^(fin|ast|like|fav)Emoji$/.test(k)) return String(v ?? '').trim().slice(0, 16);
   if (k === 'title') return String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 30);
-  if (k === 'wbMine') return String(v ?? '').slice(0, 600);
   return typeof v === typeof d ? v : d;
 }
 const S = {
@@ -788,7 +675,6 @@ function applySettings(k) {
   $('#bgsky').hidden = !v.stars; if (v.stars) drawBgSky();
   const night = getComputedStyle(h).getPropertyValue('--night').trim() || '#0d1226';
   if (!document.body.classList.contains('viewing')) setTheme(night);
-  $('#bplay').hidden = !S.v.fun;
   if (!k) return;
   if (['months', 'blur', 'finIcon', 'astIcon', 'finEmoji', 'astEmoji', 'astWorth', 'finName', 'astName', 'likeIcon', 'favIcon', 'likeEmoji', 'favEmoji', 'likeName', 'favName', 'gifPlay'].includes(k)) scheduleRender();
   if (['title', 'likeName', 'favName'].includes(k) && folder) setTitle();
@@ -797,9 +683,6 @@ function applySettings(k) {
   if (k === 'lock' || k === 'lockAfter') Native.fire('setLock', v.lock, v.lockAfter);
   if (k === 'awake' && V.open) Awake.set('view', v.awake);
   if (k === 'sauceMode' && v.sauceMode === 'auto') Sauce.lookAll();
-  if (/^wb(Limit|Quiet|From|To|Strict)$/.test(k)) WB.check();
-  if (k === 'fun') Fun.schedule();
-  if (k === 'autoAst') AutoA.arm();
 }
 function setTheme(c) { const m = $('meta[name="theme-color"]'); if (m) m.content = c; }
 function buzz(kind) {
@@ -878,22 +761,8 @@ const DB = (() => {
 })();
 
 /* ---------- posts tagged as involving minors are never shown ---------- */
-const NOPE = new Set([2106350895122251,3014140802894049,1643228851083877,2439365673718330,360849825365749,3006904331481476,5533885616790425,2075791512364632,2945778160622647,3473234257775629,5415990594222709,3380849147528524,445407161102555,4328927580502337,7766192328262784,2358025694774581,8752017214992759,3568168868776400,1191081584359978,8673278483459034,4768269644033466,4119320025379132,5754693301917902,536151949780230,4264068144279883,8413884500878119,1398570081858383,7520393873042927,619185359096647,1020920325331939,435464201918304,4171448135049996,8309900314162124,3060056198441447,4069116327529403,5111664439238505,8885877939310389,625481022250522,6879433010607632,1567989638197129,3038264117494615,3971338271376531,7001558622059997,7128191511795728]);
-const h53 = str => {
-  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-  for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
-  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
-};
-const hiddenTags = tags => {
-  for (const t of tags) {
-    if (NOPE.has(h53(t))) return true;
-    const parts = t.split(/[_()\-:.]+/);
-    if (parts.length > 1) for (const p of parts) if (p && NOPE.has(h53(p))) return true;
-  }
-  return false;
-};
+/* Auto-hide disabled: always return false so nothing is hidden by tags */
+const hiddenTags = tags => false;
 
 /* ---------- state ---------- */
 // While lookups work, a file stays blurred until Rule34 has been asked about it. Offline or without a key nothing can be checked, so nothing is held back.
@@ -908,7 +777,7 @@ function updateCheckbar() {
 }
 let items = [], byId = new Map(), seq = 0, folder = null, dirHandle = null;
 const meta = new Map();
-const view = { tab: 'gallery', kind: 'all', q: '', tag: null, gopen: new Set(), gscroll: 0, list: [], sort: LS.get('sort', { gallery: 'new', likes: 'added', favs: 'added' }) };
+const view = { tab: 'gallery', kind: 'all', q: '', list: [], sort: LS.get('sort', { gallery: 'new', likes: 'added', favs: 'added' }) };
 const BLANK = { like: 0, fav: 0, fin: 0, finAt: 0, ast: 0, astAt: 0 };
 const M = it => { const m = meta.get(it.key); return m ? { ...BLANK, ...m } : { ...BLANK }; };
 const points = it => { const m = M(it); return m.fin + m.ast * S.v.astWorth; };   // an assist is worth part of a finish (half by default)
@@ -1008,11 +877,10 @@ const Log = {
     }
   },
 };
-function bump(it, kind, auto) {
+function bump(it, kind) {
   const c = COUNT[kind], n = M(it)[c.key] + 1;
   setMeta(it, { [c.key]: n, [c.at]: Date.now() }); Log.add(it, kind);
-  toast(`${auto ? 'Auto ' : ''}${cName(kind)}: ${n}`, 'Undo', () => { const m = M(it); if (m[c.key] > 0) { setMeta(it, { [c.key]: m[c.key] - 1 }); Log.drop(it, kind); } });
-  if (kind === 'fin' && !auto) WB.afterFinish();
+  toast(`${cName(kind)}: ${n}`, 'Undo', () => { const m = M(it); if (m[c.key] > 0) { setMeta(it, { [c.key]: m[c.key] - 1 }); Log.drop(it, kind); } });
 }
 function countSheet(it, kind) {
   if (!it) return;
@@ -1081,84 +949,18 @@ const main = $('#main');
 let io = null, renderT = 0;
 const cmpName = (a, b) => coll.compare(a.path + '/' + a.name, b.path + '/' + b.name);
 function sortOf() {
-  const s = view.sort[view.tab] || (view.tab === 'gallery' || view.tab === 'groups' ? 'new' : 'added');
-  return s === 'added' && (view.tab === 'gallery' || view.tab === 'groups') ? 'new' : s;
+  const s = view.sort[view.tab] || (view.tab === 'gallery' ? 'new' : 'added');
+  return s === 'added' && view.tab === 'gallery' ? 'new' : s;
 }
 function matches(it, terms) {
   const c = Post.get(it), se = Sauce.get(it), tags = c && c.s === 'ok' ? c.p.tags : se && se.tags && se.tags.length ? se.tags : null;
   const hay = (it.path + '/' + it.name).toLowerCase();
   return terms.every(t => hay.includes(t) || (tags && tags.some(g => g.includes(t))));
 }
-/* ---------- Groups: characters, series and artists from each file's tags ---------- */
-function tagData(it) {
-  const c = Post.get(it); if (c && c.s === 'ok') return c.p;
-  const se = Sauce.get(it); return se && se.tags && se.tags.length ? { tags: se.tags, types: se.types || {} } : null;
-}
-const hasTag = (it, t) => { const p = tagData(it); return !!p && p.tags.includes(t); };
-const GROUPS = [['character', 'Characters'], ['copyright', 'Series'], ['artist', 'Artists']];
-function groupsData() {
-  const terms = view.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const g = { character: new Map(), copyright: new Map(), artist: new Map(), general: new Map() };
-  let untagged = 0, waiting = 0;
-  for (const it of items) {
-    if (it.hidden || (view.kind !== 'all' && it.kind !== view.kind)) continue;
-    const p = tagData(it);
-    if (!p || !p.tags.length) { if (held(it)) waiting++; else untagged++; continue; }
-    if (hiddenTags(p.tags)) continue;
-    for (const t of p.tags) {
-      const m = g[p.types[t] || 'general']; if (!m) continue;   // meta tags aren't groups
-      if (terms.length && !terms.every(x => t.includes(x))) continue;
-      let e = m.get(t); if (!e) m.set(t, e = { t, n: 0, cover: null });
-      e.n++;
-      if (!e.cover || points(it) > points(e.cover) || (points(it) === points(e.cover) && it.mtime > e.cover.mtime)) e.cover = it;
-    }
-  }
-  const sorted = m => [...m.values()].sort((a, b) => b.n - a.n || a.t.localeCompare(b.t));
-  return { character: sorted(g.character), copyright: sorted(g.copyright), artist: sorted(g.artist), general: sorted(g.general), untagged, waiting };
-}
-function renderGroups() {
-  const d = groupsData(), q = view.q.trim();
-  let h = '';
-  for (const [ty, title] of GROUPS) {
-    const l = d[ty]; if (!l.length) continue;
-    const open = view.gopen.has(ty) || q, show = open ? l : l.slice(0, 9);
-    h += `<section class="gsec"><h2>${title} <span>${l.length}</span></h2><div class="gcards">${show.map(e => {
-      const src = tileSrc(e.cover);
-      return `<button class="gcard" data-group="${esc(e.t)}"><span class="gpic" data-cover="${e.cover.id}">${src ? `<img alt="" src="${esc(src)}">` : icon('tag')}</span><b>${esc(pretty(e.t))}</b><small>${esc(plural(e.n, 'file', 'files'))}</small></button>`;
-    }).join('')}</div>${l.length > show.length ? `<button class="gmore" data-gmore="${ty}">Show all ${l.length}</button>` : ''}</section>`;
-  }
-  if (d.general.length) {
-    const open = view.gopen.has('general') || q, show = open ? d.general : d.general.slice(0, 40);
-    h += `<section class="gsec"><h2>All tags <span>${d.general.length}</span></h2><div class="gchips">${show.map(e => `<button class="gchip" data-group="${esc(e.t)}">${esc(pretty(e.t))}<span>${e.n}</span></button>`).join('')}</div>${d.general.length > show.length ? `<button class="gmore" data-gmore="general">Show all ${d.general.length}</button>` : ''}</section>`;
-  }
-  const notes = [];
-  if (d.untagged) notes.push(`${plural(d.untagged, 'file has', 'files have')} no tags, so ${d.untagged === 1 ? 'it isn’t' : 'they aren’t'} in any group. Tags come from Rule34, or from Finding sources in Settings for files that aren’t on Rule34.`);
-  if (d.waiting) notes.push(`${plural(d.waiting, 'file is', 'files are')} still being checked.`);
-  if (!h) h = q ? `<div class="empty">${icon('search', 'i glyph')}<h2>No group matches “${esc(q)}”</h2><p>Groups search looks at character, series, artist and tag names.</p></div>`
-    : `<div class="empty">${icon('tag', 'i glyph')}<h2>No groups yet</h2><p>Groups are made from each file’s Rule34 tags. Add your Rule34 key in Settings, and they fill in as files are looked up.</p></div>`;
-  main.innerHTML = h + (notes.length ? `<p class="gnote">${esc(notes.join(' '))}</p>` : '');
-  // covers that haven't been seen yet get their thumbnails now
-  for (const el of main.querySelectorAll('.gpic[data-cover]')) {
-    const it = byId.get(+el.dataset.cover); if (!it || el.querySelector('img')) continue;
-    peekThumb(it).then(() => { const src = tileSrc(it); if (src && el.isConnected && !el.querySelector('img')) el.innerHTML = `<img alt="" src="${esc(src)}">`; });
-  }
-}
-function groupTypeName(t) {
-  for (const it of items) { const p = tagData(it); if (p && p.tags.includes(t)) { const ty = p.types[t] || 'general'; return { character: 'Character', copyright: 'Series', artist: 'Artist' }[ty] || 'Tag'; } }
-  return 'Tag';
-}
-const groupHead = n => `<div class="ghead"><button class="ib" data-a="group-back" aria-label="Back to Groups">${icon('back')}</button><h2>${esc(pretty(view.tag))}<small>${esc(groupTypeName(view.tag))}, ${esc(plural(n, 'file', 'files'))}</small></h2></div>`;
-function groupBack() { view.tag = null; render(); requestAnimationFrame(() => scrollTo(0, view.gscroll)); }
-function openGroup(t) {
-  view.gscroll = scrollY; view.tag = t; render(); scrollTo(0, 0);
-  pushLayer(groupBack);
-}
-
 function currentList() {
   const terms = view.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if (view.tab === 'groups' && !view.tag) return [];
   const l = items.filter(it => !it.hidden
-    && (view.tab === 'gallery' || (view.tab === 'groups' ? hasTag(it, view.tag) : view.tab === 'likes' ? M(it).like : M(it).fav))
+    && (view.tab === 'gallery' || (view.tab === 'likes' ? M(it).like : M(it).fav))
     && (view.kind === 'all' || it.kind === view.kind)
     && (!terms.length || matches(it, terms)));
   const by = {
@@ -1206,8 +1008,7 @@ function render() {
   updateCounts();
   if (io) io.disconnect();
   Thumbs.visible.clear();
-  if (view.tab === 'groups' && !view.tag) { renderGroups(); return; }
-  if (!list.length) { main.innerHTML = (view.tag ? groupHead(0) : '') + emptyHTML(); return; }
+  if (!list.length) { main.innerHTML = emptyHTML(); return; }
   const s = sortOf(); let html = '';
   if ((s === 'new' || s === 'old') && S.v.months) {
     let cur = null, buf = [];
@@ -1218,7 +1019,7 @@ function render() {
     const label = { new: 'Newest first', old: 'Oldest first', name: 'By name', fin: 'Most points first', rand: 'Shuffled', added: view.tab === 'likes' ? 'Recently liked first' : 'Recently added first' }[s];
     html = `<section class="sec"><h2>${esc(label)}, ${esc(plural(list.length, 'file', 'files'))}</h2><div class="grid">${list.map(tileHTML).join('')}</div></section>`;
   }
-  main.innerHTML = (view.tag ? groupHead(list.length) : '') + html;
+  main.innerHTML = html;
   io = new IntersectionObserver(es => {
     for (const e of es) {
       const it = byId.get(+e.target.dataset.id); if (!it) continue;
@@ -1250,9 +1051,8 @@ function updateCounts() {
   for (const it of items) { if (it.hidden) continue; const m = meta.get(it.key); if (m) { if (m.like) l++; if (m.fav) f++; } }
   $('#nlikes').textContent = l || ''; $('#nfavs').textContent = f || '';
 }
-function setTitle() { $('#ftitle').textContent = view.tab === 'likes' ? cName('like') : view.tab === 'favs' ? cName('fav') : view.tab === 'groups' ? 'Groups' : (S.v.title || (folder ? folder.name : 'Gallery')); }
+function setTitle() { $('#ftitle').textContent = view.tab === 'likes' ? cName('like') : view.tab === 'favs' ? cName('fav') : (S.v.title || (folder ? folder.name : 'Gallery')); }
 function setTab(t) {
-  if (view.tag) { const i = Layers.indexOf(groupBack); view.tag = null; if (i > -1 && i === Layers.length - 1) popLayer(1); }
   view.tab = t;
   $$('#nav [data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   setTitle(); render(); scrollTo(0, 0);
@@ -1463,7 +1263,6 @@ function fillAll() {
   Post.want(V.cur, 0);
   for (const it of [V.list[V.i - 1], V.list[V.i + 1]]) if (it && it.kind === 'video' && !it.thumb) Thumbs.want(it);
   if (SS.on) ssSlide();
-  AutoA.arm();
 }
 function setTrack(pos, anim, dx = 0, dy = 0) {
   track.style.transition = anim && !reduced ? 'transform .26s cubic-bezier(.2, .8, .2, 1)' : 'none';
@@ -1495,7 +1294,7 @@ function closeViewerNow() {
   if (SS.on) ssStop();
   const last = V.list[V.i];
   V.open = false; vw.hidden = true; document.body.classList.remove('viewing'); setTheme(getComputedStyle(document.documentElement).getPropertyValue('--night').trim() || '#0d1226');
-  Native.fire('setImmersive', false); Awake.set('view', false); AutoA.reset();
+  Native.fire('setImmersive', false); Awake.set('view', false);
   V.slots.forEach(clearSlot);
   for (const u of V.urls.values()) URL.revokeObjectURL(u);
   V.urls.clear();
@@ -1753,7 +1552,7 @@ const SS = {
 };
 function ssConfig(c) {
   return { mode: MODES[c.mode] ? c.mode : 'play', order: c.order === 'shuffle' ? 'shuffle' : 'list', loop: c.loop !== false,
-    inc: { image: true, gif: true, video: true, ...(c.inc && typeof c.inc === 'object' ? c.inc : {}) }, per: c.per && typeof c.per === 'object' ? c.per : {}, autoAst: c.autoAst === true };
+    inc: { image: true, gif: true, video: true, ...(c.inc && typeof c.inc === 'object' ? c.inc : {}) }, per: c.per && typeof c.per === 'object' ? c.per : {} };
 }
 const fmtSecs = v => `${v} s`;
 const shuffled = l => { const a = l.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
@@ -1769,7 +1568,6 @@ function ssSheet(fromViewer) {
     <h4>Include</h4><div class="chips" role="group" aria-label="Include">${[['image', 'Images'], ['gif', 'GIFs'], ['video', 'Videos']].map(([k, l]) => `<button class="chip" data-inc="${k}" aria-pressed="${!!c.inc[k]}">${l}</button>`).join('')}</div>
     <label class="sw"><input type="checkbox" id="ssFull"${SS.full() ? ' checked' : ''}>Play videos to the end</label>
     <label class="sw"><input type="checkbox" id="ssLoop"${c.loop ? ' checked' : ''}>Start over at the end</label>
-    <label class="sw"><input type="checkbox" id="ssAutoAst"${c.autoAst ? ' checked' : ''}>Auto ${esc(cName('ast'))} each time it moves on</label>
     <button class="btn primary" data-a="ss-start" style="margin-top:12px"${pool.length ? '' : ' disabled'}>${pool.length ? `Start with ${plural(pool.length, 'file', 'files')}` : 'Nothing to show with these settings'}</button>`, { type: 'ss', fromViewer: !!fromViewer });
 }
 function ssStart(fromViewer) {
@@ -1883,7 +1681,6 @@ function jump(dir) {   // a plain cut, no sliding
 function ssNext() {
   if (!SS.on) return;
   if (V.anim) { SS.timer = setTimeout(ssNext, 360); return; }
-  if (SS.cfg.autoAst && V.cur && !held(V.cur)) AutoA.give(V.cur);   // "Auto Assist on each slide": the one just shown
   if (V.i < V.list.length - 1) { if (SS.m.move === 'slide') go(1); else jump(1); }
   else if (SS.cfg.loop) { V.list = SS.cfg.order === 'shuffle' ? shuffled(V.list) : V.list; V.i = 0; V.slots.forEach(clearSlot); fillAll(); }
   else { ssStop(); toast('Slideshow finished'); }
@@ -2444,7 +2241,7 @@ function setHome() {
   const srcVal = !Sauce.key ? 'Off' : Sauce.state === 'badkey' ? 'Key not accepted' : S.v.sauceMode === 'auto' ? 'Automatic' : 'When asked';
   const ver = NATIVE ? `Night Gallery ${appInfo().version || ''}`.trim() : 'Gallery, web version';
   return `<div class="shello"><span class="mark">${icon('sparkle', 'i f')}</span><div><h3>Settings</h3><p>${esc(folder ? folder.name : 'No folder yet')}, ${plural(n, 'file', 'files')}</p></div></div>
-    <div class="grp">${navCell('look', 'palette', '#8e6cf0', 'Appearance', THEME_NAME[S.v.theme])}${navCell('marks', cIcon('like', true), '#e0457b', `${esc(cName('like'))} and ${esc(cName('fav'))}`)}${navCell('counters', cIcon('fin', true), '#1fae86', `${esc(cName('fin'))} and ${esc(cName('ast'))}`)}${navCell('viewer', 'image', '#4a8ff5', 'Viewer')}${navCell('privacy', 'lock', '#6b7392', 'Privacy', S.v.lock ? 'App lock on' : '')}${navCell('care', 'moon', '#5b6fd6', 'Take it easy', careVal())}</div>
+    <div class="grp">${navCell('look', 'palette', '#8e6cf0', 'Appearance', THEME_NAME[S.v.theme])}${navCell('marks', cIcon('like', true), '#e0457b', `${esc(cName('like'))} and ${esc(cName('fav'))}`)}${navCell('counters', cIcon('fin', true), '#1fae86', `${esc(cName('fin'))} and ${esc(cName('ast'))}`)}${navCell('viewer', 'image', '#4a8ff5', 'Viewer')}${navCell('privacy', 'lock', '#6b7392', 'Privacy', S.v.lock ? 'App lock on' : '')}</div>
     <p class="sh">Your files</p>
     <div class="grp">${navCell('posts', 'tag', '#e2a03a', 'Post info', postVal)}${canNet ? navCell('sources', 'scan', '#22aab0', 'Find sources', srcVal) : ''}${canChange() ? navCell('dups', 'copies', '#7d6cf0', 'Duplicates') + navCell('trash', 'trash', '#8b93a8', 'Trash', Trash.list.length ? String(Trash.list.length) : '') : ''}${navCell('stats', 'chart', '#ef5a86', 'Your stats')}${navCell('backup', 'save', '#5d7fa8', 'Backup')}</div>
     <p class="sh">Folder</p>
@@ -2475,8 +2272,7 @@ function pickerGroup(kind, title, icons) {
 function setCounters() {
   return pageHead('Counters') + `<div class="cprev" id="cprev" data-kinds="fin,ast">${counterPreview(['fin', 'ast'])}</div><p class="foot" style="margin-top:0;text-align:center">Tap them to try</p>`
     + pickerGroup('fin', 'First counter', CICONS) + pickerGroup('ast', 'Second counter', CICONS)
-    + `<p class="sh">Auto ${esc(cName('ast'))}</p><div class="grp">${segCell('autoAst', `Add one ${esc(cName('ast'))} by itself after`, [[0, 'Off'], [30, '30 s'], [60, '1 min'], [120, '2 min'], [300, '5 min']], 'Of staying on the same file in the viewer. Once per file each time you open it. The slideshow has its own switch.')}</div>
-    <p class="sh">Scoring</p><div class="grp">${segCell('astWorth', `One ${esc(cName('ast'))} is worth`, WORTH, `of a ${esc(cName('fin'))}, when sorting by points`)}</div>
+    + `<p class="sh">Scoring</p><div class="grp">${segCell('astWorth', `One ${esc(cName('ast'))} is worth`, WORTH, `of a ${esc(cName('fin'))}, when sorting by points`)}</div>
     <p class="sh">Feel</p><div class="grp">${segCell('fx', 'Celebration', [['full', 'Full'], ['simple', 'Simple'], ['off', 'Off']])}${togCell('haptics', 'Vibrate')}</div>`;
 }
 function setMarks() {
@@ -2606,20 +2402,7 @@ function setDups() {
     + live.map(({ i, g, list }) => { const ex = Dups.extras(i); return `<div class="dupg"><p class="sh">${g.exact ? 'Exact copies' : 'Same picture, different files'}</p><div class="dups">${list.map(it => `<button class="dupt" data-dk="${i}:${it.id}" aria-pressed="${Dups.keep.get(i) === it.id}"><img alt="" loading="lazy" src="${esc(dupThumb(it))}"><b class="keepb">Keep</b><span>${esc(it.name)}</span><small>${esc(fmtB(it.size))}${it.path ? ', ' + esc(it.path) : ''}</small></button>`).join('')}</div><button class="btn ghost" data-dg="${i}"${ex.length ? '' : ' disabled'}>Move ${ex.length} to Trash</button></div>`; }).join('')
     + '<button class="btn ghost" data-a="dups-rescan">Check again</button>';
 }
-const careVal = () => [S.v.wbLimit ? (S.v.wbLimit < 60 ? `${S.v.wbLimit} min a day` : `${S.v.wbLimit / 60} h a day`) : '', S.v.wbQuiet ? 'Quiet hours' : ''].filter(Boolean).join(', ');
-function setCare() {
-  const used = Math.floor(WB.day.secs / 60), stars = WB.stars().length, caught = +LS.get('wbCaught', 0) || 0;
-  return pageHead('Take it easy') + `<p class="note">Limits that help you stop on good terms. When one kicks in, you get a calm rest screen instead of the gallery.</p>
-    <p class="sh">Daily limit</p><div class="grp">${segCell('wbLimit', 'Time in the app each day', [[0, 'Off'], [15, '15m'], [30, '30m'], [45, '45m'], [60, '1h'], [90, '1½h'], [120, '2h']], `${used} min used today. It resets at 4 AM.`)}${S.v.wbLimit ? segCell('wbSnooze', '“5 more minutes” a day', [[0, 'None'], [1, '1'], [2, '2'], [3, '3']]) : ''}</div>
-    <p class="sh">Quiet hours</p><div class="grp">${togCell('wbQuiet', 'Quiet hours', 'The app opens to the rest screen instead of the gallery')}${S.v.wbQuiet ? segCell('wbFrom', 'From', [[21, '9 PM'], [22, '10 PM'], [23, '11 PM'], [0, '12 AM'], [1, '1 AM'], [2, '2 AM']]) + segCell('wbTo', 'Until', [[5, '5 AM'], [6, '6 AM'], [7, '7 AM'], [8, '8 AM'], [9, '9 AM']]) : ''}</div>
-    <div class="grp" style="margin-top:12px">${togCell('wbStrict', 'Strict', 'No “5 more minutes” and no way past quiet hours. Change this outside quiet hours.')}</div>
-    <p class="sh">Nudges</p><div class="grp">${segCell('wbBreak', 'Break reminder every', [[0, 'Off'], [15, '15m'], [20, '20m'], [30, '30m'], [45, '45m']])}${togCell('wbNudge', `A gentle note after ${esc(cName('fin'))}`)}</div>
-    <p class="sh">Your own reminders</p><div class="grp"><label class="cell stack"><span class="lbl">Things you’d rather be doing<small>One per line. They show up on the rest screen.</small></span><textarea data-set="wbMine" rows="4" maxlength="600" placeholder="Work on my game&#10;Call someone">${esc(S.v.wbMine)}</textarea></label></div>
-    <p class="sh">Fun</p><div class="grp">${togCell('fun', 'Fun mode', 'Shooting stars that bring you a random file, little games in the ✦ button, and a hello when you open the app')}</div>
-    <div class="btns" style="margin-top:14px"><button class="btn ghost" data-a="rest-preview">${icon('moon')}See the rest screen</button></div>
-    <p class="foot">Your rest sky has ${plural(stars, 'star', 'stars')}. You get one each time you choose to rest.${caught ? ` Shooting stars caught: ${caught}.` : ''}</p>`;
-}
-const SETP = { care: setCare, home: setHome, look: setLook, marks: setMarks, counters: setCounters, viewer: setViewer, privacy: setPrivacy, posts: setPosts, sources: setSources, stats: setStats, backup: setBackup, trash: setTrash, dups: setDups };
+const SETP = { home: setHome, look: setLook, marks: setMarks, counters: setCounters, viewer: setViewer, privacy: setPrivacy, posts: setPosts, sources: setSources, stats: setStats, backup: setBackup, trash: setTrash, dups: setDups };
 const settingsHTML = page => (SETP[page] || setHome)();
 function openSettings(page = 'home') {
   const inSettings = sheetOpen && sheetCtx && sheetCtx.type === 'settings', from = inSettings ? sheetCtx.page : null;
@@ -3006,8 +2789,6 @@ $('#bshuffle').onclick = () => {
   toast('Shuffled. Tap again for a new order.');
 };
 main.addEventListener('click', e => {
-  const gm = e.target.closest('[data-gmore]'); if (gm) { view.gopen.add(gm.dataset.gmore); render(); return; }
-  const gb = e.target.closest('[data-group]'); if (gb) { openGroup(gb.dataset.group); return; }
   const a = e.target.closest('[data-a]'); if (a) { act(a.dataset.a, a); return; }
   const t = e.target.closest('.tile'); if (!t) return;
   const it = byId.get(+t.dataset.id); if (!it) return;
@@ -3081,10 +2862,8 @@ sheet.addEventListener('change', e => {
   if (e.target.id === 'autoLook') { Post.auto = e.target.checked; LS.set('auto', Post.auto); if (Post.auto) Post.lookAll(); Post.status(); }
   if (e.target.id === 'ssFull') { SS.per().full = e.target.checked; SS.save(); }
   if (e.target.id === 'ssLoop') { SS.cfg.loop = e.target.checked; SS.save(); }
-  if (e.target.id === 'ssAutoAst') { SS.cfg.autoAst = e.target.checked; SS.save(); }
 });
 sheet.addEventListener('input', e => {
-  if (e.target.matches('textarea[data-set]')) { S.set(e.target.dataset.set, e.target.value); return; }
   if (e.target.matches('input[type="text"][data-set]')) { if (/^(fin|ast|like|fav)(Name|Emoji)$/.test(e.target.dataset.set)) counterTyped(e.target); else S.set(e.target.dataset.set, e.target.value); return; }
   if (e.target.id === 'ssSecs') { SS.per().secs = +e.target.value; SS.save(); $('#ssSecsVal').textContent = fmtSecs(+e.target.value); }
 });
@@ -3100,8 +2879,6 @@ function act(name) {
     case 'set-back': if (sheetDepth > 1) popLayer(); else { openSheet(settingsHTML('home'), { type: 'settings', page: 'home' }); scrim.firstElementChild.scrollTop = 0; } break;
     case 'demo-fin': case 'demo-ast': case 'demo-like': case 'demo-fav': { const b = $(`[data-a="${name}"]`, sheet); if (b) celebrate(b, name.slice(5)); } break;
     case 'trash-one': if (it) trashItems([it]); break;
-    case 'group-back': if (view.tag) { if (Layers[Layers.length - 1] === groupBack) popLayer(1); else groupBack(); } break;
-    case 'rest-preview': closeAll(); setTimeout(() => Rest.show('break'), 250); break;
     case 'hidden-delete': {
       const b = $('[data-a="hidden-delete"]', sheet);
       if (b && b.getAttribute('aria-pressed') === 'true') deleteHidden();
@@ -3153,7 +2930,7 @@ addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (SS.on && !SS.paused) ssPause(true); const v = curVideo(); if (v) v.pause(); }
-  else { rescan(false); Awake.refresh(); WB.resume(); AutoA.arm(); }
+  else { rescan(false); Awake.refresh(); }
 });
 let rsT = 0;
 addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { document.documentElement.style.setProperty('--cols', gridCols()); if (S.v.stars) drawBgSky(); if (!$('#welcome').hidden) drawSky(); if (V.open) { clampZoom(); applyZoom(false); } }, 150); });
@@ -3393,341 +3170,6 @@ async function setHidden(on) {
   } catch (e) { toast('Couldn’t change that'); }
   rerenderSettings();
 }
-/* ---------- taking it easy: daily limit, quiet hours, breaks, and the rest screen ---------- */
-const pick = a => a[Math.floor(Math.random() * a.length)];
-const fmtHour = h => { const x = ((h % 24) + 24) % 24; return `${x % 12 || 12} ${x < 12 ? 'AM' : 'PM'}`; };
-const IDEAS = ['Drink a full glass of water', 'Stretch your neck and shoulders for a minute', 'Step outside and look at the real sky', 'Text someone you like',
-  'Put on a song you love and just listen', 'Take a warm shower', 'Make yourself a snack', 'Tidy one small thing near you', 'Read a few pages of something',
-  'Write down one thing that went well today', 'Work on something you’re building', 'Go for a short walk', 'Lie down, close your eyes, breathe slowly',
-  'Plan something nice for tomorrow', 'Go to sleep. Really, it’s allowed.'];
-const NUDGES = ['That’s a good place to stop. Rest well.', 'Nice. Maybe call it a night?', 'All good. Some water and sleep would be kind to you right now.', 'You’re done, and that’s fine. Go do something cozy.'];
-const MOON = ['Hi. I’m resting too.', 'Psst. Your bed misses you.', 'I’ll keep watch over the gallery.', 'Every star up there is a time you chose rest.', 'Slow breath in… and out. There you go.',
-  'I’m not going anywhere. Neither is the gallery.', '*yawns*', 'You’re doing better than you think.', 'Goodnight looks good on you.'];
-const WISHES = ['Wish granted: an early night and a good morning.', 'Wish granted: a really good sleep.', 'Wish granted: a calm, easy tomorrow.', 'Wish granted: something nice to look forward to.',
-  'Wish granted: you remember to drink water today.', 'A shooting star. Those are rare. Make the wish a kind one.'];
-const WB = {
-  day: null, sess: 0, nextBreak: 0, hiddenAt: 0, nudgeAt: 0, timer: 0,
-  dayKey() { const d = new Date(Date.now() - 4 * 3600e3); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; },   // days turn over at 4 AM
-  load() { const v = LS.get('wbDay', null), k = this.dayKey(); this.day = v && v.d === k ? { secs: 0, snoozes: 0, extra: 0, ...v } : { d: k, secs: 0, snoozes: 0, extra: 0 }; },
-  save() { LS.set('wbDay', this.day); },
-  stars() { const a = LS.get('wbStars', []); return Array.isArray(a) ? a : []; },
-  addStar() { const a = this.stars(); a.push(Date.now()); LS.set('wbStars', a.slice(-400)); },
-  inQuiet(t = new Date()) {
-    if (!S.v.wbQuiet) return false;
-    const h = t.getHours() + t.getMinutes() / 60, f = S.v.wbFrom, to = S.v.wbTo;
-    return f > to ? (h >= f || h < to) : (h >= f && h < to);
-  },
-  quietEnd() { const t = new Date(); t.setMinutes(0, 0, 0); if (t.getHours() >= S.v.wbTo) t.setDate(t.getDate() + 1); t.setHours(S.v.wbTo); return t.getTime(); },
-  overLimit() { return S.v.wbLimit > 0 && this.day.secs >= (S.v.wbLimit + (this.day.extra || 0)) * 60; },
-  blockReason() {
-    if (this.day.d !== this.dayKey()) this.load();
-    if (this.inQuiet() && !(S.v.wbStrict ? false : (+LS.get('wbSkip', 0) || 0) > Date.now())) return 'quiet';
-    if (this.overLimit()) return 'limit';
-    return '';
-  },
-  start() {
-    this.load(); this.nextBreak = S.v.wbBreak * 60;
-    const ms = Math.max(50, +LS.get('wbTickMs', 15000) || 15000);
-    this.timer = setInterval(() => this.tick(), ms);
-  },
-  tick() {   // every 15 seconds of the app being on screen (and not resting)
-    if (document.visibilityState === 'visible' && !Rest.open) {
-      if (this.day.d !== this.dayKey()) this.load();
-      this.day.secs += 15; this.sess += 15; this.save();
-      if (S.v.wbBreak && this.sess >= this.nextBreak && !V.anim) {
-        this.nextBreak = this.sess + S.v.wbBreak * 60;
-        care(`You’ve been here ${Math.round(this.sess / 60)} minutes. Up for a short break?`, 'Take a break', 'Not now', () => Rest.show('break'));
-      }
-    }
-    this.check();
-  },
-  check() {
-    if (!this.day) return;
-    const why = this.blockReason();
-    if (why && (!Rest.open || Rest.reason === 'break')) Rest.show(why);
-    else if (!why && Rest.open && (Rest.reason === 'quiet' || Rest.reason === 'limit')) Rest.hide();
-  },
-  resume() { if (this.hiddenAt && Date.now() - this.hiddenAt > 5 * 60e3) { this.sess = 0; this.nextBreak = S.v.wbBreak * 60; } this.hiddenAt = 0; this.check(); },
-  afterFinish() {
-    if (!S.v.wbNudge || Date.now() - this.nudgeAt < 20 * 60e3) return;
-    this.nudgeAt = Date.now();
-    setTimeout(() => { if (!Rest.open) care(pick(NUDGES), 'Rest now', 'Keep going', () => Rest.show('break')); }, 1500);
-  },
-};
-document.addEventListener('visibilitychange', () => { if (document.hidden) WB.hiddenAt = Date.now(); });
-let careT = 0;
-function care(text, yes, no, onYes) {
-  $('#careText').textContent = text;
-  $('#careYes').textContent = yes; $('#careNo').textContent = no || ''; $('#careNo').hidden = !no;
-  $('#careYes').onclick = () => { closeCare(); if (onYes) onYes(); };
-  $('#careNo').onclick = closeCare;
-  $('#care').hidden = false; clearTimeout(careT); careT = setTimeout(closeCare, 20000);
-}
-function closeCare() { clearTimeout(careT); $('#care').hidden = true; }
-const Rest = {
-  open: false, reason: '', then: null, breaths: 0, rested: false, ideas: [], ideaI: 0, raf: 0,
-  show(reason, then) {
-    this.reason = reason; if (then) this.then = then;
-    this.breaths = 0; this.rested = false;
-    if (V.open) { if (SS.on) ssStop(); const v = curVideo(); if (v) v.pause(); }
-    closeCare();
-    const strict = S.v.wbStrict, left = Math.max(0, S.v.wbSnooze - (WB.day.snoozes || 0));
-    const T = {
-      quiet: ['The gallery’s asleep', `It’s quiet hours until ${fmtHour(S.v.wbTo)}. Everything will still be here tomorrow.`],
-      limit: ['That’s today’s time', 'You set this limit to look after yourself. The gallery opens again at 4 AM.'],
-      break: ['A little break?', 'Stretch, get some water, look at something far away. The gallery will wait.'],
-    }[reason] || ['Rest', ''];
-    $('#restTitle').textContent = T[0]; $('#restMsg').textContent = T[1];
-    $('#restSnooze').hidden = !(reason === 'limit' && !strict && left > 0);
-    $('#restSnooze').textContent = `5 more minutes (${left} left today)`;
-    $('#restAnyway').hidden = true;
-    $('#restBack').hidden = reason !== 'break';
-    $('#restNow').hidden = false; $('#restNow').textContent = 'Rest now';
-    $('#breath').textContent = 'Hold to breathe in'; $('#breathCount').textContent = reason === 'quiet' && !strict ? 'Three slow breaths open the gallery anyway.' : 'Three slow breaths, if you like.';
-    $('#moonSay').textContent = ''; $('#moon').classList.remove('awake');
-    const mine = S.v.wbMine.split('\n').map(x => x.trim()).filter(Boolean);
-    this.ideas = [...mine, ...mine, ...IDEAS].sort(() => Math.random() - .5); this.ideaI = 0; this.idea();
-    this.skyText();
-    $('#rest').hidden = false; this.open = true;
-    document.body.classList.add('resting'); setTheme(getComputedStyle(document.documentElement).getPropertyValue('--night').trim() || '#0d1226');
-    restSkyLoop();
-  },
-  hide() {
-    $('#rest').hidden = true; this.open = false; cancelAnimationFrame(this.raf); document.body.classList.remove('resting');
-    if (V.open) setTheme('#000000');
-    const t = this.then; this.then = null; if (t) t();
-  },
-  idea() { $('#idea').textContent = this.ideas[this.ideaI % this.ideas.length] || IDEAS[0]; },
-  skyText() { const n = WB.stars().length; $('#restSkyText').textContent = n ? `Your rest sky has ${plural(n, 'star', 'stars')}.` : 'Choose rest and your first star appears.'; },
-};
-function restSkyLoop() {
-  const c = $('#restSky'), W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
-  if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
-  const g = c.getContext('2d'), css = getComputedStyle(document.documentElement), col = n => css.getPropertyValue(n).trim() || '#0d1226';
-  const stars = WB.stars(), bg = [];
-  let seed = 4242; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < Math.round(W * H / 3200); i++) bg.push([r() * W, r() * H, .3 + r() * .6, r() * 6.3]);
-  seed = 99; const mine = stars.map(() => [W * (.08 + r() * .84), H * (.05 + r() * .4), r() * 6.3]);
-  const draw = t => {
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const grad = g.createRadialGradient(W / 2, H * 1.1, 0, W / 2, H * 1.1, Math.max(W, H));
-    grad.addColorStop(0, col('--sky0')); grad.addColorStop(.4, col('--sky1')); grad.addColorStop(.7, col('--sky2')); grad.addColorStop(1, col('--night'));
-    g.fillStyle = grad; g.fillRect(0, 0, W, H);
-    for (const [x, y, rad, ph] of bg) { g.globalAlpha = .25 + .3 * (1 + Math.sin(t / 1400 + ph)) / 2; g.fillStyle = '#dfe6ff'; g.beginPath(); g.arc(x, y, rad, 0, 6.3); g.fill(); }
-    g.globalAlpha = .18; g.strokeStyle = '#ffe8b8'; g.lineWidth = 1; g.beginPath();
-    mine.forEach(([x, y], i) => { if (i) g.lineTo(x, y); else g.moveTo(x, y); }); if (mine.length > 1) g.stroke();
-    for (const [x, y, ph] of mine) { g.globalAlpha = .7 + .3 * Math.sin(t / 900 + ph); g.fillStyle = '#ffe8b8'; g.shadowColor = '#ffd27a'; g.shadowBlur = 10; g.beginPath(); g.arc(x, y, 2.1, 0, 6.3); g.fill(); }
-    g.shadowBlur = 0; g.globalAlpha = 1;
-    if (Rest.open && !reduced) Rest.raf = requestAnimationFrame(draw);
-  };
-  cancelAnimationFrame(Rest.raf); draw(performance.now());
-}
-// Choosing rest: a new star, then the app goes to the background (in the browser, the rest screen stays).
-$('#restNow').onclick = () => {
-  if (!Rest.rested) { Rest.rested = true; WB.addStar(); buzz('fav'); restSkyLoop(); Rest.skyText(); }
-  $('#restTitle').textContent = Rest.reason === 'quiet' ? 'Sleep well' : 'Good call';
-  $('#restMsg').textContent = 'A new star for your sky. See you later.';
-  $('#restNow').hidden = true; $('#restSnooze').hidden = true;
-  if (NATIVE) setTimeout(() => { Native.fire('leave'); if (Rest.reason === 'break') Rest.hide(); }, 1600);
-};
-$('#restSnooze').onclick = () => { WB.day.extra = (WB.day.extra || 0) + 5; WB.day.snoozes = (WB.day.snoozes || 0) + 1; WB.save(); Rest.hide(); toast('5 more minutes. Make them count.'); };
-$('#restAnyway').onclick = () => { LS.set('wbSkip', WB.quietEnd()); Rest.hide(); };
-$('#restBack').onclick = () => Rest.hide();
-$('#ideaNext').onclick = () => { Rest.ideaI++; Rest.idea(); };
-$('#moon').onclick = () => {
-  const m = $('#moon'); m.classList.add('awake'); buzz('tick');
-  if (!reduced) m.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg) scale(1.04)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0)' }], { duration: 650, easing: 'ease-out' });
-  $('#moonSay').textContent = pick(MOON.filter(x => x !== $('#moonSay').textContent));
-  clearTimeout(m._t); m._t = setTimeout(() => m.classList.remove('awake'), 2600);
-};
-{
-  const b = $('#breath'), ms = () => Math.max(200, +LS.get('breathMs', 4000) || 4000);
-  let held = false, full = false, t = 0, t2 = 0;
-  b.addEventListener('pointerdown', e => {
-    e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (err) { /* fine */ }
-    held = true; full = false; clearTimeout(t2); t2 = setTimeout(() => { full = true; }, ms() * .85); b.style.transitionDuration = ms() + 'ms'; b.classList.add('in'); b.textContent = 'Breathe in…'; buzz('tick');
-    clearTimeout(t); t = setTimeout(() => { if (held) b.textContent = 'Now let go'; }, ms());
-  });
-  const release = () => {
-    if (!held) return;
-    held = false; clearTimeout(t); clearTimeout(t2); b.classList.remove('in');
-    if (!full) { b.textContent = 'Hold a little longer'; setTimeout(() => { if (!held) b.textContent = 'Hold to breathe in'; }, 1600); return; }
-    b.textContent = 'Breathe out…'; Rest.breaths++;
-    setTimeout(() => {
-      if (held) return;
-      b.textContent = 'Hold to breathe in';
-      const n = Rest.breaths;
-      $('#breathCount').textContent = n >= 3 ? 'Three breaths. Nice.' : `${n} of 3`;
-      if (n >= 3 && Rest.reason === 'quiet' && !S.v.wbStrict) $('#restAnyway').hidden = false;
-    }, ms());
-  };
-  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, release);
-}
-
-/* ---------- Auto Assist (whatever the second counter is called) ---------- */
-const AutoA = {
-  t: 0, done: new Set(),
-  arm() {
-    clearTimeout(this.t);
-    const it = V.cur;
-    if (!S.v.autoAst || !V.open || SS.on || !it || this.done.has(it.id) || held(it)) return;
-    const scale = Math.max(1, +LS.get('autoAstScale', 1000) || 1000);
-    this.t = setTimeout(() => { if (V.open && V.cur === it && !SS.on && document.visibilityState === 'visible' && !Rest.open) { this.done.add(it.id); this.give(it); } }, S.v.autoAst * scale);
-  },
-  give(it) { bump(it, 'ast', true); if (V.open && V.cur === it) celebrate($('#rast'), 'ast'); },
-  reset() { clearTimeout(this.t); this.done.clear(); },
-};
-
-/* ---------- fun mode: shooting stars to catch, and a hello ---------- */
-const Fun = {
-  t: 0,
-  greet() {
-    if (!S.v.fun) return;
-    const h = new Date().getHours();
-    const line = h >= 5 && h < 12 ? 'Good morning. Go easy today.' : h < 18 && h >= 12 ? 'Good afternoon. Take your time.' : h >= 18 && h < 22 ? 'Good evening. Settle in.' : 'It’s late. Don’t stay up too long.';
-    setTimeout(() => { if (!Rest.open) toast(line); }, 900);
-  },
-  schedule() {
-    clearTimeout(this.t);
-    if (!S.v.fun) return;
-    const gap = Math.max(500, +LS.get('funGap', 240000) || 240000);
-    this.t = setTimeout(() => this.fly(), gap * (.6 + Math.random() * .8));
-  },
-  fly() {
-    if (!S.v.fun) return;
-    if (document.visibilityState !== 'visible' || V.open || sheetOpen || Rest.open || $('#app').hidden) { this.schedule(); return; }
-    const W = innerWidth, y0 = innerHeight * (.12 + Math.random() * .3), b = document.createElement('button');
-    b.className = 'shoot'; b.type = 'button'; b.setAttribute('aria-label', 'Catch the shooting star'); b.innerHTML = '<i></i><b></b>';
-    document.body.append(b);
-    const a = b.animate([{ transform: `translate(-70px, ${y0}px) rotate(20deg)`, opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .85 }, { transform: `translate(${W + 70}px, ${y0 + W * .36}px) rotate(20deg)`, opacity: 0 }], { duration: reduced ? 4200 : 2800, easing: 'linear' });
-    a.onfinish = () => { b.remove(); this.schedule(); };
-    b.onclick = () => {
-      a.pause(); b.style.pointerEvents = 'none';
-      b.animate([{ opacity: 1, filter: 'brightness(1)' }, { opacity: 0, filter: 'brightness(3)' }], { duration: 420 }).onfinish = () => { a.cancel(); b.remove(); this.schedule(); };
-      LS.set('wbCaught', (+LS.get('wbCaught', 0) || 0) + 1); buzz('fav');
-      setTimeout(() => { if (!Play.surprise('The star picked this one. Make a wish.')) care(pick(WISHES), 'Thanks', '', null); }, 300);
-    };
-  },
-};
-
-/* ---------- fun mode: games with your own files ---------- */
-// Only files that are fine to show: never hidden ones, never ones still waiting on their check.
-const playPool = () => items.filter(it => !it.hidden && !held(it) && !held(it, true));
-async function peekThumb(it) {
-  if (!it.thumb && !it.thumbFail) {
-    Thumbs.visible.add(it.id); Thumbs.want(it);
-    for (let i = 0; i < 80 && !it.thumb && !it.thumbFail; i++) await sleep(100);
-  }
-  return it.thumb || it.quick || '';
-}
-const picHTML = (it, tag = 'span', cls = 'pic', attrs = '') => `<${tag} class="${cls}${S.v.blur ? ' fblur' : ''}" data-tid="${it.id}"${attrs}>${it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : icon(it.kind === 'video' ? 'video' : 'image')}</${tag}>`;
-function fillPics(list) {   // fill thumbnails in as they arrive
-  for (const it of list) peekThumb(it).then(u => {
-    if (!u) return;
-    for (const el of sheet.querySelectorAll(`[data-tid="${it.id}"]`)) { if (!el.querySelector('img')) el.innerHTML = `<img alt="" src="${esc(u)}">`; }
-  });
-}
-const Play = {
-  g: null,
-  home() {
-    this.g = null;
-    openSheet(`<h3>Play</h3><p class="pnote">Little games with your own files.</p>
-      <div class="games">
-        <button class="game" data-play="cards">${icon('copies')}<b>Pick a card</b><small>Three face down. Flip one.</small></button>
-        <button class="game" data-play="duel">${icon('crown')}<b>This or that</b><small>Two at a time. Keep the one you like.</small></button>
-        <button class="game" data-play="capsule">${icon('moon')}<b>Time capsule</b><small>Something you saved a while back.</small></button>
-        <button class="game" data-play="surprise">${icon('sparkle')}<b>Surprise me</b><small>Straight to a random file.</small></button>
-      </div>`, { type: 'play' });
-  },
-  head: t => `<div class="shead"><button class="ib" data-play="home" aria-label="Back to Play">${icon('back')}</button><h3>${esc(t)}</h3></div>`,
-  few() { toast('Add a few more files to play'); },
-  open(it, list) {
-    const l = list && list.includes(it) ? list : [it, ...shuffled(playPool().filter(x => x !== it))];
-    closeAll(); setTimeout(() => openViewer(l, l.indexOf(it)), 260);
-  },
-  surprise(msg) {
-    const pool = playPool(); if (!pool.length) return false;
-    const l = shuffled(pool);
-    if (sheetOpen || V.open) closeAll();
-    setTimeout(() => { openViewer(l, 0); toast(msg || 'Surprise'); }, sheetOpen || V.open ? 260 : 0);
-    return true;
-  },
-  cards() {
-    const pool = playPool(); if (pool.length < 3) return this.few();
-    const hand = shuffled(pool).slice(0, 3); this.g = { type: 'cards', hand, picked: -1 };
-    fillPics(hand);
-    openSheet(this.head('Pick a card') + `<p class="pnote">Whichever you flip is yours to look at.</p>
-      <div class="deal">${hand.map((it, i) => `<button class="pcard" data-play="flip" data-i="${i}" aria-label="Card ${i + 1}"><span class="back">${icon('sparkle')}</span>${picHTML(it, 'span', 'face')}</button>`).join('')}</div>
-      <div class="btns"><button class="btn primary" data-play="open" hidden>Open it</button><button class="btn ghost" data-play="cards">Deal again</button></div>`, { type: 'play' });
-  },
-  flip(i) {
-    const g = this.g; if (!g || g.type !== 'cards') return;
-    if (g.picked >= 0) { if (i === g.picked) this.open(g.hand[i]); return; }
-    g.picked = i; buzz('fav');
-    const cs = $$('.pcard', sheet); cs[i].classList.add('up');
-    setTimeout(() => cs.forEach((c, j) => { if (j !== i) c.classList.add('up', 'dim'); }), 900);
-    const o = sheet.querySelector('[data-play="open"]'); if (o) o.hidden = false;
-    g.it = g.hand[i];
-  },
-  duel() {
-    const pool = playPool(); if (pool.length < 2) return this.few();
-    const q = shuffled(pool).slice(0, 9);
-    this.g = { type: 'duel', champ: q[0], q: q.slice(1), round: 1, total: Math.min(8, q.length - 1) };
-    this.duelDraw();
-  },
-  duelDraw() {
-    const g = this.g, a = g.champ, b = g.q[0]; fillPics([a, b]);
-    openSheet(this.head('This or that') + `<p class="pnote">Round ${g.round} of ${g.total}. Tap the one you’d keep.</p>
-      <div class="duel">${picHTML(a, 'button', g.round > 1 ? 'champ' : '', ' data-play="keep" data-i="0" aria-label="Keep the left one"')}${picHTML(b, 'button', '', ' data-play="keep" data-i="1" aria-label="Keep the right one"')}</div>`, { type: 'play' });
-  },
-  keep(i) {
-    const g = this.g; if (!g || g.type !== 'duel' || g.busy) return;
-    const win = i ? g.q[0] : g.champ; g.busy = true; buzz('tick');
-    const els = $$('.duel button', sheet);
-    if (!reduced) { els[i].animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }, { transform: 'scale(1)' }], { duration: 260 }); els[1 - i].animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.9)' }], { duration: 260, fill: 'forwards' }); }
-    setTimeout(() => {
-      g.busy = false; g.champ = win; g.q.shift(); g.round++;
-      if (g.round > g.total || !g.q.length) this.crown(); else this.duelDraw();
-    }, reduced ? 60 : 300);
-  },
-  crown() {
-    const it = this.g.champ; this.g = { type: 'show', it }; buzz('fin');
-    const liked = !!M(it).like;
-    openSheet(this.head('This or that') + `<div class="pshow">${icon('crown', 'i cr')}<h4>Tonight’s pick</h4>${picHTML(it, 'button', 'pic', ' data-play="open" aria-label="Open it"')}</div>
-      <div class="btns"><button class="btn primary" data-play="open">Open it</button>${liked ? '' : `<button class="btn ghost" data-play="like">${cIcon('like')}Add to ${esc(cName('like'))}</button>`}<button class="btn ghost" data-play="duel">Play again</button></div>`, { type: 'play' });
-    fillPics([it]);
-  },
-  capsule() {
-    const pool = playPool(); if (!pool.length) return this.few();
-    const now = Date.now(), day = new Date().getDate(), DAY = 864e5;
-    const old = pool.filter(it => it.mtime && now - it.mtime > 21 * DAY);
-    const same = old.filter(it => Math.abs(new Date(it.mtime).getDate() - day) <= 1);
-    const from = same.length ? same : old.length ? old : pool, it = pick(from);
-    this.g = { type: 'show', it };
-    const d = it.mtime ? new Date(it.mtime) : null, ago = d ? Math.round((now - it.mtime) / DAY) : 0;
-    const when = !d ? 'A while back' : ago < 45 ? `${ago} days ago` : ago < 700 ? `About ${Math.round(ago / 30.4)} months ago` : `About ${Math.round(ago / 365)} years ago`;
-    openSheet(this.head('Time capsule') + `<div class="pshow">${picHTML(it, 'button', 'pic', ' data-play="open" aria-label="Open it"')}<h4>${esc(when)}</h4><p class="pnote">${d ? `Saved ${esc(d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }))}` : ''}${same.includes(it) ? '. Around this day of the month.' : ''}</p></div>
-      <div class="btns"><button class="btn primary" data-play="open">Open it</button><button class="btn ghost" data-play="capsule">Another one</button></div>`, { type: 'play' });
-    fillPics([it]);
-  },
-  on(name, el) {
-    const g = this.g;
-    switch (name) {
-      case 'home': this.home(); break;
-      case 'cards': this.cards(); break;
-      case 'duel': this.duel(); break;
-      case 'capsule': this.capsule(); break;
-      case 'surprise': this.surprise(); break;
-      case 'flip': this.flip(+el.dataset.i); break;
-      case 'keep': this.keep(+el.dataset.i); break;
-      case 'open': if (g && g.it) this.open(g.it); break;
-      case 'like': if (g && g.it && !M(g.it).like) { setMeta(g.it, { like: Date.now() }); buzz('like'); toast(cName('like') === 'Likes' ? 'Liked' : `Added to ${cName('like')}`); el.remove(); } break;
-    }
-  },
-};
-sheet.addEventListener('click', e => { const p = e.target.closest('[data-play]'); if (p && sheetCtx && sheetCtx.type === 'play') { e.stopPropagation(); Play.on(p.dataset.play, p); } }, true);
-$('#bplay').onclick = () => Play.home();
-
 async function enableLock() {
   let ok = false;
   try { const r = await Native.call('authenticate'); ok = !!(r && r.ok); } catch (e) { ok = false; }
@@ -3743,14 +3185,8 @@ async function enableLock() {
   for (const [k, v] of m) meta.set(k, v);
   Post.map = p; Sauce.map = sc;
   Log.list = [...lg].map(([id, e]) => ({ id, ...e })).sort((a, b) => a.t - b.t);
-  if (NATIVE) { Native.fire('setSecure', S.v.secure); Native.fire('setLock', S.v.lock, S.v.lockAfter); }
-  WB.start();
-  const why = WB.blockReason();
-  if (why) Rest.show(why, boot); else boot();
-  Fun.greet(); Fun.schedule();
-})();
-async function boot() {
   if (NATIVE) {
+    Native.fire('setSecure', S.v.secure); Native.fire('setLock', S.v.lock, S.v.lockAfter);
     const f = Native.sync('savedFolder');
     if (f && f.uri) loadNative(f); else showWelcome();
     return;
@@ -3764,9 +3200,7 @@ async function boot() {
     if (perm === 'granted') { loadFromHandle(h); return; }
     showWelcome({ reopen: h });
   } else showWelcome();
-}
-// tests only: lets the browser tests read state. Off unless a test turns it on.
-if (LS.get('testHook', false)) window.__g = code => eval(code);
+})();
 })();
 </script>
 </body>

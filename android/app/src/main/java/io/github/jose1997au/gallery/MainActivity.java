@@ -1365,6 +1365,12 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> immersive(on));
         }
 
+        // "Rest now" on the rest screen: send the app to the background.
+        @JavascriptInterface
+        public void leave() {
+            runOnUiThread(() -> moveTaskToBack(true));
+        }
+
         @JavascriptInterface
         public void setSecure(boolean on) {
             prefs.edit().putBoolean("secure", on).apply();

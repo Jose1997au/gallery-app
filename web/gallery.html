@@ -421,6 +421,45 @@ html.starry { background: var(--night); }
 .shoot i { position: absolute; right: 14px; top: 26px; width: 96px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(255, 240, 200, .9)); }
 .shoot b { position: absolute; right: 10px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 12px 4px rgba(255, 230, 160, .8); }
 #bplay[hidden] { display: none; }
+#more { position: fixed; right: 10px; top: 60px; z-index: 30; display: flex; flex-direction: column; min-width: 208px; padding: 6px; transform-origin: top right; border: 1px solid var(--gl-brd); border-radius: 20px; background: var(--gl); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: var(--gl-hi), 0 14px 34px rgba(0, 0, 0, .45); }
+#more[hidden], #more button[hidden] { display: none; }
+#more.open { animation: menuIn .16s ease-out; }
+@keyframes menuIn { from { opacity: 0; transform: scale(.92) translateY(-6px); } }
+#more button { display: flex; align-items: center; gap: 13px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 14px; background: none; color: var(--ink); font: inherit; font-size: 15.5px; text-align: left; }
+#more button:active { background: rgba(255, 255, 255, .09); }
+#more .i { width: 21px; height: 21px; color: var(--mist); }
+.psrc { margin-top: 12px; }
+.game.small { min-height: 0; }
+.prog { height: 4px; margin: 10px 0 0; overflow: hidden; border-radius: 2px; background: rgba(255, 255, 255, .1); }
+.prog i { display: block; height: 100%; border-radius: 2px; background: var(--acc); transition: width .3s; }
+.duel button { transition: transform .22s, opacity .22s, border-color .15s; }
+.duel button.win { border-color: var(--acc); transform: scale(1.03); }
+.duel button.lose { opacity: .2; transform: scale(.93); }
+.dicebtn { display: block; margin: 0 auto 4px; padding: 8px 14px; border: 0; background: none; color: var(--mist); font: inherit; font-size: 14px; }
+.pcard.deal { animation: dealIn .4s cubic-bezier(.2, .8, .3, 1) backwards; }
+.pcard.deal:nth-child(2) { animation-delay: .08s; }
+.pcard.deal:nth-child(3) { animation-delay: .16s; }
+@keyframes dealIn { from { opacity: 0; transform: translateY(46px) rotate(-7deg); } }
+.pcard.rare .face { box-shadow: inset 0 0 0 2px var(--gold), 0 0 22px rgba(255, 210, 120, .55); }
+.pcard .rar { position: absolute; left: 50%; bottom: 7px; padding: 2px 8px; transform: translateX(-50%); border-radius: 10px; background: var(--gold); color: #302308; font-size: 11px; font-style: normal; font-weight: 700; white-space: nowrap; }
+.hand { display: flex; justify-content: center; gap: 6px; margin: 0 0 12px; }
+.hand span { display: grid; place-items: center; width: 46px; aspect-ratio: 3 / 4; overflow: hidden; border: 1px dashed var(--gl-brd); border-radius: 8px; }
+.hand span.got { border: 1px solid var(--gl-brd); }
+.hand img { width: 100%; height: 100%; object-fit: cover; }
+.hand .i { width: 18px; height: 18px; color: var(--mist); }
+.bag, .rgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
+.bag button, .rgrid button { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: #000; }
+.bag img, .rgrid img { width: 100%; height: 100%; object-fit: cover; transition: transform .15s, border-radius .15s; }
+.bag .i, .rgrid .i { width: 28px; height: 28px; color: var(--mist); }
+.bag button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--acc); }
+.bag button[aria-pressed="true"] img { transform: scale(.88); border-radius: 9px; }
+.bag button[aria-pressed="true"]::after { content: ''; position: absolute; right: 7px; top: 7px; width: 24px; height: 24px; border-radius: 50%; background: var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.6l4.4 4.4L19 7.4' fill='none' stroke='%23302308' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 15px no-repeat; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); }
+.rgrid .rk { position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: 10px; background: rgba(0, 0, 0, .62); color: #fff; font-size: 11.5px; font-style: normal; font-weight: 650; }
+.rgrid .rk.gold { background: var(--gold); color: #302308; }
+.savebox { display: flex; gap: 8px; margin: 2px 0 12px; }
+.savebox .btn { flex: none; width: auto; min-width: 0; padding-left: 20px; padding-right: 20px; }
+.savebox input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--gl-brd); border-radius: 12px; background: rgba(0, 0, 0, .25); color: var(--ink); font: inherit; font-size: 15px; }
+.saved { margin: 2px 0 12px; color: var(--mist); }
 /* Groups tab */
 .gsec { padding: 6px 12px 4px; }
 .gsec h2 { display: flex; align-items: baseline; gap: 8px; margin: 14px 4px 10px; font-size: 18px; font-weight: 700; }
@@ -540,6 +579,7 @@ textarea[data-set] { width: 100%; min-height: 92px; padding: 10px 12px; border: 
   <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.8 8.2l4.2 3.9 4-6.3 4 6.3 4.2-3.9-1.7 10.3H5.5z"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.6 4.4h8.8v5a4.4 4.4 0 0 1-8.8 0zM7.6 6.6H4.8v1.1a3.2 3.2 0 0 0 3.2 3.2M16.4 6.6h2.8v1.1a3.2 3.2 0 0 1-3.2 3.2M12 13.8v3.4M8.4 20.2h7.2v-3H8.4z"/></symbol>
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.9"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.6 14.8A8.2 8.2 0 0 1 9.2 4.4a8.2 8.2 0 1 0 10.4 10.4z"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.8h11.6l-2.3 4.1 2.3 4.1H5.5"/></symbol>
   <symbol id="i-plusc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.8v8.4M7.8 12h8.4"/></symbol>
@@ -566,13 +606,9 @@ textarea[data-set] { width: 100%; min-height: 92px; padding: 10px 12px; border: 
   <header id="top">
     <div class="bar" id="bar">
       <h1 id="ftitle">Gallery</h1>
-      <button class="ib" id="badd" aria-label="Add files" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
       <button class="ib" id="bsearch" aria-label="Search names and tags"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
       <button class="ib" id="bplay" aria-label="Play" hidden><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg></button>
-      <button class="ib" id="bshuffle" aria-label="Shuffle"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
-      <button class="ib" id="bslides" aria-label="Slideshow"><svg class="i" aria-hidden="true"><use href="#i-slides"/></svg></button>
-      <button class="ib" id="bsort" aria-label="Sort"><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg></button>
-      <button class="ib" id="bset" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
+      <button class="ib" id="bmore" aria-label="More" aria-haspopup="menu" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></button>
     </div>
     <div class="bar find" id="sbar" hidden>
       <button class="ib" id="sback" aria-label="Close search"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
@@ -647,6 +683,13 @@ textarea[data-set] { width: 100%; min-height: 92px; padding: 10px 12px; border: 
   </div>
 </div>
 <div id="care" hidden role="status"><p id="careText"></p><div class="btns"><button class="btn primary" id="careYes" type="button"></button><button class="btn ghost" id="careNo" type="button"></button></div></div>
+<div id="more" role="menu" aria-label="More" hidden>
+  <button role="menuitem" id="badd" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add files</button>
+  <button role="menuitem" id="bslides"><svg class="i" aria-hidden="true"><use href="#i-slides"/></svg>Slideshow</button>
+  <button role="menuitem" id="bshuffle"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg>Shuffle</button>
+  <button role="menuitem" id="bsort"><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg>Sort</button>
+  <button role="menuitem" id="bset"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg>Settings</button>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="dirInput" webkitdirectory multiple hidden>
 <input type="file" id="importInput" accept="application/json,.json" hidden>
@@ -735,7 +778,7 @@ const DEF = {
   lock: false, lockAfter: 0, secure: false, sauceMode: 'auto', sauceMin: 80, bkPosts: true, bkKeys: false,
   likeName: 'Likes', favName: 'Favorites', likeIcon: 'heart', favIcon: 'star', likeEmoji: '', favEmoji: '', likeColor: 'rose', favColor: 'gold',
   font: 'system', gifPlay: false, viewerBg: 'black', edgeTap: false, vspeed: 1, autoNext: false, title: '', stars: false, navLabels: true, trashDays: 30, importMove: true,
-  wbLimit: 0, wbSnooze: 1, wbQuiet: false, wbFrom: 1, wbTo: 7, wbStrict: false, wbBreak: 0, wbNudge: true, wbMine: '', fun: false, autoAst: 0,
+  sfx: true, wbLimit: 0, wbSnooze: 1, wbQuiet: false, wbFrom: 1, wbTo: 7, wbStrict: false, wbBreak: 0, wbNudge: true, wbMine: '', fun: false, autoAst: 0,
 };
 const CHOICES = {
   theme: THEMES.map(t => t.id), accent: ACCENTS, glass: ['full', 'subtle', 'off'], cols: [2, 3, 4, 5], tiles: ['square', 'round'], startTab: ['gallery', 'likes', 'favs'],
@@ -799,10 +842,70 @@ function applySettings(k) {
   if (k === 'sauceMode' && v.sauceMode === 'auto') Sauce.lookAll();
   if (/^wb(Limit|Quiet|From|To|Strict)$/.test(k)) WB.check();
   if (k === 'fun') Fun.schedule();
+  if (k === 'sfx' && v.sfx) Sfx.play('fav');
   if (k === 'autoAst') AutoA.arm();
 }
 function setTheme(c) { const m = $('meta[name="theme-color"]'); if (m) m.content = c; }
-function buzz(kind) {
+/* ---------- sounds: tiny synthesized blips and chimes, nothing to download ---------- */
+let acted = false;
+addEventListener('pointerdown', () => { acted = true; if (Sfx.ctx && Sfx.ctx.state === 'suspended') Sfx.ctx.resume().catch(() => {}); }, true);
+const NOTE = { C5: 523.25, E5: 659.25, G5: 783.99, C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98, A6: 1760, C7: 2093, E7: 2637, G7: 3136 };
+const Sfx = {
+  ctx: null, bus: null, last: {},
+  ready() {
+    if (!S.v.sfx || !acted) return false;   // audio may only start after a tap
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      try { this.ctx = new AC(); this.bus = this.ctx.createGain(); this.bus.gain.value = .55; this.bus.connect(this.ctx.destination); } catch (e) { this.ctx = null; return false; }
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    return this.ctx.state !== 'closed';
+  },
+  tone(f, at, dur, { type = 'sine', vol = .05, f2 = 0, attack = .006 } = {}) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, at);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, at + Math.max(.02, dur * .8));
+    g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + attack); g.gain.exponentialRampToValueAtTime(.0001, at + dur);
+    o.connect(g); g.connect(this.bus); o.start(at); o.stop(at + dur + .03);
+    return g;
+  },
+  noise(at, dur, { freq = 2400, q = .9, vol = .05 } = {}) {
+    const c = this.ctx, n = Math.max(1, Math.round(c.sampleRate * dur)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) * (1 - i / n);
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol;
+    src.connect(f); f.connect(g); g.connect(this.bus); src.start(at);
+  },
+  play(name, o = 0) {
+    if (!name || !SFX[name] || !this.ready()) return null;
+    const now = performance.now(); if (now - (this.last[name] || 0) < 45) return null; this.last[name] = now;
+    try { return SFX[name](this, this.ctx.currentTime + .005, Math.pow(2, (typeof o === 'number' ? o : 0) / 12), o) || null; } catch (e) { return null; }
+  },
+  hush(g) { try { if (g && this.ctx) { g.gain.cancelScheduledValues(this.ctx.currentTime); g.gain.setTargetAtTime(.0001, this.ctx.currentTime, .06); } } catch (e) { /* fine */ } },
+};
+const SFX = {
+  tap: (s, t) => { s.tone(1500, t, .04, { vol: .022 }); },
+  like: (s, t) => { s.tone(520, t, .14, { f2: 920, vol: .085 }); s.tone(1040, t + .05, .1, { vol: .018 }); },
+  unpick: (s, t) => { s.tone(640, t, .11, { f2: 420, vol: .045 }); },
+  fav: (s, t) => { s.tone(NOTE.E6, t, .3, { vol: .045 }); s.tone(NOTE.A6, t + .07, .36, { vol: .04 }); },
+  fin: (s, t) => { s.tone(NOTE.C6, t, .6, { vol: .055, type: 'triangle' }); s.tone(NOTE.E6, t + .06, .58, { vol: .045 }); s.tone(NOTE.G6, t + .12, .62, { vol: .035 }); },
+  ast: (s, t) => { s.tone(NOTE.D6, t, .34, { vol: .05 }); s.tone(NOTE.A6, t + .05, .3, { vol: .022 }); },
+  pick: (s, t, k) => { s.tone(600 * k, t, .11, { f2: 900 * k, vol: .07 }); },
+  flip: (s, t) => { s.noise(t, .1, { freq: 2900, vol: .07 }); s.tone(1250, t + .06, .05, { vol: .018 }); },
+  deal: s => { const t = s.ctx.currentTime + .005; for (let i = 0; i < 3; i++) s.noise(t + .08 + i * .08, .07, { freq: 2300 + i * 350, vol: .05 }); },
+  sparkle: (s, t) => { [NOTE.G6, NOTE.C7, NOTE.E7, NOTE.G7].forEach((f, i) => s.tone(f, t + i * .055, .32, { vol: .024 })); },
+  win: (s, t) => { [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C6].forEach((f, i) => s.tone(f, t + i * .1, .46, { vol: .055, type: 'triangle' })); [NOTE.E6, NOTE.G6].forEach(f => s.tone(f, t + .42, .75, { vol: .022 })); },
+  dice: (s, t) => { for (let i = 0; i < 5; i++) s.tone(800 + Math.random() * 800, t + i * .05, .035, { vol: .03 }); },
+  star: (s, t) => { s.noise(t, .3, { freq: 5200, q: .5, vol: .028 }); SFX.sparkle(s, t + .06); },
+  moon: (s, t) => { s.tone(620, t, .16, { f2: 470, vol: .055 }); s.tone(540, t + .13, .22, { f2: 400, vol: .045 }); },
+  rest: (s, t) => { [261.63, 392, NOTE.E5].forEach((f, i) => s.tone(f, t + i * .12, 1.5, { vol: .038, attack: .12 })); },
+  breathIn: (s, t, k, o) => s.tone(196, t, (o && o.dur) || 4, { f2: 262, vol: .026, attack: .7 }),
+  breathOut: (s, t, k, o) => s.tone(262, t, (o && o.dur) || 4, { f2: 175, vol: .02, attack: .35 }),
+  save: (s, t) => { s.tone(NOTE.G5, t, .22, { vol: .05 }); s.tone(NOTE.C6, t + .08, .34, { vol: .05 }); },
+};
+const SND = { like: 'like', unlike: 'unpick', fav: 'fav', unfav: 'unpick', fin: 'fin', ast: 'ast', tick: 'tap', hold: 'tap' };
+function buzz(kind, snd) {
+  Sfx.play(snd === undefined ? SND[kind] : snd);
   if (!S.v.haptics) return;
   if (NATIVE) { Native.fire('haptic', kind); return; }
   if (navigator.vibrate) navigator.vibrate({ like: 12, fav: [8, 40, 10], fin: [14, 50, 22], ast: 10, hold: 12, tick: 6 }[kind] || 0);
@@ -908,7 +1011,7 @@ function updateCheckbar() {
 }
 let items = [], byId = new Map(), seq = 0, folder = null, dirHandle = null;
 const meta = new Map();
-const view = { tab: 'gallery', kind: 'all', q: '', tag: null, gopen: new Set(), gscroll: 0, list: [], sort: LS.get('sort', { gallery: 'new', likes: 'added', favs: 'added' }) };
+const view = { tab: 'gallery', kind: 'all', q: '', tag: null, col: null, gopen: new Set(), gscroll: 0, list: [], sort: LS.get('sort', { gallery: 'new', likes: 'added', favs: 'added' }) };
 const BLANK = { like: 0, fav: 0, fin: 0, finAt: 0, ast: 0, astAt: 0 };
 const M = it => { const m = meta.get(it.key); return m ? { ...BLANK, ...m } : { ...BLANK }; };
 const points = it => { const m = M(it); return m.fin + m.ast * S.v.astWorth; };   // an assist is worth part of a finish (half by default)
@@ -1114,11 +1217,17 @@ function groupsData() {
     }
   }
   const sorted = m => [...m.values()].sort((a, b) => b.n - a.n || a.t.localeCompare(b.t));
-  return { character: sorted(g.character), copyright: sorted(g.copyright), artist: sorted(g.artist), general: sorted(g.general), untagged, waiting };
+  const byKey = new Map(); for (const it of items) byKey.set(it.key, it);
+  const cols = Cols.all().map(c => ({ c, files: c.keys.map(k => byKey.get(k)).filter(it => it && !it.hidden && (view.kind === 'all' || it.kind === view.kind)) }))
+    .filter(x => x.files.length && (!terms.length || terms.every(t => x.c.name.toLowerCase().includes(t))));
+  return { cols, character: sorted(g.character), copyright: sorted(g.copyright), artist: sorted(g.artist), general: sorted(g.general), untagged, waiting };
 }
 function renderGroups() {
   const d = groupsData(), q = view.q.trim();
-  let h = '';
+  let h = d.cols.length ? `<section class="gsec"><h2>Collections <span>${d.cols.length}</span></h2><div class="gcards">${d.cols.map(({ c, files }) => {
+    const src = tileSrc(files[0]);
+    return `<button class="gcard" data-col="${esc(c.id)}"><span class="gpic" data-cover="${files[0].id}">${src ? `<img alt="" src="${esc(src)}">` : icon('copies')}</span><b>${esc(c.name)}</b><small>${esc(plural(files.length, 'file', 'files'))}</small></button>`;
+  }).join('')}</div></section>` : '';
   for (const [ty, title] of GROUPS) {
     const l = d[ty]; if (!l.length) continue;
     const open = view.gopen.has(ty) || q, show = open ? l : l.slice(0, 9);
@@ -1147,18 +1256,22 @@ function groupTypeName(t) {
   for (const it of items) { const p = tagData(it); if (p && p.tags.includes(t)) { const ty = p.types[t] || 'general'; return { character: 'Character', copyright: 'Series', artist: 'Artist' }[ty] || 'Tag'; } }
   return 'Tag';
 }
-const groupHead = n => `<div class="ghead"><button class="ib" data-a="group-back" aria-label="Back to Groups">${icon('back')}</button><h2>${esc(pretty(view.tag))}<small>${esc(groupTypeName(view.tag))}, ${esc(plural(n, 'file', 'files'))}</small></h2></div>`;
-function groupBack() { view.tag = null; render(); requestAnimationFrame(() => scrollTo(0, view.gscroll)); }
-function openGroup(t) {
-  view.gscroll = scrollY; view.tag = t; render(); scrollTo(0, 0);
+const groupHead = n => {
+  const c = view.col ? Cols.get(view.col) : null;
+  return `<div class="ghead"><button class="ib" data-a="group-back" aria-label="Back to Groups">${icon('back')}</button><h2>${esc(c ? c.name : pretty(view.tag))}<small>${c ? 'Collection' : esc(groupTypeName(view.tag))}, ${esc(plural(n, 'file', 'files'))}</small></h2>${c ? `<button class="ib" data-a="col-del" aria-label="Delete this collection">${icon('trash')}</button>` : ''}</div>`;
+};
+function groupBack() { view.tag = view.col = null; render(); requestAnimationFrame(() => scrollTo(0, view.gscroll)); }
+function openGroup(t, col) {
+  view.gscroll = scrollY; view.tag = col ? null : t; view.col = col || null; render(); scrollTo(0, 0);
   pushLayer(groupBack);
 }
 
 function currentList() {
   const terms = view.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if (view.tab === 'groups' && !view.tag) return [];
+  if (view.tab === 'groups' && !view.tag && !view.col) return [];
+  const cs = view.tab === 'groups' && view.col ? new Set((Cols.get(view.col) || { keys: [] }).keys) : null;
   const l = items.filter(it => !it.hidden
-    && (view.tab === 'gallery' || (view.tab === 'groups' ? hasTag(it, view.tag) : view.tab === 'likes' ? M(it).like : M(it).fav))
+    && (view.tab === 'gallery' || (view.tab === 'groups' ? (cs ? cs.has(it.key) : hasTag(it, view.tag)) : view.tab === 'likes' ? M(it).like : M(it).fav))
     && (view.kind === 'all' || it.kind === view.kind)
     && (!terms.length || matches(it, terms)));
   const by = {
@@ -1206,8 +1319,8 @@ function render() {
   updateCounts();
   if (io) io.disconnect();
   Thumbs.visible.clear();
-  if (view.tab === 'groups' && !view.tag) { renderGroups(); return; }
-  if (!list.length) { main.innerHTML = (view.tag ? groupHead(0) : '') + emptyHTML(); return; }
+  if (view.tab === 'groups' && !view.tag && !view.col) { renderGroups(); return; }
+  if (!list.length) { main.innerHTML = (view.tag || view.col ? groupHead(0) : '') + emptyHTML(); return; }
   const s = sortOf(); let html = '';
   if ((s === 'new' || s === 'old') && S.v.months) {
     let cur = null, buf = [];
@@ -1218,7 +1331,7 @@ function render() {
     const label = { new: 'Newest first', old: 'Oldest first', name: 'By name', fin: 'Most points first', rand: 'Shuffled', added: view.tab === 'likes' ? 'Recently liked first' : 'Recently added first' }[s];
     html = `<section class="sec"><h2>${esc(label)}, ${esc(plural(list.length, 'file', 'files'))}</h2><div class="grid">${list.map(tileHTML).join('')}</div></section>`;
   }
-  main.innerHTML = (view.tag ? groupHead(list.length) : '') + html;
+  main.innerHTML = (view.tag || view.col ? groupHead(list.length) : '') + html;
   io = new IntersectionObserver(es => {
     for (const e of es) {
       const it = byId.get(+e.target.dataset.id); if (!it) continue;
@@ -1252,7 +1365,7 @@ function updateCounts() {
 }
 function setTitle() { $('#ftitle').textContent = view.tab === 'likes' ? cName('like') : view.tab === 'favs' ? cName('fav') : view.tab === 'groups' ? 'Groups' : (S.v.title || (folder ? folder.name : 'Gallery')); }
 function setTab(t) {
-  if (view.tag) { const i = Layers.indexOf(groupBack); view.tag = null; if (i > -1 && i === Layers.length - 1) popLayer(1); }
+  if (view.tag || view.col) { const i = Layers.indexOf(groupBack); view.tag = view.col = null; if (i > -1 && i === Layers.length - 1) popLayer(1); }
   view.tab = t;
   $$('#nav [data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   setTitle(); render(); scrollTo(0, 0);
@@ -1502,6 +1615,7 @@ function closeViewerNow() {
   if (V.dirty) { V.dirty = false; render(); }
   const el = last && tileEl(last);
   if (el) { const r = el.getBoundingClientRect(); if (r.top < 110 || r.bottom > innerHeight - 90) el.scrollIntoView({ block: 'center' }); }
+  if (Play.back) { const f = Play.back; Play.back = null; setTimeout(f, 80); }
 }
 function go(dir) {
   if (V.anim) return;
@@ -2477,7 +2591,7 @@ function setCounters() {
     + pickerGroup('fin', 'First counter', CICONS) + pickerGroup('ast', 'Second counter', CICONS)
     + `<p class="sh">Auto ${esc(cName('ast'))}</p><div class="grp">${segCell('autoAst', `Add one ${esc(cName('ast'))} by itself after`, [[0, 'Off'], [30, '30 s'], [60, '1 min'], [120, '2 min'], [300, '5 min']], 'Of staying on the same file in the viewer. Once per file each time you open it. The slideshow has its own switch.')}</div>
     <p class="sh">Scoring</p><div class="grp">${segCell('astWorth', `One ${esc(cName('ast'))} is worth`, WORTH, `of a ${esc(cName('fin'))}, when sorting by points`)}</div>
-    <p class="sh">Feel</p><div class="grp">${segCell('fx', 'Celebration', [['full', 'Full'], ['simple', 'Simple'], ['off', 'Off']])}${togCell('haptics', 'Vibrate')}</div>`;
+    <p class="sh">Feel</p><div class="grp">${segCell('fx', 'Celebration', [['full', 'Full'], ['simple', 'Simple'], ['off', 'Off']])}${togCell('haptics', 'Vibrate')}${togCell('sfx', 'Sound effects', 'Soft little sounds for likes, counters, games and the rest screen, at your media volume')}</div>`;
 }
 function setMarks() {
   return pageHead(`${cName('like')} and ${cName('fav')}`) + `<div class="cprev" id="cprev" data-kinds="like,fav">${counterPreview(['like', 'fav'])}</div><p class="foot" style="margin-top:0;text-align:center">Tap them to try. The names are also the tabs at the bottom.</p>`
@@ -3007,6 +3121,7 @@ $('#bshuffle').onclick = () => {
 };
 main.addEventListener('click', e => {
   const gm = e.target.closest('[data-gmore]'); if (gm) { view.gopen.add(gm.dataset.gmore); render(); return; }
+  const gc = e.target.closest('[data-col]'); if (gc) { openGroup(null, gc.dataset.col); return; }
   const gb = e.target.closest('[data-group]'); if (gb) { openGroup(gb.dataset.group); return; }
   const a = e.target.closest('[data-a]'); if (a) { act(a.dataset.a, a); return; }
   const t = e.target.closest('.tile'); if (!t) return;
@@ -3100,7 +3215,13 @@ function act(name) {
     case 'set-back': if (sheetDepth > 1) popLayer(); else { openSheet(settingsHTML('home'), { type: 'settings', page: 'home' }); scrim.firstElementChild.scrollTop = 0; } break;
     case 'demo-fin': case 'demo-ast': case 'demo-like': case 'demo-fav': { const b = $(`[data-a="${name}"]`, sheet); if (b) celebrate(b, name.slice(5)); } break;
     case 'trash-one': if (it) trashItems([it]); break;
-    case 'group-back': if (view.tag) { if (Layers[Layers.length - 1] === groupBack) popLayer(1); else groupBack(); } break;
+    case 'col-del': {
+      const r = Cols.del(view.col); if (!r) break;
+      if (Layers[Layers.length - 1] === groupBack) popLayer(1); else groupBack();
+      toast(`Deleted “${r.c.name}”`, 'Undo', () => { Cols.put(r.c, r.i); if (view.tab === 'groups' && !view.tag && !view.col) render(); });
+      break;
+    }
+    case 'group-back': if (view.tag || view.col) { if (Layers[Layers.length - 1] === groupBack) popLayer(1); else groupBack(); } break;
     case 'rest-preview': closeAll(); setTimeout(() => Rest.show('break'), 250); break;
     case 'hidden-delete': {
       const b = $('[data-a="hidden-delete"]', sheet);
@@ -3524,7 +3645,7 @@ function restSkyLoop() {
 }
 // Choosing rest: a new star, then the app goes to the background (in the browser, the rest screen stays).
 $('#restNow').onclick = () => {
-  if (!Rest.rested) { Rest.rested = true; WB.addStar(); buzz('fav'); restSkyLoop(); Rest.skyText(); }
+  if (!Rest.rested) { Rest.rested = true; WB.addStar(); buzz('fav', 'rest'); restSkyLoop(); Rest.skyText(); }
   $('#restTitle').textContent = Rest.reason === 'quiet' ? 'Sleep well' : 'Good call';
   $('#restMsg').textContent = 'A new star for your sky. See you later.';
   $('#restNow').hidden = true; $('#restSnooze').hidden = true;
@@ -3535,24 +3656,24 @@ $('#restAnyway').onclick = () => { LS.set('wbSkip', WB.quietEnd()); Rest.hide();
 $('#restBack').onclick = () => Rest.hide();
 $('#ideaNext').onclick = () => { Rest.ideaI++; Rest.idea(); };
 $('#moon').onclick = () => {
-  const m = $('#moon'); m.classList.add('awake'); buzz('tick');
+  const m = $('#moon'); m.classList.add('awake'); buzz('tick', 'moon');
   if (!reduced) m.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg) scale(1.04)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0)' }], { duration: 650, easing: 'ease-out' });
   $('#moonSay').textContent = pick(MOON.filter(x => x !== $('#moonSay').textContent));
   clearTimeout(m._t); m._t = setTimeout(() => m.classList.remove('awake'), 2600);
 };
 {
   const b = $('#breath'), ms = () => Math.max(200, +LS.get('breathMs', 4000) || 4000);
-  let held = false, full = false, t = 0, t2 = 0;
+  let held = false, full = false, t = 0, t2 = 0, inG = null;
   b.addEventListener('pointerdown', e => {
     e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (err) { /* fine */ }
-    held = true; full = false; clearTimeout(t2); t2 = setTimeout(() => { full = true; }, ms() * .85); b.style.transitionDuration = ms() + 'ms'; b.classList.add('in'); b.textContent = 'Breathe in…'; buzz('tick');
+    held = true; full = false; clearTimeout(t2); t2 = setTimeout(() => { full = true; }, ms() * .85); b.style.transitionDuration = ms() + 'ms'; b.classList.add('in'); b.textContent = 'Breathe in…'; buzz('tick', false); inG = Sfx.play('breathIn', { dur: ms() / 1000 });
     clearTimeout(t); t = setTimeout(() => { if (held) b.textContent = 'Now let go'; }, ms());
   });
   const release = () => {
     if (!held) return;
-    held = false; clearTimeout(t); clearTimeout(t2); b.classList.remove('in');
+    held = false; clearTimeout(t); clearTimeout(t2); b.classList.remove('in'); Sfx.hush(inG); inG = null;
     if (!full) { b.textContent = 'Hold a little longer'; setTimeout(() => { if (!held) b.textContent = 'Hold to breathe in'; }, 1600); return; }
-    b.textContent = 'Breathe out…'; Rest.breaths++;
+    b.textContent = 'Breathe out…'; Rest.breaths++; Sfx.play('breathOut', { dur: ms() / 1000 });
     setTimeout(() => {
       if (held) return;
       b.textContent = 'Hold to breathe in';
@@ -3604,7 +3725,7 @@ const Fun = {
     b.onclick = () => {
       a.pause(); b.style.pointerEvents = 'none';
       b.animate([{ opacity: 1, filter: 'brightness(1)' }, { opacity: 0, filter: 'brightness(3)' }], { duration: 420 }).onfinish = () => { a.cancel(); b.remove(); this.schedule(); };
-      LS.set('wbCaught', (+LS.get('wbCaught', 0) || 0) + 1); buzz('fav');
+      LS.set('wbCaught', (+LS.get('wbCaught', 0) || 0) + 1); buzz('fav', 'star');
       setTimeout(() => { if (!Play.surprise('The star picked this one. Make a wish.')) care(pick(WISHES), 'Thanks', '', null); }, 300);
     };
   },
@@ -3620,113 +3741,259 @@ async function peekThumb(it) {
   }
   return it.thumb || it.quick || '';
 }
-const picHTML = (it, tag = 'span', cls = 'pic', attrs = '') => `<${tag} class="${cls}${S.v.blur ? ' fblur' : ''}" data-tid="${it.id}"${attrs}>${it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : icon(it.kind === 'video' ? 'video' : 'image')}</${tag}>`;
-function fillPics(list) {   // fill thumbnails in as they arrive
+const picHTML = (it, tag = 'span', cls = 'pic', attrs = '', extra = '') => `<${tag} class="${cls}${S.v.blur ? ' fblur' : ''}" data-tid="${it.id}"${attrs}>${it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : icon(it.kind === 'video' ? 'video' : 'image')}${extra}</${tag}>`;
+function fillPics(list) {   // thumbnails fill in as they arrive
   for (const it of list) peekThumb(it).then(u => {
     if (!u) return;
-    for (const el of sheet.querySelectorAll(`[data-tid="${it.id}"]`)) { if (!el.querySelector('img')) el.innerHTML = `<img alt="" src="${esc(u)}">`; }
+    for (const el of sheet.querySelectorAll(`[data-tid="${it.id}"]`)) {
+      if (el.querySelector('img')) continue;
+      const ph = el.querySelector(':scope > svg.i'); if (ph) ph.remove();
+      el.insertAdjacentHTML('afterbegin', `<img alt="" src="${esc(u)}">`);
+    }
   });
 }
+const rare = it => { const m = M(it); return !!(m.like || m.fav || m.fin || m.ast); };
+const ROUND = n => n === 2 ? 'Final' : n === 4 ? 'Semifinal' : n === 8 ? 'Quarterfinal' : `Round of ${n}`;
+const Cols = {   // saved picks, shown in Groups
+  all() { const a = LS.get('cols', []); return Array.isArray(a) ? a.filter(c => c && c.id && Array.isArray(c.keys)) : []; },
+  get(id) { return this.all().find(c => c.id === id) || null; },
+  save(name, list) {
+    const c = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: String(name || '').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Picks', at: Date.now(), keys: list.map(it => it.key) };
+    LS.set('cols', [c, ...this.all()].slice(0, 100)); return c;
+  },
+  del(id) { const a = this.all(), i = a.findIndex(c => c.id === id); if (i < 0) return null; const [c] = a.splice(i, 1); LS.set('cols', a); return { c, i }; },
+  put(c, i) { const a = this.all(); a.splice(Math.min(i, a.length), 0, c); LS.set('cols', a); },
+};
 const Play = {
-  g: null,
+  g: null, res: null, back: null, src: LS.get('playSrc', 'all'),
+  pool() {
+    const p = playPool(), s = this.src;
+    return s === 'likes' ? p.filter(it => M(it).like) : s === 'favs' ? p.filter(it => M(it).fav) : s === 'new' ? p.filter(it => !rare(it)) : p;
+  },
+  srcName() { return { all: 'everything', likes: cName('like'), favs: cName('fav'), new: 'unmarked files' }[this.src] || 'everything'; },
+  sheet(html) { openSheet(html, { type: 'play' }); },
+  head: (t, sub = '') => `<div class="shead"><button class="ib" data-play="home" aria-label="Back to Play">${icon('back')}</button><h3>${esc(t)}</h3></div>${sub ? `<p class="pnote">${sub}</p>` : ''}`,
+  few(n) { toast(`Not enough files in ${this.srcName()} to play. ${n} needed.`); Sfx.play('unpick'); },
   home() {
     this.g = null;
-    openSheet(`<h3>Play</h3><p class="pnote">Little games with your own files.</p>
+    const n = this.pool().length;
+    this.sheet(`<h3>Play</h3><p class="pnote">Little games with your own files. Each one ends with everything you picked.</p>
+      <div class="seg sm psrc" role="group" aria-label="Play with">${[['all', 'Everything'], ['likes', cName('like')], ['favs', cName('fav')], ['new', 'Unmarked']].map(([k, l]) => `<button data-play="src" data-v="${k}" aria-pressed="${this.src === k}">${esc(l)}</button>`).join('')}</div>
+      <p class="pnote" style="margin-top:8px">${esc(plural(n, 'file', 'files'))} to play with.</p>
       <div class="games">
-        <button class="game" data-play="cards">${icon('copies')}<b>Pick a card</b><small>Three face down. Flip one.</small></button>
-        <button class="game" data-play="duel">${icon('crown')}<b>This or that</b><small>Two at a time. Keep the one you like.</small></button>
+        <button class="game" data-play="duel">${icon('crown')}<b>This or that</b><small>Head to head in a bracket until one is left.</small></button>
+        <button class="game" data-play="cards">${icon('copies')}<b>Pick a card</b><small>Five deals. Flip one card each time and build a hand.</small></button>
+        <button class="game" data-play="bag">${icon('grid')}<b>Grab bag</b><small>Nine at a time. Tap every one you like.</small></button>
         <button class="game" data-play="capsule">${icon('moon')}<b>Time capsule</b><small>Something you saved a while back.</small></button>
-        <button class="game" data-play="surprise">${icon('sparkle')}<b>Surprise me</b><small>Straight to a random file.</small></button>
-      </div>`, { type: 'play' });
+        <button class="game small" data-play="surprise">${icon('sparkle')}<b>Surprise me</b><small>Straight to a random file.</small></button>
+      </div>`);
   },
-  head: t => `<div class="shead"><button class="ib" data-play="home" aria-label="Back to Play">${icon('back')}</button><h3>${esc(t)}</h3></div>`,
-  few() { toast('Add a few more files to play'); },
-  open(it, list) {
+  open(it, list, fromRes) {
     const l = list && list.includes(it) ? list : [it, ...shuffled(playPool().filter(x => x !== it))];
-    closeAll(); setTimeout(() => openViewer(l, l.indexOf(it)), 260);
+    closeAll(); setTimeout(() => { openViewer(l, l.indexOf(it)); if (fromRes) this.back = () => { if (!V.open && !sheetOpen && this.res) this.results(); }; }, 260);
   },
   surprise(msg) {
-    const pool = playPool(); if (!pool.length) return false;
-    const l = shuffled(pool);
-    if (sheetOpen || V.open) closeAll();
-    setTimeout(() => { openViewer(l, 0); toast(msg || 'Surprise'); }, sheetOpen || V.open ? 260 : 0);
+    const pool = msg ? playPool() : this.pool(); if (!pool.length) return false;
+    const l = shuffled(pool), was = sheetOpen || V.open;
+    if (was) closeAll();
+    setTimeout(() => { openViewer(l, 0); toast(msg || 'Surprise'); }, was ? 260 : 0);
+    Sfx.play('sparkle');
     return true;
   },
+
+  // This or that: a bracket of 8, 16 or 32. Every match you pick a winner; the last one standing is the champion.
+  duelSetup() {
+    const n = this.pool().length, last = LS.get('duelSize', 8), opts = n >= 8 ? [8, 16, 32] : [4];
+    const sizes = opts.filter(k => k <= n);
+    if (!sizes.length) return this.few(4);
+    const size = sizes.includes(last) ? last : sizes[0];
+    this.g = { type: 'setup', size };
+    this.sheet(this.head('This or that', `A bracket from ${esc(this.srcName())}. Pick a winner each match until one is left.`) + `
+      <h4>How many files</h4><div class="seg" role="group" aria-label="How many files">${opts.map(k => `<button data-play="size" data-v="${k}" aria-pressed="${k === size}"${k > n ? ' disabled' : ''}>${k}</button>`).join('')}</div>
+      <p class="pnote" style="margin-top:8px" id="duelInfo">${size - 1} picks.</p>
+      <div class="btns" style="margin-top:14px"><button class="btn primary" data-play="duel-go">Start</button></div>`);
+  },
+  duel(size) {
+    const pool = this.pool(); if (pool.length < size) return this.few(size);
+    LS.set('duelSize', size);
+    this.g = { type: 'duel', size, cur: shuffled(pool).slice(0, size), next: [], i: 0, done: 0, reach: new Map(), busy: false };
+    Sfx.play('deal'); this.duelDraw();
+  },
+  duelDraw() {
+    const g = this.g, a = g.cur[g.i * 2], b = g.cur[g.i * 2 + 1], matches = g.cur.length / 2;
+    fillPics([a, b]);
+    this.sheet(this.head('This or that') + `<p class="pnote">${ROUND(g.cur.length)}${matches > 1 ? `, match ${g.i + 1} of ${matches}` : ''}. Tap the one you’d keep.</p>
+      <div class="prog" aria-hidden="true"><i style="width:${(g.done / (g.size - 1) * 100).toFixed(1)}%"></i></div>
+      <div class="duel">${picHTML(a, 'button', '', ' data-play="keep" data-i="0" aria-label="Keep the left one"')}${picHTML(b, 'button', '', ' data-play="keep" data-i="1" aria-label="Keep the right one"')}</div>
+      <button class="dicebtn" data-play="dice">Can’t decide? Roll for it</button>`);
+    // the next pair loads while you choose
+    const n = g.cur[g.i * 2 + 2]; if (n) { peekThumb(n); if (g.cur[g.i * 2 + 3]) peekThumb(g.cur[g.i * 2 + 3]); }
+  },
+  keep(i, rolled) {
+    const g = this.g; if (!g || g.type !== 'duel' || g.busy) return;
+    const a = g.cur[g.i * 2], b = g.cur[g.i * 2 + 1], win = i ? b : a;
+    g.busy = true; Sfx.play(rolled ? 'dice' : 'pick', Math.min(12, g.done)); buzz('tick', false);
+    const els = $$('.duel button', sheet);
+    if (els[i]) els[i].classList.add('win'); if (els[1 - i]) els[1 - i].classList.add('lose');
+    g.next.push(win); g.reach.set(win.id, (g.reach.get(win.id) || 0) + 1); g.done++; g.i++;
+    setTimeout(() => {
+      g.busy = false;
+      if (g.i * 2 >= g.cur.length) { g.cur = g.next; g.next = []; g.i = 0; }
+      if (g.cur.length === 1) this.duelEnd(); else this.duelDraw();
+    }, reduced ? 80 : 330);
+  },
+  duelEnd() {
+    const g = this.g, top = Math.log2(g.size);
+    const picks = [...g.reach.entries()].sort((x, y) => y[1] - x[1]).map(([id]) => byId.get(id)).filter(Boolean);
+    const label = it => { const r = g.reach.get(it.id), left = top - r; return left === 0 ? ['Winner', true] : left === 1 ? ['Final', false] : [`Top ${2 ** left}`, false]; };
+    Sfx.play('win'); buzz('fin', false);
+    this.results({ title: 'This or that', sub: `Your winner, and every file you picked along the way.`, list: picks, ranks: picks.map(label), again: 'duel' });
+  },
+
+  // Pick a card: five deals of three face-down cards. The one you flip goes in your hand.
   cards() {
-    const pool = playPool(); if (pool.length < 3) return this.few();
-    const hand = shuffled(pool).slice(0, 3); this.g = { type: 'cards', hand, picked: -1 };
-    fillPics(hand);
-    openSheet(this.head('Pick a card') + `<p class="pnote">Whichever you flip is yours to look at.</p>
-      <div class="deal">${hand.map((it, i) => `<button class="pcard" data-play="flip" data-i="${i}" aria-label="Card ${i + 1}"><span class="back">${icon('sparkle')}</span>${picHTML(it, 'span', 'face')}</button>`).join('')}</div>
-      <div class="btns"><button class="btn primary" data-play="open" hidden>Open it</button><button class="btn ghost" data-play="cards">Deal again</button></div>`, { type: 'play' });
+    const pool = this.pool(); if (pool.length < 3) return this.few(3);
+    this.g = { type: 'cards', deals: Math.min(5, Math.floor(pool.length / 3)), deal: 0, hand: [], left: shuffled(pool), cards: [], picked: -1 };
+    this.cardsDeal();
+  },
+  cardsDeal() {
+    const g = this.g; g.cards = g.left.splice(0, 3); g.picked = -1; fillPics(g.cards);
+    const slots = Array.from({ length: g.deals }, (_, k) => g.hand[k] ? picHTML(g.hand[k], 'span', 'got') : `<span>${icon('sparkle')}</span>`).join('');
+    this.sheet(this.head('Pick a card') + `<p class="pnote">Deal ${g.deal + 1} of ${g.deals}. Flip one. Gold cards are ones you’ve marked before.</p>
+      <div class="deal">${g.cards.map((it, i) => `<button class="pcard deal${rare(it) ? ' rare' : ''}" data-play="flip" data-i="${i}" aria-label="Card ${i + 1}"><span class="back">${icon('sparkle')}</span>${picHTML(it, 'span', 'face', '', rare(it) ? '<i class="rar">★ Gold</i>' : '')}</button>`).join('')}</div>
+      <div class="hand" aria-label="Your hand">${slots}</div>
+      <div class="btns"><button class="btn primary" data-play="next-deal" hidden>${g.deal + 1 < g.deals ? 'Next deal' : 'See your hand'}</button></div>`);
+    Sfx.play('deal');
   },
   flip(i) {
     const g = this.g; if (!g || g.type !== 'cards') return;
-    if (g.picked >= 0) { if (i === g.picked) this.open(g.hand[i]); return; }
-    g.picked = i; buzz('fav');
+    if (g.picked >= 0) { if (i === g.picked) this.next(); return; }
+    g.picked = i; g.hand.push(g.cards[i]);
     const cs = $$('.pcard', sheet); cs[i].classList.add('up');
-    setTimeout(() => cs.forEach((c, j) => { if (j !== i) c.classList.add('up', 'dim'); }), 900);
-    const o = sheet.querySelector('[data-play="open"]'); if (o) o.hidden = false;
-    g.it = g.hand[i];
+    Sfx.play('flip'); buzz('tick', false);
+    if (rare(g.cards[i])) setTimeout(() => Sfx.play('sparkle'), 260);
+    setTimeout(() => cs.forEach((c, j) => { if (j !== i) c.classList.add('up', 'dim'); }), 850);
+    const slot = $$('.hand span', sheet)[g.hand.length - 1];
+    if (slot) { slot.outerHTML = picHTML(g.cards[i], 'span', 'got'); fillPics([g.cards[i]]); }
+    const nb = sheet.querySelector('[data-play="next-deal"]'); if (nb) nb.hidden = false;
   },
-  duel() {
-    const pool = playPool(); if (pool.length < 2) return this.few();
-    const q = shuffled(pool).slice(0, 9);
-    this.g = { type: 'duel', champ: q[0], q: q.slice(1), round: 1, total: Math.min(8, q.length - 1) };
-    this.duelDraw();
+  next() {
+    const g = this.g; if (!g || g.type !== 'cards' || g.picked < 0) return;
+    g.deal++;
+    if (g.deal < g.deals && g.left.length >= 3) this.cardsDeal();
+    else { Sfx.play('win'); this.results({ title: 'Pick a card', sub: 'Your hand.', list: g.hand, ranks: g.hand.map(it => rare(it) ? ['★ Gold', true] : null), again: 'cards' }); }
   },
-  duelDraw() {
-    const g = this.g, a = g.champ, b = g.q[0]; fillPics([a, b]);
-    openSheet(this.head('This or that') + `<p class="pnote">Round ${g.round} of ${g.total}. Tap the one you’d keep.</p>
-      <div class="duel">${picHTML(a, 'button', g.round > 1 ? 'champ' : '', ' data-play="keep" data-i="0" aria-label="Keep the left one"')}${picHTML(b, 'button', '', ' data-play="keep" data-i="1" aria-label="Keep the right one"')}</div>`, { type: 'play' });
+
+  // Grab bag: nine at a time, pick as many as you like, four times over.
+  bag() {
+    const pool = this.pool(); if (pool.length < 4) return this.few(4);
+    this.g = { type: 'bag', rounds: Math.min(4, Math.ceil(pool.length / 9)), round: 0, left: shuffled(pool), shown: [], picks: [] };
+    this.bagDeal();
   },
-  keep(i) {
-    const g = this.g; if (!g || g.type !== 'duel' || g.busy) return;
-    const win = i ? g.q[0] : g.champ; g.busy = true; buzz('tick');
-    const els = $$('.duel button', sheet);
-    if (!reduced) { els[i].animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }, { transform: 'scale(1)' }], { duration: 260 }); els[1 - i].animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.9)' }], { duration: 260, fill: 'forwards' }); }
-    setTimeout(() => {
-      g.busy = false; g.champ = win; g.q.shift(); g.round++;
-      if (g.round > g.total || !g.q.length) this.crown(); else this.duelDraw();
-    }, reduced ? 60 : 300);
+  bagDeal() {
+    const g = this.g; g.shown = g.left.splice(0, 9); fillPics(g.shown);
+    this.sheet(this.head('Grab bag') + `<p class="pnote">Bag ${g.round + 1} of ${g.rounds}. Tap every one you like.</p>
+      <div class="prog" aria-hidden="true"><i style="width:${(g.round / g.rounds * 100).toFixed(1)}%"></i></div>
+      <div class="bag">${g.shown.map((it, i) => picHTML(it, 'button', '', ` data-play="grab" data-i="${i}" aria-pressed="${g.picks.includes(it)}" aria-label="File ${i + 1}"`)).join('')}</div>
+      <div class="btns"><button class="btn primary" data-play="bag-next">${this.bagLabel()}</button></div>`);
+    Sfx.play('deal');
   },
-  crown() {
-    const it = this.g.champ; this.g = { type: 'show', it }; buzz('fin');
-    const liked = !!M(it).like;
-    openSheet(this.head('This or that') + `<div class="pshow">${icon('crown', 'i cr')}<h4>Tonight’s pick</h4>${picHTML(it, 'button', 'pic', ' data-play="open" aria-label="Open it"')}</div>
-      <div class="btns"><button class="btn primary" data-play="open">Open it</button>${liked ? '' : `<button class="btn ghost" data-play="like">${cIcon('like')}Add to ${esc(cName('like'))}</button>`}<button class="btn ghost" data-play="duel">Play again</button></div>`, { type: 'play' });
-    fillPics([it]);
+  bagLabel() { const g = this.g, n = g.picks.length, last = g.round + 1 >= g.rounds || !g.left.length; return `${last ? 'See your picks' : 'Next bag'}${n ? ` (${n} picked)` : ''}`; },
+  grab(i, el) {
+    const g = this.g; if (!g || g.type !== 'bag') return;
+    const it = g.shown[i], k = g.picks.indexOf(it);
+    if (k > -1) { g.picks.splice(k, 1); el.setAttribute('aria-pressed', 'false'); Sfx.play('unpick'); }
+    else { g.picks.push(it); el.setAttribute('aria-pressed', 'true'); Sfx.play('pick', Math.min(12, g.picks.length - 1)); }
+    buzz('tick', false);
+    const nb = sheet.querySelector('[data-play="bag-next"]'); if (nb) nb.textContent = this.bagLabel();
   },
+  bagNext() {
+    const g = this.g; if (!g || g.type !== 'bag') return;
+    g.round++;
+    if (g.round < g.rounds && g.left.length) this.bagDeal();
+    else { if (g.picks.length) Sfx.play('win'); this.results({ title: 'Grab bag', sub: g.picks.length ? 'Everything you grabbed.' : '', list: g.picks, again: 'bag' }); }
+  },
+
+  // Every game ends here: your picks, to open, save as a collection, or add to Likes.
+  results(r) {
+    if (r) { this.res = { ...r, saved: null }; this.g = { type: 'res' }; }
+    r = this.res; if (!r) return this.home();
+    const list = r.list.filter(it => byId.get(it.id) === it && !it.hidden);
+    if (!list.length) {
+      this.sheet(this.head(r.title) + `<div class="pshow">${icon('sparkle', 'i cr')}<h4>Nothing picked this time</h4><p class="pnote">That’s fine. Play again whenever.</p></div>
+        <div class="btns"><button class="btn primary" data-play="${r.again}">Play again</button></div>`);
+      return;
+    }
+    const unliked = list.filter(it => !M(it).like).length, d = new Date();
+    const name = `${r.title}, ${d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+    fillPics(list);
+    this.sheet(this.head(r.title, `${esc(r.sub)} ${esc(plural(list.length, 'file', 'files'))}.`) + `
+      <div class="rgrid">${list.map((it, i) => { const k = r.ranks && r.ranks[r.list.indexOf(it)]; return picHTML(it, 'button', '', ` data-play="res-open" data-i="${i}" aria-label="Open file ${i + 1}"`, k ? `<i class="rk${k[1] ? ' gold' : ''}">${esc(k[0])}</i>` : ''); }).join('')}</div>
+      ${r.saved ? `<p class="saved">Saved as “${esc(r.saved.name)}” in Groups.</p>` : `<div class="savebox"><input id="colName" value="${esc(name)}" maxlength="40" aria-label="Collection name"><button class="btn ghost" data-play="save">Save</button></div>`}
+      <div class="btns"><button class="btn primary" data-play="res-all">Open all</button>${unliked ? `<button class="btn ghost" data-play="res-like">${cIcon('like')}Add ${unliked === list.length ? 'all ' : ''}to ${esc(cName('like'))}</button>` : ''}<button class="btn ghost" data-play="${r.again}">Play again</button></div>`);
+    this.res.shown = list;
+  },
+
   capsule() {
-    const pool = playPool(); if (!pool.length) return this.few();
+    const pool = this.pool(); if (!pool.length) return this.few(1);
     const now = Date.now(), day = new Date().getDate(), DAY = 864e5;
     const old = pool.filter(it => it.mtime && now - it.mtime > 21 * DAY);
     const same = old.filter(it => Math.abs(new Date(it.mtime).getDate() - day) <= 1);
-    const from = same.length ? same : old.length ? old : pool, it = pick(from);
+    const it = pick(same.length ? same : old.length ? old : pool);
     this.g = { type: 'show', it };
     const d = it.mtime ? new Date(it.mtime) : null, ago = d ? Math.round((now - it.mtime) / DAY) : 0;
     const when = !d ? 'A while back' : ago < 45 ? `${ago} days ago` : ago < 700 ? `About ${Math.round(ago / 30.4)} months ago` : `About ${Math.round(ago / 365)} years ago`;
-    openSheet(this.head('Time capsule') + `<div class="pshow">${picHTML(it, 'button', 'pic', ' data-play="open" aria-label="Open it"')}<h4>${esc(when)}</h4><p class="pnote">${d ? `Saved ${esc(d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }))}` : ''}${same.includes(it) ? '. Around this day of the month.' : ''}</p></div>
-      <div class="btns"><button class="btn primary" data-play="open">Open it</button><button class="btn ghost" data-play="capsule">Another one</button></div>`, { type: 'play' });
-    fillPics([it]);
+    this.sheet(this.head('Time capsule') + `<div class="pshow">${picHTML(it, 'button', 'pic', ' data-play="open" aria-label="Open it"')}<h4>${esc(when)}</h4><p class="pnote">${d ? `Saved ${esc(d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }))}` : ''}${same.includes(it) ? '. Around this day of the month.' : ''}</p></div>
+      <div class="btns"><button class="btn primary" data-play="open">Open it</button><button class="btn ghost" data-play="capsule">Another one</button></div>`);
+    fillPics([it]); Sfx.play('sparkle');
   },
   on(name, el) {
-    const g = this.g;
+    const g = this.g, r = this.res;
     switch (name) {
-      case 'home': this.home(); break;
+      case 'home': Sfx.play('tap'); this.home(); break;
+      case 'src': this.src = el.dataset.v; LS.set('playSrc', this.src); Sfx.play('tap'); this.home(); break;
+      case 'duel': this.duelSetup(); break;
+      case 'size': if (g && g.type === 'setup' && !el.disabled) { g.size = +el.dataset.v; $$('[data-play="size"]', sheet).forEach(b => b.setAttribute('aria-pressed', String(b === el))); $('#duelInfo').textContent = `${g.size - 1} picks.`; Sfx.play('tap'); } break;
+      case 'duel-go': if (g && g.type === 'setup') this.duel(g.size); break;
+      case 'keep': this.keep(+el.dataset.i); break;
+      case 'dice': this.keep(Math.random() < .5 ? 0 : 1, true); break;
       case 'cards': this.cards(); break;
-      case 'duel': this.duel(); break;
+      case 'flip': this.flip(+el.dataset.i); break;
+      case 'next-deal': this.next(); break;
+      case 'bag': this.bag(); break;
+      case 'grab': this.grab(+el.dataset.i, el); break;
+      case 'bag-next': this.bagNext(); break;
       case 'capsule': this.capsule(); break;
       case 'surprise': this.surprise(); break;
-      case 'flip': this.flip(+el.dataset.i); break;
-      case 'keep': this.keep(+el.dataset.i); break;
       case 'open': if (g && g.it) this.open(g.it); break;
-      case 'like': if (g && g.it && !M(g.it).like) { setMeta(g.it, { like: Date.now() }); buzz('like'); toast(cName('like') === 'Likes' ? 'Liked' : `Added to ${cName('like')}`); el.remove(); } break;
+      case 'res-open': if (r && r.shown) { const it = r.shown[+el.dataset.i]; if (it) this.open(it, r.shown, true); } break;
+      case 'res-all': if (r && r.shown && r.shown.length) this.open(r.shown[0], r.shown, true); break;
+      case 'res-like': if (r && r.shown) { let n = 0; for (const it of r.shown) if (!M(it).like) { setMeta(it, { like: Date.now() }); n++; } if (n) { buzz('like'); toast(`${plural(n, 'file', 'files')} added to ${cName('like')}`); } this.results(); } break;
+      case 'save': if (r && r.shown) { const c = Cols.save(($('#colName') || {}).value, r.shown); r.saved = c; Sfx.play('save'); toast('Saved. It’s in Groups, under Collections.', 'See it', () => { closeAll(); setTimeout(() => { setTab('groups'); openGroup(null, c.id); }, 260); }); this.results(); } break;
     }
   },
 };
 sheet.addEventListener('click', e => { const p = e.target.closest('[data-play]'); if (p && sheetCtx && sheetCtx.type === 'play') { e.stopPropagation(); Play.on(p.dataset.play, p); } }, true);
-$('#bplay').onclick = () => Play.home();
+sheet.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'colName') { e.preventDefault(); const b = sheet.querySelector('[data-play="save"]'); if (b) b.click(); } });
+$('#bplay').onclick = () => { Sfx.play('tap'); Play.home(); };
+
+/* ---------- the top bar's menu ---------- */
+const moreEl = $('#more');
+function openMenu() {
+  if (!moreEl.hidden) return;
+  const r = $('#bmore').getBoundingClientRect();
+  moreEl.style.top = Math.round(r.bottom + 6) + 'px';
+  moreEl.hidden = false; moreEl.classList.add('open'); $('#bmore').setAttribute('aria-expanded', 'true');
+  pushLayer(closeMenuNow); Sfx.play('tap');
+}
+function closeMenuNow() { moreEl.hidden = true; moreEl.classList.remove('open'); $('#bmore').setAttribute('aria-expanded', 'false'); }
+function closeMenu() { if (moreEl.hidden) return; if (Layers[Layers.length - 1] === closeMenuNow) popLayer(1); else closeMenuNow(); }
+$('#bmore').onclick = () => { if (moreEl.hidden) openMenu(); else closeMenu(); };
+moreEl.addEventListener('click', e => { if (e.target.closest('button')) closeMenu(); }, true);   // closes first, then the item does its thing
+// a tap outside only closes the menu; it doesn't also press whatever was under it
+let eatTap = 0;
+document.addEventListener('pointerdown', e => { if (!moreEl.hidden && !moreEl.contains(e.target) && !e.target.closest('#bmore')) { closeMenu(); eatTap = Date.now(); } }, true);
+document.addEventListener('click', e => { if (eatTap && Date.now() - eatTap < 600) { e.preventDefault(); e.stopPropagation(); } eatTap = 0; }, true);
 
 async function enableLock() {
   let ok = false;

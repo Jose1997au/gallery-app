@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Crescent moon with sparkles, two-tone white like the One UI glass icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#8CFFFFFF" android:pathData="M47.19,37.59A19.0,19.0 0,1 0,67.64,60.19A15.5,15.5 0,0 1,47.19,37.59z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M63.50,32.00C64.44,43.42 65.58,44.55 77.00,45.50C65.58,46.45 64.44,47.58 63.50,59.00C62.55,47.58 61.42,46.45 50.00,45.50C61.42,44.55 62.55,43.42 63.50,32.00z" />
+    <path android:fillColor="#8CFFFFFF" android:pathData="M74.50,59.00C74.85,63.23 75.27,63.65 79.50,64.00C75.27,64.35 74.85,64.77 74.50,69.00C74.15,64.77 73.73,64.35 69.50,64.00C73.73,63.65 74.15,63.23 74.50,59.00z" />
+</vector>

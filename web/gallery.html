@@ -536,6 +536,21 @@ html.starry { background: var(--night); }
 .peek img { display: block; height: 100%; width: auto; }
 .phost { position: absolute; right: 14px; top: 12px; height: 118px; max-width: 34%; object-fit: contain; object-position: 100% 0; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
 .rhost { display: block; height: 130px; max-width: 60%; margin: 2px auto -6px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); animation: boing .6s cubic-bezier(.3, 1.4, .5, 1) .15s backwards; }
+.cell select.sel { flex: none; max-width: 52%; padding: 8px 30px 8px 12px; border: 1px solid var(--gl-brd); border-radius: 12px; background: rgba(255, 255, 255, .08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23c9cde0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") right 8px center / 16px no-repeat; color: var(--ink); font: inherit; font-size: 14.5px; -webkit-appearance: none; appearance: none; }
+.cell select.sel option { background: #1c2140; color: #eef0fa; }
+/* random events */
+.golden { position: relative; z-index: 1; outline: 3px solid var(--gold); outline-offset: -3px; animation: shine 1.1s ease-in-out infinite alternate; }
+@keyframes shine { from { box-shadow: 0 0 12px rgba(255, 210, 120, .55); } to { box-shadow: 0 0 34px rgba(255, 220, 140, 1); } }
+.evx { position: fixed; z-index: 45; }
+.mystery { right: 14px; bottom: calc(var(--bot) + 100px); width: 118px; aspect-ratio: 3 / 4; perspective: 700px; animation: slideIn .45s cubic-bezier(.2, .9, .3, 1.2); }
+.mystery .pcard { width: 100%; height: 100%; }
+.mystery small { position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%); color: var(--ink); font-size: 12.5px; font-weight: 650; white-space: nowrap; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
+@keyframes slideIn { from { opacity: 0; transform: translateX(80px) rotate(8deg); } }
+.bubble { width: 66px; height: 66px; padding: 0; overflow: hidden; border: 2px solid rgba(255, 255, 255, .75); border-radius: 50%; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 14px rgba(255, 255, 255, .55), 0 4px 14px rgba(0, 0, 0, .3); }
+.bubble img { width: 100%; height: 100%; object-fit: cover; opacity: .85; border-radius: 50%; }
+.bubble::after { content: ''; position: absolute; left: 15%; top: 10%; width: 30%; height: 22%; border-radius: 50%; background: rgba(255, 255, 255, .75); filter: blur(1px); }
+.walker { bottom: calc(var(--bot) + 84px); height: 150px; padding: 0; border: 0; background: none; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .5)); }
+.walker img { display: block; height: 100%; width: auto; }
 .cutlib { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px 12px; scrollbar-width: none; }
 .cutlib button { position: relative; flex: none; display: grid; place-items: end center; width: 78px; height: 104px; padding: 4px; border: 1px solid var(--gl-brd); border-radius: 14px; background: repeating-conic-gradient(rgba(255, 255, 255, .07) 0 25%, transparent 0 50%) 0 0 / 14px 14px; }
 .cutlib img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -942,15 +957,16 @@ const DEF = {
   lock: false, lockAfter: 0, secure: false, sauceMode: 'auto', sauceMin: 80, bkPosts: true, bkKeys: false,
   likeName: 'Likes', favName: 'Favorites', likeIcon: 'heart', favIcon: 'star', likeEmoji: '', favEmoji: '', likeColor: 'rose', favColor: 'gold',
   font: 'system', gifPlay: false, viewerBg: 'black', edgeTap: false, vspeed: 1, autoNext: false, title: '', stars: false, navLabels: true, trashDays: 30, importMove: true,
-  sfx: true, history: true, season: true, vglow: true, cutout: true, peek: true, cpop: true, wbLimit: 0, wbSnooze: 1, wbQuiet: false, wbFrom: 1, wbTo: 7, wbStrict: false, wbBreak: 0, wbNudge: true, wbMine: '', fun: false, autoAst: 0,
+  sfx: true, history: true, season: true, vglow: true, cutout: true, peek: true, cpop: true, events: 5, funEvery: 4, peekEvery: 3, wbLimit: 0, wbSnooze: 1, wbQuiet: false, wbFrom: 1, wbTo: 7, wbStrict: false, wbBreak: 0, wbNudge: true, wbMine: '', fun: false, autoAst: 0,
 };
 const CHOICES = {
   theme: THEMES.map(t => t.id), accent: [...ACCENTS, 'wall'], glass: ['full', 'subtle', 'off'], cols: [2, 3, 4, 5], tiles: ['square', 'round'], startTab: ['home', 'gallery', 'likes', 'favs', 'groups'],
   finIcon: CICONS, astIcon: CICONS, finColor: Object.keys(COLORS), astColor: Object.keys(COLORS), astWorth: WORTH.map(w => w[0]), fx: ['full', 'simple', 'off'],
-  dtap: ['zoom', 'like'], rail: ['right', 'left'], lockAfter: [0, 60, 300], sauceMode: ['auto', 'ask'], sauceMin: [70, 80, 90],
+  dtap: ['zoom', 'like'], rail: ['right', 'left'], lockAfter: [0, 15, 30, 60, 120, 300, 600, 1800], sauceMode: ['auto', 'ask'], sauceMin: [70, 80, 90],
   likeIcon: LICONS, favIcon: LICONS, likeColor: Object.keys(COLORS), favColor: Object.keys(COLORS), font: ['system', 'condensed', 'serif', 'mono', 'casual'],
-  viewerBg: ['black', 'blur'], vspeed: [0.5, 0.75, 1, 1.25, 1.5, 2], trashDays: [7, 30, 90, 0],
-  wbLimit: [0, 15, 30, 45, 60, 90, 120], wbSnooze: [0, 1, 2, 3], wbFrom: [21, 22, 23, 0, 1, 2], wbTo: [5, 6, 7, 8, 9], wbBreak: [0, 15, 20, 30, 45], autoAst: [0, 30, 60, 120, 300],
+  viewerBg: ['black', 'blur'], vspeed: [0.5, 0.75, 1, 1.25, 1.5, 2], trashDays: [1, 3, 7, 14, 30, 60, 90, 0],
+  wbLimit: [0, 10, 15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 240], wbSnooze: [0, 1, 2, 3, 4, 5], wbFrom: [18, 19, 20, 21, 22, 23, 0, 1, 2, 3], wbTo: [4, 5, 6, 7, 8, 9, 10, 11], wbBreak: [0, 5, 10, 15, 20, 25, 30, 45, 60, 90],
+  autoAst: [0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 300, 600], events: [0, 2, 3, 5, 10, 15, 30], funEvery: [1, 2, 4, 6, 10, 15], peekEvery: [1, 2, 3, 5, 10, 20],
 };
 function cleanSetting(k, v) {
   const d = DEF[k];
@@ -1010,7 +1026,9 @@ function applySettings(k) {
   if (k === 'season') Season.run();
   if (k === 'vglow' && V.open) Glow.set(V.cur);
   if (k === 'cutout' || k === 'blur') { if (view.tab === 'home') scheduleRender(); }
-  if (k === 'cutout' || k === 'peek') Peek.schedule();
+  if (k === 'cutout' || k === 'peek' || k === 'peekEvery') Peek.schedule();
+  if (k === 'events') Events.schedule();
+  if (k === 'funEvery') Fun.schedule();
   if (k === 'history' && !v.history) Track.end();
   if (k === 'autoAst') AutoA.arm();
 }
@@ -1071,6 +1089,7 @@ const SFX = {
   breathIn: (s, t, k, o) => s.tone(196, t, (o && o.dur) || 4, { f2: 262, vol: .026, attack: .7 }),
   breathOut: (s, t, k, o) => s.tone(262, t, (o && o.dur) || 4, { f2: 175, vol: .02, attack: .35 }),
   save: (s, t) => { s.tone(NOTE.G5, t, .22, { vol: .05 }); s.tone(NOTE.C6, t + .08, .34, { vol: .05 }); },
+  pop: (s, t, k) => { s.noise(t, .05, { freq: 1800 * k, q: 2, vol: .07 }); s.tone(900 * k, t, .07, { f2: 1500 * k, vol: .05 }); },
 };
 const SND = { like: 'like', unlike: 'unpick', fav: 'fav', unfav: 'unpick', fin: 'fin', ast: 'ast', tick: 'tap', hold: 'tap' };
 function buzz(kind, snd) {
@@ -1216,7 +1235,7 @@ function syncHistory() {
 const queueSync = () => { if (!syncT) syncT = setTimeout(syncHistory, 0); };
 function pushLayer(close) { Layers.push(close); queueSync(); }
 function popLayer(n = 1) { n = Math.min(n, Layers.length); for (let k = 0; k < n; k++) Layers.pop()(); queueSync(); }
-const closeAll = () => popLayer(Layers.length);
+const closeAll = () => { V.noBack = true; try { popLayer(Layers.length); } finally { V.noBack = false; } };
 addEventListener('popstate', e => {
   const d = (e.state && e.state.gd) || 0;
   histDepth = d;
@@ -1803,7 +1822,8 @@ function closeViewerNow() {
   if (V.dirty) { V.dirty = false; render(); }
   const el = last && tileEl(last);
   if (el) { const r = el.getBoundingClientRect(); if (r.top < 110 || r.bottom > innerHeight - 90) el.scrollIntoView({ block: 'center' }); }
-  if (Play.back) { const f = Play.back; Play.back = null; setTimeout(f, 80); }
+  const back = V.back || Play.back; V.back = Play.back = null;
+  if (back && !V.noBack) setTimeout(back, 80);   // back to where you came from, like Your day or a game's picks
 }
 function go(dir) {
   if (V.anim) return;
@@ -2766,6 +2786,9 @@ const sub = t => t ? `<small>${t}</small>` : '';
 const navCell = (page, ic, c, label, val = '') => `<button class="cell" data-page="${page}">${ico(ic, c)}<span class="lbl">${label}</span>${val ? `<span class="val">${esc(val)}</span>` : ''}${icon('chev', 'i chev')}</button>`;
 const actCell = (a, ic, c, label, s2 = '') => `<button class="cell" data-a="${a}">${ico(ic, c)}<span class="lbl">${label}${sub(s2)}</span></button>`;
 const togCell = (k, label, s2 = '', extra = '') => `<label class="cell"><span class="lbl">${label}${sub(s2)}</span><input type="checkbox" class="tog" role="switch" data-set="${k}"${S.v[k] ? ' checked' : ''}${extra}></label>`;
+const selCell = (k, label, opts, s2 = '') => `<label class="cell"><span class="lbl">${label}${sub(s2)}</span><select class="sel" data-set="${k}" aria-label="${esc(label)}">${opts.map(([v, l]) => `<option value="${v}"${S.v[k] === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
+const secsLabel = v => !v ? 'Off' : v < 60 ? `${v} seconds` : v % 60 ? `${Math.floor(v / 60)} min ${v % 60} s` : v === 60 ? '1 minute' : `${v / 60} minutes`;
+const minsLabel = v => !v ? 'Off' : v < 60 ? `${v} minutes` : v % 60 ? `${Math.floor(v / 60)} h ${v % 60} min` : v === 60 ? '1 hour' : `${v / 60} hours`;
 const segCell = (k, label, opts, s2 = '') => `<div class="cell stack"><span class="lbl">${label}${sub(s2)}</span><div class="seg sm" role="group" aria-label="${esc(label)}">${opts.map(([v, l]) => `<button data-set="${k}" data-v="${v}" aria-pressed="${S.v[k] === v}">${l}</button>`).join('')}</div></div>`;
 const pageHead = t => `<div class="shead"><button class="ib" data-a="set-back" aria-label="Back to Settings">${icon('back')}</button><h3>${esc(t)}</h3></div>`;
 const minorsNote = () => {
@@ -2791,7 +2814,7 @@ function setHome() {
 function setLook() {
   return pageHead('Appearance') + `<p class="sh">Theme</p><div class="grp"><div class="themes">${THEMES.map(t => `<button class="th" data-set="theme" data-v="${t.id}" aria-pressed="${S.v.theme === t.id}"><i style="--a:${t.g[0]};--b:${t.g[1]};--c:${t.g[2]}"></i>${t.name}</button>`).join('')}</div></div>
     <p class="sh">Accent</p><div class="grp"><div class="swatches" role="group" aria-label="Accent color">${Pal.v ? `<button class="swc wall" style="--c:${Pal.v.a1_200}" data-set="accent" data-v="wall" aria-pressed="${S.v.accent === 'wall'}" aria-label="Wallpaper"></button>` : ''}${ACCENTS.map(a => `<button class="swc" style="--c:${COLORS[a]}" data-set="accent" data-v="${a}" aria-pressed="${S.v.accent === a}" aria-label="${a}"></button>`).join('')}</div>${Pal.v ? `<p class="foot" style="margin:6px 14px 10px">The first color follows your wallpaper, like the rest of One UI.</p>` : ''}${togCell('stars', 'Night sky behind the grid', 'Shows between tiles and behind short lists')}${togCell('season', 'Seasonal skies', 'Snow in December, and meteors on real meteor-shower nights')}</div>
-    <p class="sh">Cutouts</p><div class="grp">${togCell('cutout', 'Cutouts', 'Figures cut from plain white pictures in your folder, on Home and in Play')}${S.v.cutout ? togCell('peek', 'Let them peek in', 'Now and then one peeks in from the side') + togCell('cpop', 'Pop up with a word', `When you add a ${esc(cName('fin'))} or an ${esc(cName('ast'))}, and on reminders`) : ''}${S.v.cutout && Cut.lib.length ? `<div class="cutlib" aria-label="Your cutouts. Tap one twice to remove it.">${Cut.lib.map(c => `<button data-cutdel="${esc(c.key)}" aria-label="Remove this cutout"><img alt="" src="${c.url}"></button>`).join('')}</div>` : ''}${S.v.cutout ? actCell('recut', 'reset', '#5d7fa8', Cut.lib.length ? 'Find another cutout' : 'Find a cutout') : ''}</div>
+    <p class="sh">Cutouts</p><div class="grp">${togCell('cutout', 'Cutouts', 'Figures cut from plain white pictures in your folder, on Home and in Play')}${S.v.cutout ? togCell('peek', 'Let them peek in', 'Now and then one peeks in from the side') + (S.v.peek ? selCell('peekEvery', 'Peek in about every', CHOICES.peekEvery.map(v => [v, minsLabel(v)])) : '') + togCell('cpop', 'Pop up with a word', `When you add a ${esc(cName('fin'))} or an ${esc(cName('ast'))}, and on reminders`) : ''}${S.v.cutout && Cut.lib.length ? `<div class="cutlib" aria-label="Your cutouts. Tap one twice to remove it.">${Cut.lib.map(c => `<button data-cutdel="${esc(c.key)}" aria-label="Remove this cutout"><img alt="" src="${c.url}"></button>`).join('')}</div>` : ''}${S.v.cutout ? actCell('recut', 'reset', '#5d7fa8', Cut.lib.length ? 'Find another cutout' : 'Find a cutout') : ''}</div>
     ${S.v.cutout && Cut.lib.length ? `<p class="foot">Tap a cutout twice to remove it for good.</p>` : ''}
     <p class="sh">Text</p><div class="grp">${segCell('font', 'Font', [['system', 'Phone'], ['condensed', 'Narrow'], ['serif', 'Serif'], ['mono', 'Mono'], ['casual', 'Casual']])}<label class="cell"><span class="lbl">Title at the top</span><input type="text" data-set="title" value="${esc(S.v.title)}" placeholder="${esc(folder ? folder.name : 'Folder name')}" maxlength="30" autocomplete="off" enterkeyhint="done"></label></div>
     <p class="sh">Grid</p><div class="grp">${segCell('cols', 'Tiles per row', [[2, '2'], [3, '3'], [4, '4'], [5, '5']], 'You can also pinch the grid with two fingers')}${segCell('tiles', 'Tile shape', [['square', 'Square'], ['round', 'Rounded']])}${togCell('badges', 'Badges on tiles', 'Likes, favorites, counts and video length')}${togCell('months', 'Month headers')}${togCell('gifPlay', 'Play GIFs in the grid', 'Uses more battery')}${togCell('navLabels', 'Labels under the bottom buttons')}</div>
@@ -2811,7 +2834,7 @@ function pickerGroup(kind, title, icons) {
 function setCounters() {
   return pageHead('Counters') + `<div class="cprev" id="cprev" data-kinds="fin,ast">${counterPreview(['fin', 'ast'])}</div><p class="foot" style="margin-top:0;text-align:center">Tap them to try</p>`
     + pickerGroup('fin', 'First counter', CICONS) + pickerGroup('ast', 'Second counter', CICONS)
-    + `<p class="sh">Auto ${esc(cName('ast'))}</p><div class="grp">${segCell('autoAst', `Add one ${esc(cName('ast'))} by itself after`, [[0, 'Off'], [30, '30 s'], [60, '1 min'], [120, '2 min'], [300, '5 min']], 'Of staying on the same file in the viewer. Once per file each time you open it. The slideshow has its own switch.')}</div>
+    + `<p class="sh">Auto ${esc(cName('ast'))}</p><div class="grp">${selCell('autoAst', `Add one ${esc(cName('ast'))} by itself after`, CHOICES.autoAst.map(v => [v, secsLabel(v)]), 'Of staying on the same file in the viewer. Once per file each time you open it. The slideshow has its own switch.')}</div>
     <p class="sh">Scoring</p><div class="grp">${segCell('astWorth', `One ${esc(cName('ast'))} is worth`, WORTH, `of a ${esc(cName('fin'))}, when sorting by points`)}</div>
     <p class="sh">Feel</p><div class="grp">${segCell('fx', 'Celebration', [['full', 'Full'], ['simple', 'Simple'], ['off', 'Off']])}${togCell('haptics', 'Vibrate')}${togCell('sfx', 'Sound effects', 'Soft little sounds for likes, counters, games and the rest screen, at your media volume')}</div>`;
 }
@@ -2828,7 +2851,7 @@ function setPrivacy() {
   let h = pageHead('Privacy');
   if (NATIVE) {
     const can = !!appInfo().canLock;
-    h += `<div class="grp">${togCell('lock', 'App lock', can ? 'Unlock with your fingerprint, face or screen lock' : 'Set a screen lock on your phone first', can || S.v.lock ? '' : ' disabled')}${S.v.lock ? segCell('lockAfter', 'Lock again after leaving', [[0, 'Right away'], [60, '1 minute'], [300, '5 minutes']]) : ''}${togCell('secure', 'Hide from recent apps', 'Also blocks screenshots and screen recording')}</div>`;
+    h += `<div class="grp">${togCell('lock', 'App lock', can ? 'Unlock with your fingerprint, face or screen lock' : 'Set a screen lock on your phone first', can || S.v.lock ? '' : ' disabled')}${S.v.lock ? selCell('lockAfter', 'Lock again after leaving', CHOICES.lockAfter.map(v => [v, v ? secsLabel(v) : 'Right away'])) : ''}${togCell('secure', 'Hide from recent apps', 'Also blocks screenshots and screen recording')}</div>`;
   }
   if (canChange()) h += `<div class="grp" style="margin-top:12px"><label class="cell"><span class="lbl">Hide from the phone’s gallery<small>Samsung Gallery and other apps skip ${esc(folder.name)}. This app still shows everything.</small></span><input type="checkbox" class="tog" role="switch" id="nomedia"${Native.sync('noMedia') ? ' checked' : ''}></label></div>`;
   return h + `<div class="grp"${NATIVE ? ' style="margin-top:12px"' : ''}>${togCell('blur', 'Blur the grid', 'Thumbnails stay blurred until you open a file')}</div><p class="foot">${esc(minorsNote())}</p>` + hiddenHTML();
@@ -2923,7 +2946,7 @@ function setTrash() {
   setTimeout(syncTrash, 0);
   const L = [...Trash.list].sort((a, b) => b.t - a.t);
   h += `<p class="note">Deleted files wait in a hidden .trash folder inside ${esc(folder.name)}. Other gallery apps don’t show it.</p>
-    <div class="grp">${segCell('trashDays', 'Delete for good after', [[7, '7 days'], [30, '30 days'], [90, '90 days'], [0, 'Never']])}</div>`;
+    <div class="grp">${selCell('trashDays', 'Delete for good after', CHOICES.trashDays.map(v => [v, !v ? 'Never' : v === 1 ? '1 day' : `${v} days`]))}</div>`;
   if (!L.length) return h + '<p class="note" style="margin-top:14px">The trash is empty.</p>';
   return h + `<div class="btns"><button class="btn ghost" data-a="trash-restore-all">${icon('restore')}Restore all</button><button class="btn ghost danger" data-a="trash-empty" aria-pressed="false">Empty trash</button></div>
     <div class="grp">${L.map(e => `<div class="cell trow"><img class="tthumb" alt="" loading="lazy" src="/thumb/${encodeURIComponent(e.doc)}"><span class="lbl">${esc(e.orig || e.name)}<small>${esc(fmtB(e.size))}, deleted ${esc(ago(e.t))}</small></span><button class="ib" data-tr="restore" data-doc="${esc(e.doc)}" aria-label="Restore">${icon('restore')}</button><button class="ib" data-tr="delete" data-doc="${esc(e.doc)}" aria-pressed="false" aria-label="Delete for good">${icon('x')}</button></div>`).join('')}</div>`;
@@ -2947,12 +2970,12 @@ function setCare() {
   const used = Math.floor(WB.day.secs / 60), stars = WB.stars().length, caught = +LS.get('wbCaught', 0) || 0;
   return pageHead('Take it easy') + `<p class="note">Limits that help you stop on good terms. When one kicks in, you get a calm rest screen instead of the gallery.</p>
     <div class="grp">${navCell('day', 'chart', '#3fa7d6', 'Your day', `${used} min today`)}</div>
-    <p class="sh">Daily limit</p><div class="grp">${segCell('wbLimit', 'Time in the app each day', [[0, 'Off'], [15, '15m'], [30, '30m'], [45, '45m'], [60, '1h'], [90, '1½h'], [120, '2h']], `${used} min used today. It resets at 4 AM.`)}${S.v.wbLimit ? segCell('wbSnooze', '“5 more minutes” a day', [[0, 'None'], [1, '1'], [2, '2'], [3, '3']]) : ''}</div>
-    <p class="sh">Quiet hours</p><div class="grp">${togCell('wbQuiet', 'Quiet hours', 'The app opens to the rest screen instead of the gallery')}${S.v.wbQuiet ? segCell('wbFrom', 'From', [[21, '9 PM'], [22, '10 PM'], [23, '11 PM'], [0, '12 AM'], [1, '1 AM'], [2, '2 AM']]) + segCell('wbTo', 'Until', [[5, '5 AM'], [6, '6 AM'], [7, '7 AM'], [8, '8 AM'], [9, '9 AM']]) : ''}</div>
+    <p class="sh">Daily limit</p><div class="grp">${selCell('wbLimit', 'Time in the app each day', CHOICES.wbLimit.map(v => [v, minsLabel(v)]), `${used} min used today. It resets at 4 AM.`)}${S.v.wbLimit ? selCell('wbSnooze', '“5 more minutes” a day', CHOICES.wbSnooze.map(v => [v, v ? String(v) : 'None'])) : ''}</div>
+    <p class="sh">Quiet hours</p><div class="grp">${togCell('wbQuiet', 'Quiet hours', 'The app opens to the rest screen instead of the gallery')}${S.v.wbQuiet ? selCell('wbFrom', 'From', CHOICES.wbFrom.map(v => [v, fmtHour(v)])) + selCell('wbTo', 'Until', CHOICES.wbTo.map(v => [v, fmtHour(v)])) : ''}</div>
     <div class="grp" style="margin-top:12px">${togCell('wbStrict', 'Strict', 'No “5 more minutes” and no way past quiet hours. Change this outside quiet hours.')}</div>
-    <p class="sh">Nudges</p><div class="grp">${segCell('wbBreak', 'Break reminder every', [[0, 'Off'], [15, '15m'], [20, '20m'], [30, '30m'], [45, '45m']])}${togCell('wbNudge', `A gentle note after ${esc(cName('fin'))}`)}</div>
+    <p class="sh">Nudges</p><div class="grp">${selCell('wbBreak', 'Break reminder every', CHOICES.wbBreak.map(v => [v, minsLabel(v)]))}${togCell('wbNudge', `A gentle note after ${esc(cName('fin'))}`)}</div>
     <p class="sh">Your own reminders</p><div class="grp"><label class="cell stack"><span class="lbl">Things you’d rather be doing<small>One per line. They show up on the rest screen.</small></span><textarea data-set="wbMine" rows="4" maxlength="600" placeholder="Work on my game&#10;Call someone">${esc(S.v.wbMine)}</textarea></label></div>
-    <p class="sh">Fun</p><div class="grp">${togCell('fun', 'Fun mode', 'Shooting stars that bring you a random file, little games in the ✦ button, and a hello when you open the app')}</div>
+    <p class="sh">Fun</p><div class="grp">${togCell('fun', 'Fun mode', 'Shooting stars that bring you a random file, little games in the ✦ button, and a hello when you open the app')}${S.v.fun ? selCell('funEvery', 'Shooting stars about every', CHOICES.funEvery.map(v => [v, minsLabel(v)])) : ''}${selCell('events', 'Random events about every', CHOICES.events.map(v => [v, minsLabel(v)]), 'Little surprises: star showers, a golden file, bubbles, a mystery card, fortunes')}</div>
     <div class="btns" style="margin-top:14px"><button class="btn ghost" data-a="rest-preview">${icon('moon')}See the rest screen</button></div>
     <p class="foot">Your rest sky has ${plural(stars, 'star', 'stars')}. You get one each time you choose to rest.${caught ? ` Shooting stars caught: ${caught}.` : ''}</p>`;
 }
@@ -3412,6 +3435,7 @@ sheet.addEventListener('click', e => {
   const a = e.target.closest('[data-a]'); if (a) act(a.dataset.a, a);
 });
 sheet.addEventListener('change', e => {
+  if (e.target.matches('select[data-set]')) { const k = e.target.dataset.set, raw = e.target.value; S.set(k, typeof DEF[k] === 'number' ? +raw : raw); Sfx.play('tap'); rerenderSettings(); return; }
   if (e.target.id === 'nomedia') { const on = e.target.checked; e.target.checked = !on; setHidden(on); return; }
   if (e.target.matches('input.tog[data-set]')) {
     const k = e.target.dataset.set, v = e.target.dataset.inv ? !e.target.checked : e.target.checked;
@@ -3965,7 +3989,7 @@ const Fun = {
   schedule() {
     clearTimeout(this.t);
     if (!S.v.fun) return;
-    const gap = Math.max(500, +LS.get('funGap', 240000) || 240000) / (Season.shower() ? 3 : 1);   // more stars on meteor-shower nights
+    const gap = Math.max(500, +LS.get('funGap', 0) || S.v.funEvery * 60000) / (Season.shower() ? 3 : 1);   // more stars on meteor-shower nights
     this.t = setTimeout(() => this.fly(), gap * (.6 + Math.random() * .8));
   },
   fly() {
@@ -4037,6 +4061,11 @@ const keyTime = k => { const [y, m, d] = String(k).split('-').map(Number); retur
 const dayKeyOf = t => { const d = new Date(t - 4 * 3600e3); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const Day = {   // time per day, kept for the chart and the streak
   sel: null,
+  reopen(id) {   // Your day again, with that session open
+    const x = Track.list.find(y => y.id === id); if (x) this.sel = dayKeyOf(x.start);
+    openSettings('day');
+    setTimeout(() => { const b = sheet.querySelector(`[data-sess="${CSS.escape(id)}"]`); if (b && b.getAttribute('aria-expanded') !== 'true') { b.click(); b.scrollIntoView({ block: 'nearest' }); } }, 60);
+  },
   hist() { const h = LS.get('wbHist', {}); return h && typeof h === 'object' && !Array.isArray(h) ? h : {}; },
   record() {
     const h = this.hist(), d = WB.day; if (!d) return;
@@ -4123,7 +4152,7 @@ sheet.addEventListener('click', e => {
     if (open) { box.innerHTML = sessRows(x); fillPics(DayOpen.list); }
     Sfx.play('tap'); return;
   }
-  if (vr) { e.stopPropagation(); const l = DayOpen.list, i = +vr.dataset.vrow; if (l[i]) { closeAll(); setTimeout(() => openViewer(l, i), 260); } }
+  if (vr) { e.stopPropagation(); const l = DayOpen.list, i = +vr.dataset.vrow, sid = vr.closest('.sess').querySelector('[data-sess]').dataset.sess; if (l[i]) { closeAll(); setTimeout(() => { openViewer(l, i); V.back = () => Day.reopen(sid); }, 260); } }
 }, true);
 
 /* ---------- smart collections: they fill themselves ---------- */
@@ -4330,7 +4359,7 @@ const Replay = {
     Sfx.play('sparkle');
     closeAll();
     setTimeout(() => {
-      this.on = true; this.list = null; openViewer(list, 0); this.list = V.list;
+      this.on = true; this.list = null; openViewer(list, 0); this.list = V.list; V.back = () => Day.reopen(x.id);
       vw.classList.add('replay'); vw.classList.remove('bare'); $('#rp').hidden = false;
       this.ui(true); this.loop();
     }, 260);
@@ -4647,13 +4676,112 @@ const CPop = {
 };
 $('#cpop').addEventListener('click', e => { e.stopPropagation(); CPop.hide(); });
 
+/* ---------- random events: a little surprise every few minutes ---------- */
+const FORTUNES = ['A good find is coming your way.', 'Drink some water. Future you says thanks.', 'Your taste is impeccable.', 'Rest is part of the fun.', 'Something you love is closer than you think.', 'Someone out there is glad you exist.', 'Today is a good day for a good day.', 'Lucky number: whatever you’re on right now.'];
+function flyStar(y0, onCatch, dur = 2600) {
+  const W = innerWidth, b = document.createElement('button');
+  b.className = 'shoot'; b.type = 'button'; b.setAttribute('aria-label', 'Catch the shooting star'); b.innerHTML = '<i></i><b></b>';
+  document.body.append(b);
+  const a = b.animate([{ transform: `translate(-70px, ${y0}px) rotate(20deg)`, opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .85 }, { transform: `translate(${W + 70}px, ${y0 + W * .36}px) rotate(20deg)`, opacity: 0 }], { duration: dur, easing: 'linear' });
+  a.onfinish = () => b.remove();
+  b.onclick = () => { a.pause(); b.style.pointerEvents = 'none'; Sfx.play('star'); b.animate([{ opacity: 1, filter: 'brightness(1)' }, { opacity: 0, filter: 'brightness(3)' }], { duration: 380 }).onfinish = () => { a.cancel(); b.remove(); }; onCatch(); };
+  return a;
+}
+function addToCol(name, it) {   // a collection that grows by itself
+  const all = Cols.all(); let c = all.find(x => x.name === name);
+  if (!c) { c = Cols.save(name, [it]); return c; }
+  if (!c.keys.includes(it.key)) { c.keys.push(it.key); LS.set('cols', all); }
+  return c;
+}
+const EV = {
+  shower: { ok: () => true, run() {
+    let caught = 0; const n = 6;
+    toast('A star shower! Catch what you can');
+    for (let i = 0; i < n; i++) setTimeout(() => flyStar(innerHeight * (.1 + Math.random() * .35), () => { caught++; LS.set('wbCaught', (+LS.get('wbCaught', 0) || 0) + 1); }, 2400 + Math.random() * 900), i * 1300);
+    setTimeout(() => { const msg = caught === n ? 'You caught them all!' : caught ? `Caught ${caught} of ${n}.` : 'They got away this time.'; if (Cut.ok() && S.v.cpop) CPop.show(msg); else toast(msg); }, n * 1300 + 3200);
+  } },
+  golden: { ok: () => view.tab !== 'groups' || !!(view.tag || view.col || view.smart), run() {
+    const tiles = $$('#main .tile, #main .hcard').filter(t => { const r = t.getBoundingClientRect(); const it = byId.get(+(t.dataset.id || t.dataset.hid)); return it && !it.hidden && !held(it) && r.top > 90 && r.bottom < innerHeight - 90; });
+    if (!tiles.length) return false;
+    const el = pick(tiles), it = byId.get(+(el.dataset.id || el.dataset.hid));
+    el.classList.add('golden'); Sfx.play('sparkle');
+    toast('Something on screen is shining. Find the golden one');
+    const done = () => { el.classList.remove('golden'); };
+    el.addEventListener('click', () => { if (!el.classList.contains('golden')) return; done(); addToCol('Lucky finds', it); setTimeout(() => { Sfx.play('win'); if (Cut.ok() && S.v.cpop) CPop.show('A lucky find! It’s in Lucky finds now.'); else toast('A lucky find! It’s in your Lucky finds collection'); }, 350); }, { once: true, capture: true });
+    setTimeout(done, 45000);
+  } },
+  mystery: { ok: () => playPool().length > 0, run() {
+    const it = pick(playPool()), box = document.createElement('div');
+    box.className = 'evx mystery';
+    box.innerHTML = `<button class="pcard" aria-label="A mystery file. Tap to flip it"><span class="back">${icon('sparkle')}</span><span class="face" data-tid="${it.id}">${it.thumb && !S.v.blur ? `<img alt="" src="${esc(it.thumb)}">` : icon('image')}</span></button><small>A mystery file</small>`;
+    document.body.append(box); Sfx.play('deal');
+    peekThumb(it).then(u => { const f = box.querySelector('.face'); if (u && f && !f.querySelector('img') && !S.v.blur) f.innerHTML = `<img alt="" src="${esc(u)}">`; });
+    const card = box.querySelector('.pcard'), bye = () => { box.style.transition = 'opacity .3s'; box.style.opacity = '0'; setTimeout(() => box.remove(), 320); };
+    const t = setTimeout(bye, 16000);
+    card.onclick = () => {
+      if (!card.classList.contains('up')) { card.classList.add('up'); Sfx.play('flip'); box.querySelector('small').textContent = 'Tap to open it'; return; }
+      clearTimeout(t); box.remove(); openViewer([it, ...shuffled(playPool().filter(x => x !== it))], 0);
+    };
+  } },
+  walk: { ok: () => Cut.ok(), run() {
+    const c = Cut.pick(Math.floor(Math.random() * 8)), b = document.createElement('button'), W = innerWidth;
+    b.className = 'evx walker'; b.type = 'button'; b.setAttribute('aria-label', 'A cutout walking by'); b.innerHTML = `<img alt="" src="${c.url}">`;
+    document.body.append(b);
+    const ltr = Math.random() < .5, from = ltr ? -180 : W + 20, to = ltr ? W + 20 : -180;
+    const frames = []; for (let k = 0; k <= 16; k++) frames.push({ transform: `translate(${from + (to - from) * k / 16}px, ${k % 2 ? -10 : 0}px) rotate(${k % 2 ? (ltr ? 4 : -4) : 0}deg) scaleX(${ltr ? 1 : -1})` });
+    const a = b.animate(frames, { duration: 8000, easing: 'linear' });
+    a.onfinish = () => b.remove();
+    b.onclick = () => { Sfx.play('pick', 7); b.animate([{ transform: getComputedStyle(b).transform }, { transform: getComputedStyle(b).transform + ' translateY(-30px)' }, { transform: getComputedStyle(b).transform }], { duration: 400, composite: 'replace' }); if (S.v.cpop) CPop.show(pick(['Hi!', 'Just passing through.', 'Don’t mind me.', 'Boop.'])); };
+  } },
+  bubbles: { ok: () => playPool().length >= 3, run() {
+    const list = shuffled(playPool()).slice(0, 6); let popped = 0;
+    toast('Bubbles! Pop them all');
+    list.forEach((it, i) => {
+      const b = document.createElement('button'), x = 20 + Math.random() * (innerWidth - 100), drift = (Math.random() - .5) * 80;
+      b.className = 'evx bubble'; b.type = 'button'; b.setAttribute('aria-label', 'Pop the bubble');
+      b.style.left = x + 'px'; b.style.bottom = '-80px';
+      b.innerHTML = it.thumb && !S.v.blur ? `<img alt="" src="${esc(it.thumb)}">` : '';
+      document.body.append(b);
+      const a = b.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${drift}px, -${innerHeight * .5}px)` }, { transform: `translate(${-drift}px, -${innerHeight + 120}px)` }], { duration: 9000 + Math.random() * 3000, delay: i * 500, easing: 'ease-in-out', fill: 'backwards' });
+      a.onfinish = () => b.remove();
+      b.onclick = () => {
+        popped++; Sfx.play('pop', popped); b.style.pointerEvents = 'none';
+        b.animate([{ transform: getComputedStyle(b).transform + ' scale(1)', opacity: 1 }, { transform: getComputedStyle(b).transform + ' scale(1.5)', opacity: 0 }], { duration: 220, composite: 'replace' }).onfinish = () => { a.cancel(); b.remove(); };
+        if (popped === list.length) setTimeout(() => { Sfx.play('win'); if (Cut.ok() && S.v.cpop) CPop.show('All popped!'); else toast('All popped!'); }, 300);
+      };
+    });
+  } },
+  fortune: { ok: () => true, run() { const f = pick(FORTUNES); if (Cut.ok() && S.v.cpop) { CPop.show(f); clearTimeout(CPop.t); CPop.t = setTimeout(() => CPop.hide(), 5000); } else care(f, 'Thanks', '', null); Sfx.play('fav'); } },
+};
+const Events = {
+  t: 0, last: '',
+  schedule() {
+    clearTimeout(this.t);
+    if (!S.v.events) return;
+    const gap = Math.max(800, +LS.get('evGap', 0) || S.v.events * 60000);
+    this.t = setTimeout(() => this.fire(), gap * (.75 + Math.random() * .5));
+  },
+  ready() { return !document.hidden && !V.open && !sheetOpen && !Rest.open && !$('#app').hidden && $('#care').hidden && !$('.peek') && !$('.evx') && !$('.shoot'); },
+  fire(name, now) {
+    clearTimeout(this.t);
+    if (!now && !this.ready()) { this.t = setTimeout(() => this.fire(name), 20000); return false; }
+    let names = Object.keys(EV).filter(k => EV[k].ok());
+    if (!name && names.length > 1) names = names.filter(k => k !== this.last);
+    const n = name || pick(names);
+    let ran = !!n && EV[n].run() !== false;
+    if (!ran && !name) { const alt = names.filter(k => k !== n && k !== 'golden'); if (alt.length) { const m = pick(alt); ran = EV[m].run() !== false; if (ran) this.last = m; } } else if (ran) this.last = n;
+    this.schedule();
+    return ran;
+  },
+};
+
 // now and then a cutout peeks in from the side of the grid
 const Peek = {
   t: 0,
   schedule() {
     clearTimeout(this.t);
     if (!S.v.cutout || !S.v.peek) return;
-    const gap = Math.max(800, +LS.get('peekGap', 210000) || 210000);
+    const gap = Math.max(800, +LS.get('peekGap', 0) || S.v.peekEvery * 60000);
     this.t = setTimeout(() => this.go(), gap * (.6 + Math.random() * .8));
   },
   go() {
@@ -4947,6 +5075,7 @@ async function enableLock() {
 
 /* ---------- start ---------- */
 (async () => {
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* older WebView */ }   // so back keeps you where the app puts you
   history.replaceState({ gd: 0 }, '');
   applySettings();
   const [m, p, sc, lg] = await Promise.all([DB.all('meta'), DB.all('post'), DB.all('sauce'), DB.all('log'), Track.load(), Cut.init(), Hue.load()]);
@@ -4956,7 +5085,7 @@ async function enableLock() {
   if (NATIVE) { Native.fire('setSecure', S.v.secure); Native.fire('setLock', S.v.lock, S.v.lockAfter); }
   WB.start();
   if (Pal.v && !LS.get('wallOnce', false)) { LS.set('wallOnce', true); if (S.v.accent !== 'wall') S.set('accent', 'wall'); }   // match the phone's colors once; Appearance can change it back
-  setInterval(() => Season.run(), 60000); setTimeout(() => { Season.run(); Season.hello(); }, 2500); Peek.schedule();
+  setInterval(() => Season.run(), 60000); setTimeout(() => { Season.run(); Season.hello(); }, 2500); Peek.schedule(); Events.schedule();
   const why = WB.blockReason();
   if (why) Rest.show(why, boot); else boot();
   Fun.greet(); Fun.schedule();

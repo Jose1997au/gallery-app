@@ -1371,6 +1371,25 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> moveTaskToBack(true));
         }
 
+        // Android 12 and up: the colors One UI picks from the wallpaper, so the app can match.
+        @JavascriptInterface
+        public String palette() {
+            if (Build.VERSION.SDK_INT < 31) return null;
+            try {
+                int[] ids = {
+                    android.R.color.system_accent1_100, android.R.color.system_accent1_200, android.R.color.system_accent1_300,
+                    android.R.color.system_accent1_500, android.R.color.system_accent2_200, android.R.color.system_accent3_200,
+                    android.R.color.system_neutral1_900, android.R.color.system_neutral2_800 };
+                String[] names = { "a1_100", "a1_200", "a1_300", "a1_500", "a2_200", "a3_200", "n1_900", "n2_800" };
+                JSONObject o = new JSONObject();
+                for (int i = 0; i < ids.length; i++)
+                    o.put(names[i], String.format("#%06X", 0xFFFFFF & MainActivity.this.getResources().getColor(ids[i], MainActivity.this.getTheme())));
+                return o.toString();
+            } catch (Exception e) {
+                return null;
+            }
+        }
+
         @JavascriptInterface
         public void setSecure(boolean on) {
             prefs.edit().putBoolean("secure", on).apply();

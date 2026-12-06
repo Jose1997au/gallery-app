@@ -421,6 +421,101 @@ html.starry { background: var(--night); }
 .shoot i { position: absolute; right: 14px; top: 26px; width: 96px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(255, 240, 200, .9)); }
 .shoot b { position: absolute; right: 10px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 12px 4px rgba(255, 230, 160, .8); }
 #bplay[hidden] { display: none; }
+#season { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+#season[hidden] { display: none; }
+/* Home */
+.home { padding: 2px 0 24px; }
+.hero { position: relative; z-index: 0; min-height: 168px; margin: 12px 12px 4px; padding: 18px 16px 16px; overflow: hidden; border: 1px solid var(--gl-brd); border-radius: 24px; background: linear-gradient(140deg, var(--sky1), var(--night) 80%); }
+.hero.cut { overflow: visible; margin-top: 70px; }
+.hero .hbg { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
+.hero .hbg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); filter: blur(22px) saturate(1.35) brightness(.5); }
+.hero .hbg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 10, 24, .72), rgba(8, 10, 24, .1)); }
+.hero h2 { max-width: 58%; margin: 0; font-size: 24px; font-weight: 750; letter-spacing: -.01em; line-height: 1.15; }
+.hero .hsub { max-width: 58%; margin: 6px 0 0; color: var(--mist); font-size: 13.5px; line-height: 1.4; }
+.hero .today { display: inline-flex; align-items: center; gap: 7px; max-width: 60%; margin-top: 14px; padding: 7px 12px; border: 1px solid var(--gl-brd); border-radius: 16px; background: rgba(255, 255, 255, .08); color: var(--ink); font: inherit; font-size: 13px; text-align: left; }
+.hero .today .i { width: 17px; height: 17px; flex: none; color: var(--acc); }
+.hero .pickc { position: absolute; right: 16px; bottom: 16px; width: 33%; aspect-ratio: 3 / 4; display: grid; place-items: center; padding: 0; overflow: hidden; border: 2px solid rgba(255, 255, 255, .85); border-radius: 14px; background: #000; transform: rotate(4deg); box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
+.hero .pickc img { width: 100%; height: 100%; object-fit: cover; }
+.hero .pickc small { position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: 9px; background: var(--acc); color: #302308; font-size: 11px; font-weight: 700; }
+.mascot { position: absolute; right: 2px; bottom: 0; height: calc(100% + 64px); max-width: 50%; padding: 0; border: 0; background: none; transform-origin: 50% 100%; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); }
+.mascot img { display: block; width: auto; height: 100%; max-width: 100%; margin-left: auto; object-fit: contain; object-position: 100% 100%; }
+.mascot.boing { animation: boing .55s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes boing { 30% { transform: scale(1.05, .93); } 62% { transform: scale(.97, 1.04) translateY(-8px); } }
+.hero .recut { position: absolute; left: 10px; bottom: 10px; width: 34px; height: 34px; color: var(--mist); }
+.hero .recut .i { width: 18px; height: 18px; }
+.hero .recut.spin .i { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero.cut .today { margin-bottom: 30px; }
+.hrow { margin-top: 20px; }
+.hrow h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 16px 9px; font-size: 17px; font-weight: 700; }
+.hrow h3 span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hrow h3 small { margin-left: 6px; color: var(--mist); font-size: 12.5px; font-weight: 500; }
+.hrow h3 button { flex: none; padding: 4px 0; border: 0; background: none; color: var(--acc); font: inherit; font-size: 13.5px; font-weight: 650; }
+.hscroll { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 4px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.hscroll::-webkit-scrollbar { display: none; }
+.hcard { position: relative; flex: none; display: grid; place-items: center; width: 112px; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: var(--dusk2); scroll-snap-align: start; }
+.hcard img { width: 100%; height: 100%; object-fit: cover; }
+.hcard .i { width: 28px; height: 28px; color: var(--mist); }
+.hcard .hl { position: absolute; left: 6px; bottom: 6px; padding: 2px 6px; border-radius: 8px; background: rgba(0, 0, 0, .62); color: #fff; font-size: 11px; font-style: normal; font-weight: 650; }
+.scards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px; }
+.scard { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px; border: 1px solid var(--gl-brd); border-radius: 16px; background: var(--gl); color: var(--ink); font: inherit; text-align: left; }
+.scard .sp { flex: none; display: grid; place-items: center; width: 50px; height: 50px; overflow: hidden; border-radius: 12px; background: var(--dusk2); }
+.scard .sp img { width: 100%; height: 100%; object-fit: cover; }
+.scard .sp .i { width: 22px; height: 22px; color: var(--acc); }
+.scard span:last-child { min-width: 0; }
+.scard b { display: -webkit-box; overflow: hidden; font-size: 14px; font-weight: 650; line-height: 1.25; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.scard small { color: var(--mist); font-size: 12.5px; }
+/* More like this, at the top of the info sheet */
+.more { margin: 0 0 16px; }
+.more > h4 { margin: 0 0 10px; }
+.mrow { margin: 0 0 12px; }
+.mh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 8px; color: var(--mist); font-size: 13.5px; }
+.mh span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mh b { color: var(--ink); font-weight: 650; }
+.mh button { flex: none; padding: 2px 0; border: 0; background: none; color: var(--acc); font: inherit; font-weight: 650; }
+.more .hscroll { margin: 0 -2px; padding: 0 2px 4px; }
+.mcard { flex: none; display: grid; place-items: center; width: 92px; aspect-ratio: 3 / 4; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: #000; }
+.mcard img { width: 100%; height: 100%; object-fit: cover; }
+.mcard .i { width: 24px; height: 24px; color: var(--mist); }
+/* Your day */
+.daychart { position: relative; }
+.daychart .lim { position: absolute; left: 0; right: 0; border-top: 1.5px dashed rgba(255, 255, 255, .42); pointer-events: none; }
+.daychart .lim span { position: absolute; right: 0; top: -17px; color: var(--mist); font-size: 11px; }
+.daychart .col i { background: var(--sky); }
+.daychart .col i.over { background: var(--rose); }
+.dchips { display: flex; gap: 8px; overflow-x: auto; margin: 4px 0 10px; scrollbar-width: none; }
+.dchips::-webkit-scrollbar { display: none; }
+.sess { margin: 0 0 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; background: rgba(255, 255, 255, .04); }
+.shd { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
+.shd > span { flex: 1; min-width: 0; }
+.shd b { display: block; font-size: 15px; font-weight: 650; }
+.shd small { color: var(--mist); font-size: 12.5px; }
+.shd .chev { width: 18px; height: 18px; color: var(--mist); transition: transform .2s; }
+.shd[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.svis { padding: 0 8px 8px; }
+.svis[hidden] { display: none; }
+.vrow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 5px 4px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
+.vrow:disabled { opacity: .5; }
+.vrow .vp { flex: none; display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; border-radius: 10px; background: #000; }
+.vrow .vp img { width: 100%; height: 100%; object-fit: cover; }
+.vrow .vp .i { width: 20px; height: 20px; color: var(--mist); }
+.vrow .vn { flex: 1; min-width: 0; overflow: hidden; font-size: 13.5px; text-overflow: ellipsis; white-space: nowrap; }
+.vrow .vn small { display: block; color: var(--mist); font-size: 12px; }
+.vrow .vb { flex: none; display: flex; align-items: center; gap: 8px; width: 32%; }
+.vrow .vb .bar { flex: 1; min-width: 0; }
+.vrow .vb .bar i { display: block; height: 6px; min-width: 3px; border-radius: 3px; background: var(--acc); }
+.vrow .vb b { min-width: 34px; font-size: 12.5px; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.swc.wall { background: conic-gradient(from 200deg, var(--c), #ffffff 30%, var(--c) 60%, #ffffff 85%, var(--c)); }
+/* the viewer's buttons pick up the picture */
+#viewer { --vc: 255, 255, 255; }
+.rb .disc { position: relative; overflow: hidden; isolation: isolate; }
+.rb .disc > * { position: relative; z-index: 1; }
+#viewer.tinted .rb .disc { border-color: rgba(var(--vc), .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 0 16px rgba(var(--vc), .4), 0 4px 14px rgba(0, 0, 0, .25); transition: box-shadow .4s, border-color .4s; }
+#viewer.tinted .rb .disc::before { content: ''; position: absolute; inset: -3px; border-radius: inherit; background: var(--vimg) center / cover; transform: scaleY(-1); filter: blur(2.5px) saturate(1.5); opacity: .45; }
+#viewer.tinted .rb .disc::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(120% 80% at 30% 0%, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 56%); pointer-events: none; }
+#viewer.tinted .vcap b { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 14px rgba(var(--vc), .6); }
+#viewer.tinted .vtop .ib { box-shadow: 0 0 14px rgba(var(--vc), .28); }
+#viewer.tinted #ssbar i { background: rgb(var(--vc)); }
 #more { position: fixed; right: 10px; top: 60px; z-index: 30; display: flex; flex-direction: column; min-width: 208px; padding: 6px; transform-origin: top right; border: 1px solid var(--gl-brd); border-radius: 20px; background: var(--gl); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: var(--gl-hi), 0 14px 34px rgba(0, 0, 0, .45); }
 #more[hidden], #more button[hidden] { display: none; }
 #more.open { animation: menuIn .16s ease-out; }
@@ -579,6 +674,7 @@ textarea[data-set] { width: 100%; min-height: 92px; padding: 10px 12px; border: 
   <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.8 8.2l4.2 3.9 4-6.3 4 6.3 4.2-3.9-1.7 10.3H5.5z"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.6 4.4h8.8v5a4.4 4.4 0 0 1-8.8 0zM7.6 6.6H4.8v1.1a3.2 3.2 0 0 0 3.2 3.2M16.4 6.6h2.8v1.1a3.2 3.2 0 0 1-3.2 3.2M12 13.8v3.4M8.4 20.2h7.2v-3H8.4z"/></symbol>
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.9"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.3L12 4.6l8 6.7v7.9a1.4 1.4 0 0 1-1.4 1.4H15v-5.4H9v5.4H5.4A1.4 1.4 0 0 1 4 19.2z"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.6 14.8A8.2 8.2 0 0 1 9.2 4.4a8.2 8.2 0 1 0 10.4 10.4z"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.8h11.6l-2.3 4.1 2.3 4.1H5.5"/></symbol>
@@ -602,6 +698,7 @@ textarea[data-set] { width: 100%; min-height: 92px; padding: 10px 12px; border: 
 </section>
 
 <canvas id="bgsky" aria-hidden="true" hidden></canvas>
+<canvas id="season" aria-hidden="true" hidden></canvas>
 <div id="app" hidden>
   <header id="top">
     <div class="bar" id="bar">
@@ -624,6 +721,7 @@ textarea[data-set] { width: 100%; min-height: 92px; padding: 10px 12px; border: 
   <main id="main"></main>
   <div id="checkbar" hidden><span id="checktext"></span><span class="cbar"><i id="checkfill"></i></span></div>
   <nav id="nav" aria-label="Sections">
+    <button data-tab="home"><span class="pill"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></span><span>Home</span></button>
     <button data-tab="gallery" aria-current="page"><span class="pill"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Gallery</span></button>
     <button data-tab="likes"><span class="pill" id="plikes"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><span><span id="llikes">Likes</span> <span class="n" id="nlikes"></span></span></button>
     <button data-tab="favs"><span class="pill" id="pfavs"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span><span id="lfavs">Favorites</span> <span class="n" id="nfavs"></span></span></button>
@@ -752,7 +850,7 @@ function setInsets(i) {
 }
 function onNative(name, d) {
   if (name === 'insets') setInsets(d);
-  else if (name === 'resume') { rescan(false); Awake.refresh(); WB.check(); }
+  else if (name === 'resume') { rescan(false); Awake.refresh(); WB.check(); if (S.v.accent === 'wall') { Pal.load(); applySettings('accent'); } }
   else if (name === 'shared') importShared();
   else if (name === 'importing' && d && d.count) toast(d.count === 1 ? 'Adding 1 file…' : `Adding ${d.count} files…`);
 }
@@ -762,6 +860,10 @@ const b64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.
 /* ---------- settings ---------- */
 const COLORS = { mint: '#72e5c6', sky: '#8fc7ff', gold: '#ffd36a', rose: '#ff6b9a', lilac: '#c3a6ff', orange: '#ffa463', red: '#ff6a6a', white: '#f2f4ff' };
 const ACCENTS = ['gold', 'rose', 'mint', 'sky', 'lilac', 'white'];
+// Android 12 and up: the colors One UI takes from your wallpaper
+const Pal = { v: null, load() { this.v = NATIVE ? Native.sync('palette') : null; if (this.v && !/^#[0-9a-f]{6}$/i.test(this.v.a1_200 || '')) this.v = null; return this.v; } };
+Pal.load();
+const accentColor = a => a === 'wall' ? (Pal.v ? Pal.v.a1_200 : COLORS.gold) : COLORS[a] || COLORS.gold;
 const THEMES = [
   { id: 'night', name: 'Night', g: ['#3a3684', '#22225e', '#0d1226'] }, { id: 'oled', name: 'Black', g: ['#24224a', '#111129', '#000000'] },
   { id: 'aurora', name: 'Aurora', g: ['#2c8f74', '#1a4e5e', '#061a1d'] }, { id: 'aero', name: 'Aero', g: ['#3fb2f0', '#1774b8', '#052340'] },
@@ -778,10 +880,10 @@ const DEF = {
   lock: false, lockAfter: 0, secure: false, sauceMode: 'auto', sauceMin: 80, bkPosts: true, bkKeys: false,
   likeName: 'Likes', favName: 'Favorites', likeIcon: 'heart', favIcon: 'star', likeEmoji: '', favEmoji: '', likeColor: 'rose', favColor: 'gold',
   font: 'system', gifPlay: false, viewerBg: 'black', edgeTap: false, vspeed: 1, autoNext: false, title: '', stars: false, navLabels: true, trashDays: 30, importMove: true,
-  sfx: true, wbLimit: 0, wbSnooze: 1, wbQuiet: false, wbFrom: 1, wbTo: 7, wbStrict: false, wbBreak: 0, wbNudge: true, wbMine: '', fun: false, autoAst: 0,
+  sfx: true, history: true, season: true, vglow: true, cutout: true, wbLimit: 0, wbSnooze: 1, wbQuiet: false, wbFrom: 1, wbTo: 7, wbStrict: false, wbBreak: 0, wbNudge: true, wbMine: '', fun: false, autoAst: 0,
 };
 const CHOICES = {
-  theme: THEMES.map(t => t.id), accent: ACCENTS, glass: ['full', 'subtle', 'off'], cols: [2, 3, 4, 5], tiles: ['square', 'round'], startTab: ['gallery', 'likes', 'favs'],
+  theme: THEMES.map(t => t.id), accent: [...ACCENTS, 'wall'], glass: ['full', 'subtle', 'off'], cols: [2, 3, 4, 5], tiles: ['square', 'round'], startTab: ['home', 'gallery', 'likes', 'favs', 'groups'],
   finIcon: CICONS, astIcon: CICONS, finColor: Object.keys(COLORS), astColor: Object.keys(COLORS), astWorth: WORTH.map(w => w[0]), fx: ['full', 'simple', 'off'],
   dtap: ['zoom', 'like'], rail: ['right', 'left'], lockAfter: [0, 60, 300], sauceMode: ['auto', 'ask'], sauceMin: [70, 80, 90],
   likeIcon: LICONS, favIcon: LICONS, likeColor: Object.keys(COLORS), favColor: Object.keys(COLORS), font: ['system', 'condensed', 'serif', 'mono', 'casual'],
@@ -822,7 +924,7 @@ function applySettings(k) {
   const h = document.documentElement, v = S.v;
   h.dataset.theme = v.theme; h.dataset.glass = v.glass; h.dataset.tiles = v.tiles;
   h.classList.toggle('nobadge', !v.badges);
-  h.style.setProperty('--acc', COLORS[v.accent]); h.style.setProperty('--fin', cColor('fin')); h.style.setProperty('--ast', cColor('ast'));
+  h.style.setProperty('--acc', accentColor(v.accent)); h.style.setProperty('--fin', cColor('fin')); h.style.setProperty('--ast', cColor('ast'));
   h.style.setProperty('--like', cColor('like')); h.style.setProperty('--fav', cColor('fav'));
   h.style.setProperty('--cols', gridCols());
   h.dataset.font = v.font; h.classList.toggle('nolabels', !v.navLabels); h.classList.toggle('starry', v.stars);
@@ -843,6 +945,10 @@ function applySettings(k) {
   if (/^wb(Limit|Quiet|From|To|Strict)$/.test(k)) WB.check();
   if (k === 'fun') Fun.schedule();
   if (k === 'sfx' && v.sfx) Sfx.play('fav');
+  if (k === 'season') Season.run();
+  if (k === 'vglow' && V.open) Glow.set(V.cur);
+  if (k === 'cutout' || k === 'blur') { if (view.tab === 'home') scheduleRender(); }
+  if (k === 'history' && !v.history) Track.end();
   if (k === 'autoAst') AutoA.arm();
 }
 function setTheme(c) { const m = $('meta[name="theme-color"]'); if (m) m.content = c; }
@@ -946,8 +1052,8 @@ const DB = (() => {
   let ready = null;
   const open = () => ready || (ready = new Promise(res => {
     try {
-      const r = indexedDB.open('gallery', 2);
-      r.onupgradeneeded = () => { for (const s of ['meta', 'post', 'thumb', 'kv', 'sauce', 'log']) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); };
+      const r = indexedDB.open('gallery', 3);
+      r.onupgradeneeded = () => { for (const s of ['meta', 'post', 'thumb', 'kv', 'sauce', 'log', 'seen']) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); };
       r.onsuccess = () => res(r.result);
       r.onerror = r.onblocked = () => res(null);
     } catch (e) { res(null); }
@@ -1011,7 +1117,7 @@ function updateCheckbar() {
 }
 let items = [], byId = new Map(), seq = 0, folder = null, dirHandle = null;
 const meta = new Map();
-const view = { tab: 'gallery', kind: 'all', q: '', tag: null, col: null, gopen: new Set(), gscroll: 0, list: [], sort: LS.get('sort', { gallery: 'new', likes: 'added', favs: 'added' }) };
+const view = { tab: 'gallery', kind: 'all', q: '', tag: null, col: null, smart: null, home: null, gopen: new Set(), gscroll: 0, list: [], sort: LS.get('sort', { gallery: 'new', likes: 'added', favs: 'added' }) };
 const BLANK = { like: 0, fav: 0, fin: 0, finAt: 0, ast: 0, astAt: 0 };
 const M = it => { const m = meta.get(it.key); return m ? { ...BLANK, ...m } : { ...BLANK }; };
 const points = it => { const m = M(it); return m.fin + m.ast * S.v.astWorth; };   // an assist is worth part of a finish (half by default)
@@ -1184,8 +1290,8 @@ const main = $('#main');
 let io = null, renderT = 0;
 const cmpName = (a, b) => coll.compare(a.path + '/' + a.name, b.path + '/' + b.name);
 function sortOf() {
-  const s = view.sort[view.tab] || (view.tab === 'gallery' || view.tab === 'groups' ? 'new' : 'added');
-  return s === 'added' && (view.tab === 'gallery' || view.tab === 'groups') ? 'new' : s;
+  const plain = ['gallery', 'groups', 'home'].includes(view.tab), s = view.sort[view.tab] || (plain ? 'new' : 'added');
+  return s === 'added' && plain ? 'new' : s;
 }
 function matches(it, terms) {
   const c = Post.get(it), se = Sauce.get(it), tags = c && c.s === 'ok' ? c.p.tags : se && se.tags && se.tags.length ? se.tags : null;
@@ -1224,7 +1330,9 @@ function groupsData() {
 }
 function renderGroups() {
   const d = groupsData(), q = view.q.trim();
-  let h = d.cols.length ? `<section class="gsec"><h2>Collections <span>${d.cols.length}</span></h2><div class="gcards">${d.cols.map(({ c, files }) => {
+  const sm = q ? [] : smartCards();
+  let h = sm.length ? `<section class="gsec"><h2>Smart collections <span>${sm.length}</span></h2><div class="scards" style="padding:0">${sm.join('')}</div></section>` : '';
+  h += d.cols.length ? `<section class="gsec"><h2>Collections <span>${d.cols.length}</span></h2><div class="gcards">${d.cols.map(({ c, files }) => {
     const src = tileSrc(files[0]);
     return `<button class="gcard" data-col="${esc(c.id)}"><span class="gpic" data-cover="${files[0].id}">${src ? `<img alt="" src="${esc(src)}">` : icon('copies')}</span><b>${esc(c.name)}</b><small>${esc(plural(files.length, 'file', 'files'))}</small></button>`;
   }).join('')}</div></section>` : '';
@@ -1247,6 +1355,7 @@ function renderGroups() {
     : `<div class="empty">${icon('tag', 'i glyph')}<h2>No groups yet</h2><p>Groups are made from each file’s Rule34 tags. Add your Rule34 key in Settings, and they fill in as files are looked up.</p></div>`;
   main.innerHTML = h + (notes.length ? `<p class="gnote">${esc(notes.join(' '))}</p>` : '');
   // covers that haven't been seen yet get their thumbnails now
+  for (const el of main.querySelectorAll('.sp[data-hid]')) { const it = byId.get(+el.dataset.hid); if (it && !it.thumb) { Thumbs.visible.add(it.id); Thumbs.want(it); } }
   for (const el of main.querySelectorAll('.gpic[data-cover]')) {
     const it = byId.get(+el.dataset.cover); if (!it || el.querySelector('img')) continue;
     peekThumb(it).then(() => { const src = tileSrc(it); if (src && el.isConnected && !el.querySelector('img')) el.innerHTML = `<img alt="" src="${esc(src)}">`; });
@@ -1257,21 +1366,25 @@ function groupTypeName(t) {
   return 'Tag';
 }
 const groupHead = n => {
-  const c = view.col ? Cols.get(view.col) : null;
-  return `<div class="ghead"><button class="ib" data-a="group-back" aria-label="Back to Groups">${icon('back')}</button><h2>${esc(c ? c.name : pretty(view.tag))}<small>${c ? 'Collection' : esc(groupTypeName(view.tag))}, ${esc(plural(n, 'file', 'files'))}</small></h2>${c ? `<button class="ib" data-a="col-del" aria-label="Delete this collection">${icon('trash')}</button>` : ''}</div>`;
+  const c = view.col ? Cols.get(view.col) : null, sm = view.smart ? smartDef(view.smart) : null;
+  const name = c ? c.name : sm ? sm.name() : pretty(view.tag), kind = c ? 'Collection' : sm ? 'Smart collection' : groupTypeName(view.tag);
+  return `<div class="ghead"><button class="ib" data-a="group-back" aria-label="Back to ${view.tab === 'home' ? 'Home' : 'Groups'}">${icon('back')}</button><h2>${esc(name)}<small>${esc(kind)}, ${esc(plural(n, 'file', 'files'))}</small></h2>${c ? `<button class="ib" data-a="col-del" aria-label="Delete this collection">${icon('trash')}</button>` : ''}</div>`;
 };
-function groupBack() { view.tag = view.col = null; render(); requestAnimationFrame(() => scrollTo(0, view.gscroll)); }
-function openGroup(t, col) {
-  view.gscroll = scrollY; view.tag = col ? null : t; view.col = col || null; render(); scrollTo(0, 0);
+function groupBack() { view.tag = view.col = view.smart = null; render(); requestAnimationFrame(() => scrollTo(0, view.gscroll)); }
+function openGroup(t, col, smart) {
+  view.gscroll = scrollY; view.tag = col || smart ? null : t; view.col = col || null; view.smart = smart || null; render(); scrollTo(0, 0);
   pushLayer(groupBack);
 }
 
 function currentList() {
   const terms = view.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if (view.tab === 'groups' && !view.tag && !view.col) return [];
-  const cs = view.tab === 'groups' && view.col ? new Set((Cols.get(view.col) || { keys: [] }).keys) : null;
+  const grp = view.tag || view.col || view.smart;
+  if (view.tab === 'groups' && !grp) return [];
+  if (view.tab === 'home' && !grp && !terms.length) return [];
+  if (view.smart) return smartList(view.smart).filter(it => (view.kind === 'all' || it.kind === view.kind) && (!terms.length || matches(it, terms)));
+  const cs = view.col ? new Set((Cols.get(view.col) || { keys: [] }).keys) : null;
   const l = items.filter(it => !it.hidden
-    && (view.tab === 'gallery' || (view.tab === 'groups' ? (cs ? cs.has(it.key) : hasTag(it, view.tag)) : view.tab === 'likes' ? M(it).like : M(it).fav))
+    && (grp ? (cs ? cs.has(it.key) : hasTag(it, view.tag)) : view.tab === 'gallery' || view.tab === 'home' ? true : view.tab === 'likes' ? M(it).like : M(it).fav)
     && (view.kind === 'all' || it.kind === view.kind)
     && (!terms.length || matches(it, terms)));
   const by = {
@@ -1319,19 +1432,21 @@ function render() {
   updateCounts();
   if (io) io.disconnect();
   Thumbs.visible.clear();
-  if (view.tab === 'groups' && !view.tag && !view.col) { renderGroups(); return; }
-  if (!list.length) { main.innerHTML = (view.tag || view.col ? groupHead(0) : '') + emptyHTML(); return; }
-  const s = sortOf(); let html = '';
+  const grp = view.tag || view.col || view.smart;
+  if (view.tab === 'groups' && !grp) { renderGroups(); return; }
+  if (view.tab === 'home' && !grp && !view.q.trim()) { renderHome(); return; }
+  if (!list.length) { main.innerHTML = (grp ? groupHead(0) : '') + emptyHTML(); return; }
+  const s = view.smart ? 'own' : sortOf(); let html = '';
   if ((s === 'new' || s === 'old') && S.v.months) {
     let cur = null, buf = [];
     const flush = () => { if (buf.length) html += `<section class="sec"><h2>${esc(cur)}</h2><div class="grid">${buf.join('')}</div></section>`; buf = []; };
     for (const it of list) { const l = monthLabel(it.mtime); if (l !== cur) { flush(); cur = l; } buf.push(tileHTML(it)); }
     flush();
   } else {
-    const label = { new: 'Newest first', old: 'Oldest first', name: 'By name', fin: 'Most points first', rand: 'Shuffled', added: view.tab === 'likes' ? 'Recently liked first' : 'Recently added first' }[s];
+    const label = { own: view.smart && smartDef(view.smart) ? smartDef(view.smart).order() : '', new: 'Newest first', old: 'Oldest first', name: 'By name', fin: 'Most points first', rand: 'Shuffled', added: view.tab === 'likes' ? 'Recently liked first' : 'Recently added first' }[s];
     html = `<section class="sec"><h2>${esc(label)}, ${esc(plural(list.length, 'file', 'files'))}</h2><div class="grid">${list.map(tileHTML).join('')}</div></section>`;
   }
-  main.innerHTML = (view.tag || view.col ? groupHead(list.length) : '') + html;
+  main.innerHTML = (grp ? groupHead(list.length) : '') + html;
   io = new IntersectionObserver(es => {
     for (const e of es) {
       const it = byId.get(+e.target.dataset.id); if (!it) continue;
@@ -1363,9 +1478,9 @@ function updateCounts() {
   for (const it of items) { if (it.hidden) continue; const m = meta.get(it.key); if (m) { if (m.like) l++; if (m.fav) f++; } }
   $('#nlikes').textContent = l || ''; $('#nfavs').textContent = f || '';
 }
-function setTitle() { $('#ftitle').textContent = view.tab === 'likes' ? cName('like') : view.tab === 'favs' ? cName('fav') : view.tab === 'groups' ? 'Groups' : (S.v.title || (folder ? folder.name : 'Gallery')); }
+function setTitle() { $('#ftitle').textContent = view.tab === 'likes' ? cName('like') : view.tab === 'favs' ? cName('fav') : view.tab === 'groups' ? 'Groups' : view.tab === 'home' ? 'Home' : (S.v.title || (folder ? folder.name : 'Gallery')); }
 function setTab(t) {
-  if (view.tag || view.col) { const i = Layers.indexOf(groupBack); view.tag = view.col = null; if (i > -1 && i === Layers.length - 1) popLayer(1); }
+  if (view.tag || view.col || view.smart) { const i = Layers.indexOf(groupBack); view.tag = view.col = view.smart = null; if (i > -1 && i === Layers.length - 1) popLayer(1); }
   view.tab = t;
   $$('#nav [data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   setTitle(); render(); scrollTo(0, 0);
@@ -1477,7 +1592,13 @@ const Thumbs = {
       else if (it.quick) { URL.revokeObjectURL(it.quick); it.quick = null; }
       const k = el.querySelector('.kind'); if (k && it.kind === 'video' && it.dur) k.textContent = fmtT(it.dur);
     }
-    if (V.open) V.posterReady(it);
+    if (V.open) { V.posterReady(it); if (V.cur === it) Glow.set(it); }
+    for (const hc of main.querySelectorAll(`[data-hid="${it.id}"]`)) {   // home page cards
+      const src = tileSrc(it); if (!src) continue;
+      let img = hc.querySelector('img');
+      if (!img) { const ph = hc.querySelector(':scope > svg.i'); if (ph) ph.remove(); img = document.createElement('img'); img.alt = ''; hc.prepend(img); }
+      img.src = src;
+    }
     this.trim();
   },
   trim() {
@@ -1576,7 +1697,7 @@ function fillAll() {
   Post.want(V.cur, 0);
   for (const it of [V.list[V.i - 1], V.list[V.i + 1]]) if (it && it.kind === 'video' && !it.thumb) Thumbs.want(it);
   if (SS.on) ssSlide();
-  AutoA.arm();
+  AutoA.arm(); Track.view(V.cur); Glow.set(V.cur);
 }
 function setTrack(pos, anim, dx = 0, dy = 0) {
   track.style.transition = anim && !reduced ? 'transform .26s cubic-bezier(.2, .8, .2, 1)' : 'none';
@@ -1606,6 +1727,8 @@ function openViewer(list, idx) {
 function closeViewerNow() {
   if (!V.open) return;
   if (SS.on) ssStop();
+  Track.view(null); setTimeout(() => Season.run(), 300);
+  if (view.tab === 'home' && !view.tag && !view.col && !view.smart) setTimeout(() => { if (!V.open && view.tab === 'home') render(); }, 60);
   const last = V.list[V.i];
   V.open = false; vw.hidden = true; document.body.classList.remove('viewing'); setTheme(getComputedStyle(document.documentElement).getPropertyValue('--night').trim() || '#0d1226');
   Native.fire('setImmersive', false); Awake.set('view', false); AutoA.reset();
@@ -2471,7 +2594,7 @@ const Sauce = {
     return (parts.length ? parts.join(', ') + '.' : 'Nothing searched yet.') + tail;
   },
 };
-function refreshInfo(it) { if (sheetCtx && sheetCtx.type === 'info' && sheetCtx.it === it) sheet.innerHTML = infoHTML(it); }
+function refreshInfo(it) { if (sheetCtx && sheetCtx.type === 'info' && sheetCtx.it === it) sheet.innerHTML = moreLikeHTML(it) + infoHTML(it); }
 
 /* ---------- info sheet ---------- */
 const chip = (t, cls = '') => `<button class="tg ${cls}" data-tag="${esc(t)}">${esc(pretty(t))}</button>`;
@@ -2536,7 +2659,39 @@ function infoHTML(it) {
   if (canChange()) h += `<button class="btn ghost danger" data-a="trash-one">${icon('trash')}Move to Trash</button>`;
   return h;
 }
-function openInfo(it) { if (!it) return; openSheet(infoHTML(it), { type: 'info', it }); Post.want(it, 0); }
+function openInfo(it) { if (!it) return; openSheet(moreLikeHTML(it) + infoHTML(it), { type: 'info', it }); Post.want(it, 0); }
+const MORE = { rows: [] };
+function moreLikeHTML(it) {
+  MORE.rows = [];
+  const p = tagData(it); if (!p) return '';
+  const pool = items.filter(x => x !== it && !x.hidden && !held(x));
+  const want = [...byType(p, 'character').slice(0, 2).map(t => [t, 'More of']), ...byType(p, 'copyright').slice(0, 1).map(t => [t, 'More from']), ...byType(p, 'artist').slice(0, 1).map(t => [t, 'More by'])];
+  let h = '';
+  for (const [t, lead] of want) {
+    const files = pool.filter(x => hasTag(x, t)); if (!files.length) continue;
+    const r = MORE.rows.push({ t, files: files.slice(0, 60) }) - 1;
+    h += `<div class="mrow"><p class="mh"><span>${lead} <b>${esc(pretty(t))}</b></span>${files.length > 12 ? `<button data-mall="${r}">See all ${files.length}</button>` : `<button data-mall="${r}">See them</button>`}</p><div class="hscroll">${files.slice(0, 12).map((x, i) => picHTML(x, 'button', 'mcard', ` data-more="${r}" data-i="${i}" aria-label="${esc(x.name)}"`)).join('')}</div></div>`;
+  }
+  if (!h) return '';
+  setTimeout(() => fillPics(MORE.rows.flatMap(r => r.files.slice(0, 12))), 0);
+  return `<div class="more"><h4>More like this</h4>${h}</div>`;
+}
+function viewerSwap(list, idx) {   // a different set of files in the viewer that's already open
+  if (!V.open) { openViewer(list, idx); return; }
+  if (SS.on) ssStop();
+  V.list = list.slice(); V.i = Math.max(0, Math.min(idx, list.length - 1));
+  V.slots.forEach(clearSlot); setTrack(-1, false); fillAll();
+}
+sheet.addEventListener('click', e => {
+  if (!sheetCtx || sheetCtx.type !== 'info') return;
+  const m = e.target.closest('[data-more]'), a = e.target.closest('[data-mall]');
+  if (!m && !a) return;
+  e.stopPropagation();
+  const row = MORE.rows[+(m ? m.dataset.more : a.dataset.mall)]; if (!row) return;
+  Sfx.play('tap');
+  if (m) { const i = +m.dataset.i; closeSheet(); setTimeout(() => viewerSwap(row.files, i), 230); }
+  else { closeAll(); setTimeout(() => { if (view.tab !== 'groups' && view.tab !== 'home') setTab('groups'); openGroup(row.t); }, 260); }
+}, true);
 
 /* ---------- settings ---------- */
 const THEME_NAME = Object.fromEntries(THEMES.map(t => [t.id, t.name]));
@@ -2570,11 +2725,12 @@ function setHome() {
 }
 function setLook() {
   return pageHead('Appearance') + `<p class="sh">Theme</p><div class="grp"><div class="themes">${THEMES.map(t => `<button class="th" data-set="theme" data-v="${t.id}" aria-pressed="${S.v.theme === t.id}"><i style="--a:${t.g[0]};--b:${t.g[1]};--c:${t.g[2]}"></i>${t.name}</button>`).join('')}</div></div>
-    <p class="sh">Accent</p><div class="grp"><div class="swatches" role="group" aria-label="Accent color">${ACCENTS.map(a => `<button class="swc" style="--c:${COLORS[a]}" data-set="accent" data-v="${a}" aria-pressed="${S.v.accent === a}" aria-label="${a}"></button>`).join('')}</div>${togCell('stars', 'Night sky behind the grid', 'Shows between tiles and behind short lists')}</div>
+    <p class="sh">Accent</p><div class="grp"><div class="swatches" role="group" aria-label="Accent color">${Pal.v ? `<button class="swc wall" style="--c:${Pal.v.a1_200}" data-set="accent" data-v="wall" aria-pressed="${S.v.accent === 'wall'}" aria-label="Wallpaper"></button>` : ''}${ACCENTS.map(a => `<button class="swc" style="--c:${COLORS[a]}" data-set="accent" data-v="${a}" aria-pressed="${S.v.accent === a}" aria-label="${a}"></button>`).join('')}</div>${Pal.v ? `<p class="foot" style="margin:6px 14px 10px">The first color follows your wallpaper, like the rest of One UI.</p>` : ''}${togCell('stars', 'Night sky behind the grid', 'Shows between tiles and behind short lists')}${togCell('season', 'Seasonal skies', 'Snow in December, and meteors on real meteor-shower nights')}</div>
+    <p class="sh">Home</p><div class="grp">${togCell('cutout', 'Cutout on the home page', 'A figure from a plain white picture in your folder, cut out')}${actCell('recut', 'reset', '#5d7fa8', 'Find a different cutout')}</div>
     <p class="sh">Text</p><div class="grp">${segCell('font', 'Font', [['system', 'Phone'], ['condensed', 'Narrow'], ['serif', 'Serif'], ['mono', 'Mono'], ['casual', 'Casual']])}<label class="cell"><span class="lbl">Title at the top</span><input type="text" data-set="title" value="${esc(S.v.title)}" placeholder="${esc(folder ? folder.name : 'Folder name')}" maxlength="30" autocomplete="off" enterkeyhint="done"></label></div>
     <p class="sh">Grid</p><div class="grp">${segCell('cols', 'Tiles per row', [[2, '2'], [3, '3'], [4, '4'], [5, '5']], 'You can also pinch the grid with two fingers')}${segCell('tiles', 'Tile shape', [['square', 'Square'], ['round', 'Rounded']])}${togCell('badges', 'Badges on tiles', 'Likes, favorites, counts and video length')}${togCell('months', 'Month headers')}${togCell('gifPlay', 'Play GIFs in the grid', 'Uses more battery')}${togCell('navLabels', 'Labels under the bottom buttons')}</div>
     <p class="sh">Glass</p><div class="grp">${segCell('glass', 'Blur behind bars and panels', [['full', 'Full'], ['subtle', 'Subtle'], ['off', 'Off']], 'Off is easiest on older phones')}</div>
-    <p class="sh">Start</p><div class="grp">${segCell('startTab', 'Open to', [['gallery', 'Gallery'], ['likes', 'Likes'], ['favs', 'Favorites']])}</div>`;
+    <p class="sh">Start</p><div class="grp">${segCell('startTab', 'Open to', [['home', 'Home'], ['gallery', 'Gallery'], ['likes', esc(cName('like'))], ['favs', esc(cName('fav'))], ['groups', 'Groups']])}</div>`;
 }
 function counterPreview(kinds = ['fin', 'ast']) {
   return kinds.map(k => `<button class="rb c${k} on" data-a="demo-${k}" aria-label="Try ${esc(cName(k))}"><span class="disc">${cIcon(k, true)}</span><span class="n">${esc(cName(k))}</span></button>`).join('');
@@ -2598,7 +2754,7 @@ function setMarks() {
     + pickerGroup('like', 'First collection', LICONS) + pickerGroup('fav', 'Second collection', LICONS);
 }
 function setViewer() {
-  return pageHead('Viewer') + `<div class="grp">${NATIVE ? togCell('bars', 'Full screen', 'Hide the status and navigation bars while viewing') : ''}${togCell('awake', 'Keep the screen on', 'While something is open')}${togCell('caption', 'Show artist and characters')}${togCell('swipeClose', 'Swipe down to close')}</div>
+  return pageHead('Viewer') + `<div class="grp">${NATIVE ? togCell('bars', 'Full screen', 'Hide the status and navigation bars while viewing') : ''}${togCell('awake', 'Keep the screen on', 'While something is open')}${togCell('caption', 'Show artist and characters')}${togCell('swipeClose', 'Swipe down to close')}${togCell('vglow', 'Buttons pick up the picture', 'Their glow and reflection follow what’s on screen')}</div>
     <div class="grp" style="margin-top:12px">${segCell('dtap', 'Double-tap a picture to', [['zoom', 'Zoom'], ['like', 'Like']])}${segCell('rail', 'Buttons on the', [['right', 'Right'], ['left', 'Left']])}${segCell('viewerBg', 'Behind pictures', [['black', 'Black'], ['blur', 'Blurred picture']])}${togCell('edgeTap', 'Tap the sides to go back or forward', 'Tapping the middle still hides the buttons')}</div>
     <p class="sh">Videos</p><div class="grp"><label class="cell"><span class="lbl">Play with sound</span><input type="checkbox" class="tog" role="switch" data-set="mute" data-inv="1"${S.v.mute ? '' : ' checked'}></label>${togCell('loop', 'Loop')}${togCell('autoNext', 'Go to the next file when a video ends', 'Videos play once instead of looping')}${segCell('vspeed', 'Speed', [[0.5, '0.5×'], [0.75, '0.75×'], [1, '1×'], [1.25, '1.25×'], [1.5, '1.5×'], [2, '2×']])}</div>`;
 }
@@ -2724,6 +2880,7 @@ const careVal = () => [S.v.wbLimit ? (S.v.wbLimit < 60 ? `${S.v.wbLimit} min a d
 function setCare() {
   const used = Math.floor(WB.day.secs / 60), stars = WB.stars().length, caught = +LS.get('wbCaught', 0) || 0;
   return pageHead('Take it easy') + `<p class="note">Limits that help you stop on good terms. When one kicks in, you get a calm rest screen instead of the gallery.</p>
+    <div class="grp">${navCell('day', 'chart', '#3fa7d6', 'Your day', `${used} min today`)}</div>
     <p class="sh">Daily limit</p><div class="grp">${segCell('wbLimit', 'Time in the app each day', [[0, 'Off'], [15, '15m'], [30, '30m'], [45, '45m'], [60, '1h'], [90, '1½h'], [120, '2h']], `${used} min used today. It resets at 4 AM.`)}${S.v.wbLimit ? segCell('wbSnooze', '“5 more minutes” a day', [[0, 'None'], [1, '1'], [2, '2'], [3, '3']]) : ''}</div>
     <p class="sh">Quiet hours</p><div class="grp">${togCell('wbQuiet', 'Quiet hours', 'The app opens to the rest screen instead of the gallery')}${S.v.wbQuiet ? segCell('wbFrom', 'From', [[21, '9 PM'], [22, '10 PM'], [23, '11 PM'], [0, '12 AM'], [1, '1 AM'], [2, '2 AM']]) + segCell('wbTo', 'Until', [[5, '5 AM'], [6, '6 AM'], [7, '7 AM'], [8, '8 AM'], [9, '9 AM']]) : ''}</div>
     <div class="grp" style="margin-top:12px">${togCell('wbStrict', 'Strict', 'No “5 more minutes” and no way past quiet hours. Change this outside quiet hours.')}</div>
@@ -2733,7 +2890,7 @@ function setCare() {
     <div class="btns" style="margin-top:14px"><button class="btn ghost" data-a="rest-preview">${icon('moon')}See the rest screen</button></div>
     <p class="foot">Your rest sky has ${plural(stars, 'star', 'stars')}. You get one each time you choose to rest.${caught ? ` Shooting stars caught: ${caught}.` : ''}</p>`;
 }
-const SETP = { care: setCare, home: setHome, look: setLook, marks: setMarks, counters: setCounters, viewer: setViewer, privacy: setPrivacy, posts: setPosts, sources: setSources, stats: setStats, backup: setBackup, trash: setTrash, dups: setDups };
+const SETP = { day: setDay, care: setCare, home: setHome, look: setLook, marks: setMarks, counters: setCounters, viewer: setViewer, privacy: setPrivacy, posts: setPosts, sources: setSources, stats: setStats, backup: setBackup, trash: setTrash, dups: setDups };
 const settingsHTML = page => (SETP[page] || setHome)();
 function openSettings(page = 'home') {
   const inSettings = sheetOpen && sheetCtx && sheetCtx.type === 'settings', from = inSettings ? sheetCtx.page : null;
@@ -3121,6 +3278,8 @@ $('#bshuffle').onclick = () => {
 };
 main.addEventListener('click', e => {
   const gm = e.target.closest('[data-gmore]'); if (gm) { view.gopen.add(gm.dataset.gmore); render(); return; }
+  const hc = e.target.closest('[data-row]'); if (hc && view.home) { const l = view.home.rows[hc.dataset.row]; if (l && l[+hc.dataset.i]) openViewer(l, +hc.dataset.i); return; }
+  const sc = e.target.closest('[data-smart]'); if (sc) { openGroup(null, null, sc.dataset.smart); return; }
   const gc = e.target.closest('[data-col]'); if (gc) { openGroup(null, gc.dataset.col); return; }
   const gb = e.target.closest('[data-group]'); if (gb) { openGroup(gb.dataset.group); return; }
   const a = e.target.closest('[data-a]'); if (a) { act(a.dataset.a, a); return; }
@@ -3209,19 +3368,32 @@ function act(name) {
     case 'change-folder': closeAll(); setTimeout(() => pickFolder(false), 80); break;
     case 'cnt-minus': if (it) { const c = COUNT[ctx.kind], m = M(it); if (m[c.key]) { setMeta(it, { [c.key]: m[c.key] - 1 }); Log.drop(it, ctx.kind); } countSheet(it, ctx.kind); } break;
     case 'cnt-reset': if (it) { const c = COUNT[ctx.kind]; setMeta(it, { [c.key]: 0, [c.at]: 0 }); Log.drop(it, ctx.kind, true); countSheet(it, ctx.kind); toast('Reset to 0'); } break;
-    case 'check-big': if (it) { it.allowBig = true; Post.want(it, 0); sheet.innerHTML = infoHTML(it); } break;
-    case 'relookup': if (it) { Post.map.delete(it.key); DB.del('post', it.key); Post.want(it, 0); sheet.innerHTML = infoHTML(it); } break;
+    case 'check-big': if (it) { it.allowBig = true; Post.want(it, 0); sheet.innerHTML = moreLikeHTML(it) + infoHTML(it); } break;
+    case 'relookup': if (it) { Post.map.delete(it.key); DB.del('post', it.key); Post.want(it, 0); sheet.innerHTML = moreLikeHTML(it) + infoHTML(it); } break;
     case 'settings': openSettings('posts'); break;
     case 'set-back': if (sheetDepth > 1) popLayer(); else { openSheet(settingsHTML('home'), { type: 'settings', page: 'home' }); scrim.firstElementChild.scrollTop = 0; } break;
     case 'demo-fin': case 'demo-ast': case 'demo-like': case 'demo-fav': { const b = $(`[data-a="${name}"]`, sheet); if (b) celebrate(b, name.slice(5)); } break;
     case 'trash-one': if (it) trashItems([it]); break;
+    case 'your-day': openSettings('day'); break;
+    case 'mascot': { const m = main.querySelector('.mascot'); if (m) { m.classList.remove('boing'); void m.offsetWidth; m.classList.add('boing'); } Sfx.play('pick', 7); buzz('tick', false); break; }
+    case 'recut': {
+      const b = document.querySelector('[data-a="recut"]'); if (Cut.busy) break;
+      if (b) { b.classList.add('spin'); b.disabled = true; }
+      Cut.find(true).then(ok => { if (b) { b.classList.remove('spin'); b.disabled = false; } if (ok) { Sfx.play('sparkle'); toast('Found a new cutout'); if (view.tab === 'home') render(); } else toast(Cut.why || 'No other plain white pictures found yet. More turn up as thumbnails load.'); rerenderSettings(); });
+      break;
+    }
+    case 'hist-clear': {
+      const b = document.querySelector('[data-a="hist-clear"]');
+      if (b && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to clear your history'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Clear history'; } }, 3500); break; }
+      Track.clear(); toast('History cleared'); rerenderSettings(); break;
+    }
     case 'col-del': {
       const r = Cols.del(view.col); if (!r) break;
       if (Layers[Layers.length - 1] === groupBack) popLayer(1); else groupBack();
       toast(`Deleted “${r.c.name}”`, 'Undo', () => { Cols.put(r.c, r.i); if (view.tab === 'groups' && !view.tag && !view.col) render(); });
       break;
     }
-    case 'group-back': if (view.tag || view.col) { if (Layers[Layers.length - 1] === groupBack) popLayer(1); else groupBack(); } break;
+    case 'group-back': if (view.tag || view.col || view.smart) { if (Layers[Layers.length - 1] === groupBack) popLayer(1); else groupBack(); } break;
     case 'rest-preview': closeAll(); setTimeout(() => Rest.show('break'), 250); break;
     case 'hidden-delete': {
       const b = $('[data-a="hidden-delete"]', sheet);
@@ -3530,7 +3702,7 @@ const WB = {
   day: null, sess: 0, nextBreak: 0, hiddenAt: 0, nudgeAt: 0, timer: 0,
   dayKey() { const d = new Date(Date.now() - 4 * 3600e3); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; },   // days turn over at 4 AM
   load() { const v = LS.get('wbDay', null), k = this.dayKey(); this.day = v && v.d === k ? { secs: 0, snoozes: 0, extra: 0, ...v } : { d: k, secs: 0, snoozes: 0, extra: 0 }; },
-  save() { LS.set('wbDay', this.day); },
+  save() { LS.set('wbDay', this.day); Day.record(); },
   stars() { const a = LS.get('wbStars', []); return Array.isArray(a) ? a : []; },
   addStar() { const a = this.stars(); a.push(Date.now()); LS.set('wbStars', a.slice(-400)); },
   inQuiet(t = new Date()) {
@@ -3554,7 +3726,7 @@ const WB = {
   tick() {   // every 15 seconds of the app being on screen (and not resting)
     if (document.visibilityState === 'visible' && !Rest.open) {
       if (this.day.d !== this.dayKey()) this.load();
-      this.day.secs += 15; this.sess += 15; this.save();
+      this.day.secs += 15; this.sess += 15; this.save(); if (!$('#app').hidden) Track.tick(15);
       if (S.v.wbBreak && this.sess >= this.nextBreak && !V.anim) {
         this.nextBreak = this.sess + S.v.wbBreak * 60;
         care(`You’ve been here ${Math.round(this.sess / 60)} minutes. Up for a short break?`, 'Take a break', 'Not now', () => Rest.show('break'));
@@ -3575,7 +3747,10 @@ const WB = {
     setTimeout(() => { if (!Rest.open) care(pick(NUDGES), 'Rest now', 'Keep going', () => Rest.show('break')); }, 1500);
   },
 };
-document.addEventListener('visibilitychange', () => { if (document.hidden) WB.hiddenAt = Date.now(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { WB.hiddenAt = Date.now(); Track.end(); Track.save(true); }
+  else { if (V.open) Track.view(V.cur); Season.run(); }
+});
 let careT = 0;
 function care(text, yes, no, onYes) {
   $('#careText').textContent = text;
@@ -3589,7 +3764,7 @@ const Rest = {
   open: false, reason: '', then: null, breaths: 0, rested: false, ideas: [], ideaI: 0, raf: 0,
   show(reason, then) {
     this.reason = reason; if (then) this.then = then;
-    this.breaths = 0; this.rested = false;
+    this.breaths = 0; this.rested = false; Track.end();
     if (V.open) { if (SS.on) ssStop(); const v = curVideo(); if (v) v.pause(); }
     closeCare();
     const strict = S.v.wbStrict, left = Math.max(0, S.v.wbSnooze - (WB.day.snoozes || 0));
@@ -3615,7 +3790,8 @@ const Rest = {
   },
   hide() {
     $('#rest').hidden = true; this.open = false; cancelAnimationFrame(this.raf); document.body.classList.remove('resting');
-    if (V.open) setTheme('#000000');
+    if (V.open) { setTheme('#000000'); Track.view(V.cur); }
+    Season.run();
     const t = this.then; this.then = null; if (t) t();
   },
   idea() { $('#idea').textContent = this.ideas[this.ideaI % this.ideas.length] || IDEAS[0]; },
@@ -3639,6 +3815,9 @@ function restSkyLoop() {
     mine.forEach(([x, y], i) => { if (i) g.lineTo(x, y); else g.moveTo(x, y); }); if (mine.length > 1) g.stroke();
     for (const [x, y, ph] of mine) { g.globalAlpha = .7 + .3 * Math.sin(t / 900 + ph); g.fillStyle = '#ffe8b8'; g.shadowColor = '#ffd27a'; g.shadowBlur = 10; g.beginPath(); g.arc(x, y, 2.1, 0, 6.3); g.fill(); }
     g.shadowBlur = 0; g.globalAlpha = 1;
+    if (!Rest.sst || Rest.sst.W !== W) Rest.sst = Object.assign(Season.make(W, H), { W });
+    const dt = Math.min(.1, (t - (Rest.lt || t)) / 1000); Rest.lt = t;
+    Season.draw(g, Rest.sst, W, H, t, dt, { often: true });
     if (Rest.open && !reduced) Rest.raf = requestAnimationFrame(draw);
   };
   cancelAnimationFrame(Rest.raf); draw(performance.now());
@@ -3711,7 +3890,7 @@ const Fun = {
   schedule() {
     clearTimeout(this.t);
     if (!S.v.fun) return;
-    const gap = Math.max(500, +LS.get('funGap', 240000) || 240000);
+    const gap = Math.max(500, +LS.get('funGap', 240000) || 240000) / (Season.shower() ? 3 : 1);   // more stars on meteor-shower nights
     this.t = setTimeout(() => this.fly(), gap * (.6 + Math.random() * .8));
   },
   fly() {
@@ -3728,6 +3907,446 @@ const Fun = {
       LS.set('wbCaught', (+LS.get('wbCaught', 0) || 0) + 1); buzz('fav', 'star');
       setTimeout(() => { if (!Play.surprise('The star picked this one. Make a wish.')) care(pick(WISHES), 'Thanks', '', null); }, 300);
     };
+  },
+};
+
+/* ---------- what you looked at: sessions, visits in order, and when each file was last opened ---------- */
+const Track = {
+  list: [], seen: new Map(), sess: null, cur: null, saveT: 0, savedAt: 0,
+  async load() {
+    const [ss, seen] = await Promise.all([DB.get('kv', 'sessions'), DB.all('seen')]);
+    this.list = Array.isArray(ss) ? ss.filter(x => x && Array.isArray(x.v) && x.start) : [];
+    this.seen = seen instanceof Map ? seen : new Map();
+    this.prune();
+  },
+  prune() { const cut = Date.now() - 14 * 864e5; this.list = this.list.filter(x => x.end > cut).slice(-150); },
+  save(now) {
+    clearTimeout(this.saveT);
+    const f = () => { this.savedAt = Date.now(); if (S.v.history) DB.put('kv', 'sessions', this.list); };
+    if (now) f(); else this.saveT = setTimeout(f, 1500);
+  },
+  session() {   // the session you're in, or a new one after five minutes away
+    if (!S.v.history) return null;
+    const now = Date.now(), s = this.sess || this.list[this.list.length - 1];
+    if (s && now - s.end < 5 * 60e3) { this.sess = s; return s; }
+    this.sess = { id: now.toString(36), start: now, end: now, act: 0, v: [] };
+    this.list.push(this.sess); this.prune(); return this.sess;
+  },
+  tick(secs) { const s = this.session(); if (!s) return; s.act += secs; s.end = Date.now(); if (Date.now() - this.savedAt > 60e3) this.save(); },
+  view(it) {   // the viewer moved on to it, or closed (null)
+    if (it && this.cur && this.cur.it === it) return;   // still the same file
+    this.end();
+    if (!it || !S.v.history || document.visibilityState !== 'visible' || Rest.open) return;
+    const now = Date.now();
+    this.cur = { it, t: now, p: performance.now() };
+    this.seen.set(it.key, now); DB.put('seen', it.key, now);
+    this.session();
+  },
+  end() {
+    const c = this.cur; this.cur = null; if (!c) return;
+    const secs = (performance.now() - c.p) / 1000; if (secs < 0.5) return;
+    const s = this.session(); if (!s) return;
+    s.v.push({ k: c.it.key, n: c.it.name, t: c.t, s: Math.round(secs * 10) / 10 });
+    if (s.v.length > 800) s.v.splice(0, s.v.length - 800);
+    s.end = Date.now(); this.save();
+  },
+  recent(n) {   // files opened lately, newest first, each once
+    const out = [], got = new Set();
+    for (let i = this.list.length - 1; i >= 0 && out.length < n; i--) { const v = this.list[i].v; for (let j = v.length - 1; j >= 0 && out.length < n; j--) if (!got.has(v[j].k)) { got.add(v[j].k); out.push(v[j].k); } }
+    return out;
+  },
+  clear() { this.end(); this.list = []; this.sess = null; this.seen.clear(); DB.put('kv', 'sessions', []); DB.clear('seen'); },
+};
+const keyTime = k => { const [y, m, d] = String(k).split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
+const dayKeyOf = t => { const d = new Date(t - 4 * 3600e3); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const Day = {   // time per day, kept for the chart and the streak
+  sel: null,
+  hist() { const h = LS.get('wbHist', {}); return h && typeof h === 'object' && !Array.isArray(h) ? h : {}; },
+  record() {
+    const h = this.hist(), d = WB.day; if (!d) return;
+    h[d.d] = { s: d.secs, l: S.v.wbLimit, x: d.extra || 0 };
+    const ks = Object.keys(h); if (ks.length > 70) ks.sort((a, b) => keyTime(a) - keyTime(b)).slice(0, ks.length - 70).forEach(k => delete h[k]);
+    LS.set('wbHist', h);
+  },
+  last(n) {
+    const h = this.hist(), first = Math.min(...Object.keys(h).map(keyTime), keyTime(WB.dayKey()));
+    return Array.from({ length: n }, (_, i) => {
+      const ago = n - 1 - i, t = Date.now() - ago * 864e5, k = dayKeyOf(t);
+      let e = ago === 0 ? { s: WB.day.secs, l: S.v.wbLimit, x: WB.day.extra || 0 } : h[k] || null;
+      if (!e && keyTime(k) > first) e = { s: 0, l: S.v.wbLimit, x: 0, none: true };   // a day you didn't open the app at all
+      return { k, ago, e, d: new Date(t - 4 * 3600e3) };
+    });
+  },
+  under(e) { return !!e && e.l > 0 && e.s <= (e.l + (e.x || 0)) * 60; },
+  streak() {
+    if (!S.v.wbLimit) return 0;
+    let n = 0;
+    for (const x of this.last(60).reverse()) { if (this.under(x.e)) n++; else break; }
+    return n;
+  },
+};
+const fmtDur = secs => secs < 60 ? 'under a minute' : secs < 3600 ? `${Math.round(secs / 60)} min` : `${Math.floor(secs / 3600)} h ${Math.round(secs % 3600 / 60)} min`;
+const clock = t => new Date(t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+function setDay() {
+  const days = Day.last(14), lim = S.v.wbLimit, st = Day.streak(), today = Math.floor(WB.day.secs / 60);
+  const mins = x => x.e ? x.e.s / 60 : 0, top = Math.max(lim || 0, ...days.map(mins), 1);
+  const tip = x => {
+    const d = x.d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    if (!x.e) return `${d}: no record`;
+    const m = Math.round(mins(x)), l = x.e.l;
+    return `${d}: ${x.e.none ? 'didn’t open the app' : `${m} min`}${l ? (Day.under(x.e) ? `, under your ${l} min limit` : `, over your ${l + (x.e.x || 0)} min limit`) : ''}`;
+  };
+  const chart = `<div class="cols daychart" role="group" aria-label="Minutes per day, last 14 days">${lim ? `<div class="lim" style="bottom:calc(${(lim / top).toFixed(4)} * (100% - 22px))"><span>${lim} min</span></div>` : ''}${days.map(x => {
+    const m = mins(x), over = !!(x.e && x.e.l && !Day.under(x.e));
+    return `<button class="col" data-tip="${esc(tip(x))}" aria-label="${esc(tip(x))}">${x.ago === 0 ? `<b>${Math.round(m)}</b>` : ''}<i class="${m ? (over ? 'over' : '') : 'zero'}"${m ? ` style="height:${Math.max(4, m / top * 100).toFixed(1)}%"` : ''}></i></button>`;
+  }).join('')}</div><div class="xaxis"><span>${esc(days[0].d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))}</span><span>Today</span></div><p class="ctip" id="ctip">Tap a day to see its time.</p>`;
+  const all = Track.list.slice().reverse(), keys = [...new Set(all.map(x => dayKeyOf(x.start)))].slice(0, 7);
+  const sel = Day.sel && keys.includes(Day.sel) ? Day.sel : keys[0] || WB.dayKey();
+  const label = k => k === WB.dayKey() ? 'Today' : k === dayKeyOf(Date.now() - 864e5) ? 'Yesterday' : new Date(keyTime(k)).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  const list = all.filter(x => dayKeyOf(x.start) === sel);
+  const sessHTML = list.map(x => `<div class="sess"><button class="shd" data-sess="${esc(x.id)}" aria-expanded="false"><span><b>${esc(clock(x.start))} to ${esc(clock(x.end))}</b><small>${esc(fmtDur(x.act))} in the app, ${esc(plural(new Set(x.v.map(v => v.k)).size, 'file', 'files'))} opened</small></span>${icon('chev', 'i chev')}</button><div class="svis" hidden></div></div>`).join('');
+  const tile = (v, l) => `<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`;
+  return pageHead('Your day') + `<div class="stats">${tile(today, 'Minutes today')}${tile(lim || 'Off', lim ? 'Minute limit' : 'Daily limit')}${tile(lim ? st : '–', !lim ? 'Streak' : st === 1 ? 'Day under it' : 'Days under it')}</div>
+    <p class="sh">Last 14 days</p><div class="grp chart">${chart}</div>
+    ${lim ? '' : `<p class="foot">Set a daily limit in Take it easy to start a streak.</p>`}
+    <p class="sh">Sessions</p>
+    ${keys.length > 1 ? `<div class="dchips">${keys.map(k => `<button class="chip" data-dpick="${k}" aria-pressed="${k === sel}">${esc(label(k))}</button>`).join('')}</div>` : ''}
+    ${sessHTML || `<p class="note">${S.v.history ? 'No sessions yet. Each time you open the app, the files you look at show up here in order, with how long you stayed on each.' : 'Session history is off.'}</p>`}
+    <div class="grp" style="margin-top:12px">${togCell('history', 'Keep a session history', 'The files you open, in order, with time on each. Only on this phone, for 14 days.')}</div>
+    ${Track.list.length ? `<div class="btns" style="margin-top:12px"><button class="btn ghost" data-a="hist-clear">Clear history</button></div>` : ''}`;
+}
+const DayOpen = { list: [] };
+function sessRows(x) {
+  const byKey = new Map(items.map(it => [it.key, it]));
+  const vis = x.v.map(v => ({ v, it: byKey.get(v.k) || null })).filter(r => !r.it || !r.it.hidden);
+  const max = Math.max(1, ...vis.map(r => r.v.s));
+  const open = []; for (const r of vis) if (r.it && !held(r.it) && !open.includes(r.it)) open.push(r.it);
+  DayOpen.list = open;
+  return vis.map(r => {
+    const ok = r.it && !held(r.it);
+    return `<button class="vrow"${ok ? ` data-vrow="${open.indexOf(r.it)}"` : ' disabled'}>${ok ? picHTML(r.it, 'span', 'vp') : `<span class="vp">${icon('image')}</span>`}<span class="vn">${esc(r.it ? r.it.name : 'Removed file')}<small>${esc(clock(r.v.t))}</small></span><span class="vb"><span class="bar"><i style="width:${Math.max(4, r.v.s / max * 100).toFixed(0)}%"></i></span><b>${esc(fmtT(r.v.s))}</b></span></button>`;
+  }).join('') || `<p class="note" style="margin:0 6px 6px">No files opened in this session.</p>`;
+}
+sheet.addEventListener('click', e => {
+  if (!sheetCtx || sheetCtx.type !== 'settings' || sheetCtx.page !== 'day') return;
+  const dp = e.target.closest('[data-dpick]'), sh = e.target.closest('[data-sess]'), vr = e.target.closest('[data-vrow]');
+  if (dp) { e.stopPropagation(); Day.sel = dp.dataset.dpick; Sfx.play('tap'); rerenderSettings(); return; }
+  if (sh) {
+    e.stopPropagation();
+    const box = sh.nextElementSibling, x = Track.list.find(y => y.id === sh.dataset.sess); if (!x || !box) return;
+    const open = sh.getAttribute('aria-expanded') !== 'true';
+    $$('.shd[aria-expanded="true"]', sheet).forEach(b => { if (b !== sh) { b.setAttribute('aria-expanded', 'false'); b.nextElementSibling.hidden = true; } });
+    sh.setAttribute('aria-expanded', String(open)); box.hidden = !open;
+    if (open) { box.innerHTML = sessRows(x); fillPics(DayOpen.list); }
+    Sfx.play('tap'); return;
+  }
+  if (vr) { e.stopPropagation(); const l = DayOpen.list, i = +vr.dataset.vrow; if (l[i]) { closeAll(); setTimeout(() => openViewer(l, i), 260); } }
+}, true);
+
+/* ---------- smart collections: they fill themselves ---------- */
+const DAY_MS = 864e5;
+const most = kind => { const n = cName(kind).toLowerCase(); return /(ed|s)$/.test(n) ? n : n + 's'; };   // "finished", "assists"
+const SMART = [
+  { id: 'fin', icon: 'fin', name: () => `Most ${most('fin')}`, order: () => `Most ${most('fin')} first`, list: p => p.filter(it => M(it).fin > 0).sort((a, b) => M(b).fin - M(a).fin || points(b) - points(a)) },
+  { id: 'ast', icon: 'assist', name: () => `Most ${most('ast')}`, order: () => `Most ${most('ast')} first`, list: p => p.filter(it => M(it).ast > 0).sort((a, b) => M(b).ast - M(a).ast || points(b) - points(a)) },
+  { id: 'week', icon: 'plus', name: () => 'Added this week', order: () => 'Newest first', list: p => p.filter(it => it.mtime && Date.now() - it.mtime < 7 * DAY_MS).sort((a, b) => b.mtime - a.mtime) },
+  { id: 'old', icon: 'moon', name: () => 'Not opened in 6 months', order: () => 'Longest unseen first', list: p => { const cut = Date.now() - 182 * DAY_MS; return p.filter(it => it.mtime && it.mtime < cut && !((Track.seen.get(it.key) || 0) > cut)).sort((a, b) => (Track.seen.get(a.key) || 0) - (Track.seen.get(b.key) || 0) || a.mtime - b.mtime); } },
+  { id: 'never', icon: 'sparkle', name: () => 'Never marked', order: () => 'Newest first', list: p => p.filter(it => !rare(it)).sort((a, b) => b.mtime - a.mtime) },
+];
+const smartDef = id => SMART.find(x => x.id === id) || null;
+const smartList = id => { const d = smartDef(id); return d ? d.list(items.filter(it => !it.hidden)) : []; };
+function smartCards() {
+  const out = [];
+  for (const d of SMART) {
+    const l = smartList(d.id).filter(it => view.kind === 'all' || it.kind === view.kind); if (!l.length) continue;
+    const cover = l.find(it => !held(it)), src = cover ? tileSrc(cover) : '';
+    out.push(`<button class="scard" data-smart="${d.id}"><span class="sp"${cover ? ` data-hid="${cover.id}"` : ''}>${src ? `<img alt="" src="${esc(src)}">` : icon(d.icon)}</span><span><b>${esc(d.name())}</b><small>${esc(plural(l.length, 'file', 'files'))}</small></span></button>`);
+  }
+  return out;
+}
+
+/* ---------- Home: a page of rows, like a streaming app's front page ---------- */
+const seeded = seed => { let x = 0; for (const ch of String(seed)) x = (x * 31 + ch.charCodeAt(0)) | 0; x = Math.abs(x) || 1; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
+function homeCard(it, row, i, label) {
+  const src = tileSrc(it);
+  return `<button class="hcard" data-row="${row}" data-i="${i}" data-hid="${it.id}" aria-label="${esc(tileLabel(it))}">${src ? `<img alt="" src="${esc(src)}">` : icon(it.kind === 'video' ? 'video' : 'image')}${label ? `<i class="hl">${esc(label)}</i>` : ''}</button>`;
+}
+function renderHome() {
+  const pool = items.filter(it => !it.hidden && !held(it) && (view.kind === 'all' || it.kind === view.kind));
+  view.home = { rows: {} };
+  if (!pool.length) { main.innerHTML = emptyHTML(); return; }
+  const H = view.home.rows, rnd = seeded(WB.dayKey() + (folder ? folder.name : ''));
+  const row = (id, title, list, o = {}) => {
+    if (!list.length) return '';
+    H[id] = list;
+    return `<section class="hrow"><h3><span>${esc(title)}${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</span>${o.all ? `<button ${o.all}>See all</button>` : ''}</h3><div class="hscroll">${list.slice(0, o.max || 15).map((it, i) => homeCard(it, id, i, o.label && o.label(it))).join('')}</div></section>`;
+  };
+  // picked for today: marked files you haven't opened in the last few days, the same all day
+  const recent = Date.now() - 3 * DAY_MS, byRnd = l => l.map(it => [rnd(), it]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  let today = byRnd(pool.filter(it => rare(it) && !((Track.seen.get(it.key) || 0) > recent)));
+  if (today.length < 8) today = today.concat(byRnd(pool.filter(it => !today.includes(it)))).slice(0, 12);
+  const f = today[0];
+  const h = new Date().getHours(), greet = h < 5 ? 'Still up?' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : h < 22 ? 'Good evening' : 'Good night';
+  const sh = Season.shower(), mins = Math.floor(WB.day.secs / 60), st = Day.streak();
+  const sub = `${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}.${sh ? ` The ${sh} meteor shower peaks tonight.` : Season.snow() ? ' Snow’s falling all month.' : ''}`;
+  const todayTxt = `${mins} min today${S.v.wbLimit ? ` of ${S.v.wbLimit}` : ''}${st > 1 ? `, ${st} days under your limit` : ''}`;
+  const cut = Cut.ok();
+  if (S.v.cutout && !S.v.blur && !cut && Date.now() - Cut.tried > 6e5) { Cut.tried = Date.now(); setTimeout(() => Cut.find().then(ok => { if (ok && view.tab === 'home' && !view.tag && !view.col && !view.smart && !view.q.trim()) render(); }), 1200); }
+  const hero = `<section class="hero${cut ? ' cut' : ''}">${f ? `<div class="hbg" data-hid="${f.id}">${tileSrc(f) ? `<img alt="" src="${esc(tileSrc(f))}">` : ''}</div>` : ''}
+    <h2>${esc(greet)}</h2><p class="hsub">${esc(sub)}</p>
+    <button class="today" data-a="your-day">${icon('moon')}<span>${esc(todayTxt)}</span></button>
+    ${cut ? `<button class="mascot" data-a="mascot" aria-label="Your cutout"><img alt="" src="${Cut.url}"></button><button class="ib recut" data-a="recut" aria-label="Find a different cutout">${icon('reset')}</button>`
+      : f ? `<button class="pickc" data-row="today" data-i="0" data-hid="${f.id}" aria-label="Today’s pick">${tileSrc(f) ? `<img alt="" src="${esc(tileSrc(f))}">` : icon('image')}<small>Today’s pick</small></button>` : ''}</section>`;
+  if (f) H.today = today;
+  const byKey = new Map(pool.map(it => [it.key, it]));
+  const cont = Track.recent(20).map(k => byKey.get(k)).filter(Boolean);
+  // more of the characters, series and artists behind your marks
+  const score = new Map();
+  for (const it of pool) {
+    const m = M(it), w = (m.like ? 1 : 0) + (m.fav ? 2 : 0) + points(it); if (!w) continue;
+    const p = tagData(it); if (!p) continue;
+    for (const t of p.tags) { const ty = p.types[t]; if (ty !== 'character' && ty !== 'copyright' && ty !== 'artist') continue; const e = score.get(t) || { t, ty, w: 0 }; e.w += w; score.set(t, e); }
+  }
+  const more = [];
+  for (const e of [...score.values()].sort((a, b) => b.w - a.w)) {
+    const files = pool.filter(it => hasTag(it, e.t)); if (files.length < 3) continue;
+    files.sort((a, b) => (Track.seen.get(a.key) || 0) - (Track.seen.get(b.key) || 0) || rnd() - .5);
+    more.push({ ...e, files }); if (more.length >= 3) break;
+  }
+  const TY = { character: 'Character', copyright: 'Series', artist: 'Artist' };
+  const sm = smartCards(), cols = groupsData().cols;
+  main.innerHTML = `<div class="home">${hero}
+    ${row('cont', 'Pick up where you left off', cont)}
+    ${row('today', 'Picked for today', today.slice(f ? 1 : 0).length ? today : [], { label: it => M(it).fav ? '★' : '' })}
+    ${more.map((e, k) => row('m' + k, `More of ${pretty(e.t)}`, e.files, { sub: TY[e.ty], all: `data-group="${esc(e.t)}"` })).join('')}
+    ${sm.length ? `<section class="hrow"><h3><span>Smart collections</span></h3><div class="scards">${sm.join('')}</div></section>` : ''}
+    ${cols.length ? `<section class="hrow"><h3><span>Your collections</span></h3><div class="scards">${cols.map(({ c, files }) => { const cv = files.find(it => !held(it)), src = cv ? tileSrc(cv) : ''; return `<button class="scard" data-col="${esc(c.id)}"><span class="sp"${cv ? ` data-hid="${cv.id}"` : ''}>${src ? `<img alt="" src="${esc(src)}">` : icon('copies')}</span><span><b>${esc(c.name)}</b><small>${esc(plural(files.length, 'file', 'files'))}</small></span></button>`; }).join('')}</div></section>` : ''}
+    ${row('new', 'Recently added', pool.slice().sort((a, b) => b.mtime - a.mtime).slice(0, 30), { all: 'data-smart="week"' })}
+  </div>`;
+  io = new IntersectionObserver(es => {
+    for (const e of es) {
+      const it = byId.get(+e.target.dataset.hid); if (!it) continue;
+      if (e.isIntersecting) { Thumbs.visible.add(it.id); Thumbs.want(it); } else Thumbs.visible.delete(it.id);
+    }
+  }, { rootMargin: '150px' });
+  main.querySelectorAll('[data-hid]').forEach(el => io.observe(el));
+}
+
+/* ---------- seasonal skies: snow in December, meteors on meteor-shower nights ---------- */
+const SHOWERS = [[1, 3, 'Quadrantids'], [4, 22, 'Lyrids'], [5, 6, 'Eta Aquariids'], [8, 12, 'Perseids'], [10, 21, 'Orionids'], [11, 17, 'Leonids'], [12, 14, 'Geminids'], [12, 22, 'Ursids']];
+const Season = {
+  st: null, raf: 0, last: 0, drawn: 0, on: false,
+  now() { const o = +LS.get('seasonNow', 0); return o ? new Date(o) : new Date(); },   // tests can pick the date
+  shower(t = this.now()) {   // from dusk to dawn on the night before a shower's peak and the night of it
+    if (!S.v.season) return null;
+    const h = t.getHours(); if (h >= 5 && h < 20) return null;
+    const ev = new Date(t.getFullYear(), t.getMonth(), t.getDate() - (h < 5 ? 1 : 0));
+    for (const [m, d, name] of SHOWERS) { const diff = Math.round((ev - new Date(ev.getFullYear(), m - 1, d)) / DAY_MS); if (diff === -1 || diff === 0) return name; }
+    return null;
+  },
+  snow(t = this.now()) { return S.v.season && t.getMonth() === 11; },
+  make(W, H) { return { flakes: Array.from({ length: Math.max(8, Math.round(W * H / 21000)) }, () => this.flake(W, H, true)), meteors: [], next: 0 }; },
+  flake(W, H, any) { return { x: Math.random() * W, y: any ? Math.random() * H : -6, r: .7 + Math.random() * 1.9, v: 9 + Math.random() * 16, a: .28 + Math.random() * .42, ph: Math.random() * 6.3, sw: 6 + Math.random() * 12 }; },
+  draw(g, st, W, H, t, dt, o = {}) {
+    if (this.snow()) {
+      g.fillStyle = '#ffffff';
+      for (const f of st.flakes) {
+        f.y += f.v * dt; if (f.y > H + 6) Object.assign(f, this.flake(W, H, false));
+        g.globalAlpha = f.a; g.beginPath(); g.arc(f.x + Math.sin(t / 2300 + f.ph) * f.sw, f.y, f.r, 0, 6.3); g.fill();
+      }
+      g.globalAlpha = 1;
+    }
+    if (this.shower()) {
+      if (t > st.next) {
+        const first = !st.next;
+        st.next = t + (o.often ? 2200 : 6500) + Math.random() * (o.often ? 5000 : 10000);
+        if (!first) st.meteors.push({ x: W * (.25 + Math.random() * .9), y: H * Math.random() * .35, t0: t, d: 650 + Math.random() * 450, len: 110 + Math.random() * 120, ang: 2.35 + Math.random() * .3 });
+      }
+      st.meteors = st.meteors.filter(m => t - m.t0 < m.d);
+      for (const m of st.meteors) {
+        const p = (t - m.t0) / m.d, dist = p * m.len * 2.2, k = Math.min(1, p * 3);
+        const hx = m.x + Math.cos(m.ang) * dist, hy = m.y + Math.sin(m.ang) * dist, tx = hx - Math.cos(m.ang) * m.len * k, ty = hy - Math.sin(m.ang) * m.len * k;
+        const a = p < .15 ? p / .15 : 1 - (p - .15) / .85, gr = g.createLinearGradient(tx, ty, hx, hy);
+        gr.addColorStop(0, 'rgba(255, 240, 210, 0)'); gr.addColorStop(1, `rgba(255, 248, 232, ${(.9 * a).toFixed(3)})`);
+        g.strokeStyle = gr; g.lineWidth = 1.6; g.beginPath(); g.moveTo(tx, ty); g.lineTo(hx, hy); g.stroke();
+      }
+    }
+  },
+  active() { return (this.snow() || !!this.shower()) && !reduced && !$('#app').hidden && !V.open && !Rest.open && document.visibilityState === 'visible'; },
+  run() {
+    const c = $('#season');
+    if (!this.active()) { c.hidden = true; this.on = false; cancelAnimationFrame(this.raf); return; }
+    c.hidden = false;
+    if (this.on) return;
+    this.on = true;
+    const step = t => {
+      if (!this.active()) { c.hidden = true; this.on = false; return; }
+      this.raf = requestAnimationFrame(step);
+      if (t - this.drawn < 32) return;   // about 30 frames a second is plenty
+      const W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+      if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); this.st = null; }
+      if (!this.st) this.st = this.make(W, H);
+      const g = c.getContext('2d'), dt = Math.min(.1, (t - (this.drawn || t)) / 1000); this.drawn = t;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      this.draw(g, this.st, W, H, t, dt);
+    };
+    this.drawn = 0; this.raf = requestAnimationFrame(step);
+  },
+  hello() {   // one note per shower night
+    const n = this.shower(); if (!n || Rest.open) return;
+    const k = 'shower:' + dayKeyOf(this.now().getTime() + 6 * 3600e3);
+    if (LS.get('showerSaid', '') === k) return;
+    LS.set('showerSaid', k);
+    care(`The ${n} meteor shower peaks tonight. If the sky’s clear, it’s worth a few minutes outside.`, 'Nice', '', null);
+  },
+};
+addEventListener('resize', () => { Season.st = null; });
+
+/* ---------- the viewer's buttons pick up the colors of the picture ---------- */
+const rgbHsl = (r, g, b) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, 0, l]; const d = mx - mn, s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h / 6, s, l]; };
+const hslRgb = (h, s, l) => { const f = n => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return [f(0), f(8), f(4)]; };
+const colorCache = new Map();
+async function pickColor(src) {
+  if (colorCache.has(src)) return colorCache.get(src);
+  try {
+    const img = new Image(); img.src = src; await img.decode();
+    const c = document.createElement('canvas'); c.width = c.height = 16;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, 16, 16);
+    const d = g.getImageData(0, 0, 16, 16).data;
+    let R = 0, G = 0, B = 0, W = 0;
+    for (let i = 0; i < d.length; i += 4) { const r = d[i], gg = d[i + 1], b = d[i + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), w = .04 + ((mx - mn) / (mx || 1)) ** 2 * (mx / 255); R += r * w; G += gg * w; B += b * w; W += w; }
+    const [h, s, l] = rgbHsl(R / W, G / W, B / W), out = hslRgb(h, Math.max(s, .55), Math.min(.72, Math.max(.6, l)));
+    colorCache.set(src, out); if (colorCache.size > 300) colorCache.delete(colorCache.keys().next().value);
+    return out;
+  } catch (e) { return null; }
+}
+const Glow = {
+  n: 0,
+  async set(it) {
+    const n = ++this.n;
+    const src = it && (it.tiny || it.thumb);
+    if (!S.v.vglow || !it || held(it) || !src) { vw.classList.remove('tinted'); return; }
+    const c = await pickColor(src); if (n !== this.n || !V.open) return;
+    if (!c) { vw.classList.remove('tinted'); return; }
+    vw.style.setProperty('--vc', c.join(', ')); vw.style.setProperty('--vimg', `url("${it.thumb || it.tiny}")`);
+    vw.classList.add('tinted');
+  },
+};
+
+/* ---------- a cutout for the home page: a figure from a plain white picture in your folder ---------- */
+function flood(N, w, seeds, ok, mark) {   // fills from the seeds through pixels that pass ok()
+  const st = new Int32Array(N); let sp = 0;
+  for (const i of seeds) if (!mark[i] && ok(i)) { mark[i] = 1; st[sp++] = i; }
+  while (sp) {
+    const i = st[--sp], x = i % w;
+    if (x > 0 && !mark[i - 1] && ok(i - 1)) { mark[i - 1] = 1; st[sp++] = i - 1; }
+    if (x < w - 1 && !mark[i + 1] && ok(i + 1)) { mark[i + 1] = 1; st[sp++] = i + 1; }
+    if (i >= w && !mark[i - w] && ok(i - w)) { mark[i - w] = 1; st[sp++] = i - w; }
+    if (i < N - w && !mark[i + w] && ok(i + w)) { mark[i + w] = 1; st[sp++] = i + w; }
+  }
+}
+const edgeSeeds = (w, h) => { const a = []; for (let x = 0; x < w; x++) a.push(x, (h - 1) * w + x); for (let y = 0; y < h; y++) a.push(y * w, y * w + w - 1); return a; };
+async function pixelsOf(blob, maxSide) {
+  const bmp = await createImageBitmap(blob), k = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+  const w = Math.max(8, Math.round(bmp.width * k)), h = Math.max(8, Math.round(bmp.height * k)), c = document.createElement('canvas');
+  c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0, w, h); if (bmp.close) bmp.close();
+  return { c, g, w, h, d: g.getImageData(0, 0, w, h).data };
+}
+async function whiteScore(blob) {   // how much this looks like a figure on a plain white background
+  const { w, h, d } = await pixelsOf(blob, 96), N = w * h;
+  const white = i => { const p = i * 4, mn = Math.min(d[p], d[p + 1], d[p + 2]), mx = Math.max(d[p], d[p + 1], d[p + 2]); return mn >= 226 && mx - mn <= 26; };
+  const frac = idx => idx.filter(white).length / idx.length;
+  const top = [], left = [], right = [];
+  for (let x = 0; x < w; x++) top.push(x, w + x);
+  for (let y = 0; y < h; y++) { left.push(y * w, y * w + 1); right.push(y * w + w - 1, y * w + w - 2); }
+  const T = frac(top), L = frac(left), R = frac(right);
+  if (T < .85 || L < .8 || R < .8) return 0;
+  const bg = new Uint8Array(N); flood(N, w, edgeSeeds(w, h), white, bg);
+  let n = 0; for (let i = 0; i < N; i++) n += bg[i];
+  const fg = 1 - n / N; if (fg < .1 || fg > .8) return 0;
+  return (T + L + R) / 3 * (1 - Math.abs(fg - .38));
+}
+async function cutOut(it) {
+  let blob; try { blob = await fileOf(it); } catch (e) { return null; }
+  let px; try { px = await pixelsOf(blob, 900); } catch (e) { return null; }
+  const { c, g, w, h, d } = px, N = w * h;
+  const near = i => { const p = i * 4, mn = Math.min(d[p], d[p + 1], d[p + 2]), mx = Math.max(d[p], d[p + 1], d[p + 2]); return mn >= 228 && mx - mn <= 24; };
+  const pure = i => { const p = i * 4, mn = Math.min(d[p], d[p + 1], d[p + 2]), mx = Math.max(d[p], d[p + 1], d[p + 2]); return mn >= 244 && mx - mn <= 10; };
+  const bg = new Uint8Array(N); flood(N, w, edgeSeeds(w, h), near, bg);
+  // plain white gaps inside the outline (between an arm and the body) are background too
+  const seen = new Uint8Array(N), lab = new Uint8Array(N);
+  for (let i0 = 0; i0 < N; i0++) {
+    if (bg[i0] || seen[i0] || !pure(i0)) continue;
+    lab.fill(0); flood(N, w, [i0], i => !bg[i] && pure(i), lab);
+    let n = 0; for (let i = 0; i < N; i++) if (lab[i]) { n++; seen[i] = 1; }
+    if (n > N * .002) for (let i = 0; i < N; i++) if (lab[i]) bg[i] = 1;
+  }
+  // keep the figure, drop specks and corner watermarks
+  const comp = new Int32Array(N).fill(-1), sizes = [];
+  for (let i0 = 0; i0 < N; i0++) {
+    if (bg[i0] || comp[i0] >= 0) continue;
+    const id = sizes.length; let n = 0; const st = [i0]; comp[i0] = id;
+    while (st.length) { const i = st.pop(); n++; const x = i % w; for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i >= w ? i - w : -1, i < N - w ? i + w : -1]) if (j >= 0 && !bg[j] && comp[j] < 0) { comp[j] = id; st.push(j); } }
+    sizes.push(n);
+  }
+  const big = Math.max(0, ...sizes); if (!big) return null;
+  let fgN = 0; for (let i = 0; i < N; i++) { if (bg[i]) continue; if (sizes[comp[i]] < big * .04) bg[i] = 1; else fgN++; }
+  if (fgN < N * .06 || fgN > N * .88) return null;
+  const out = g.createImageData(w, h), o = out.data;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let i = 0; i < N; i++) {
+    const p = i * 4; if (bg[i]) continue;
+    const x = i % w, y = (i / w) | 0;
+    const edge = (x > 0 && bg[i - 1]) || (x < w - 1 && bg[i + 1]) || (i >= w && bg[i - w]) || (i < N - w && bg[i + w]);
+    let a = 1;
+    if (edge) a = Math.min(1, Math.max(0, (255 - Math.min(d[p], d[p + 1], d[p + 2])) / 70));   // soften the outline
+    for (let k = 0; k < 3; k++) o[p + k] = a > 0 && a < 1 ? Math.max(0, Math.min(255, Math.round((d[p + k] - 255 * (1 - a)) / a))) : d[p + k];
+    o[p + 3] = Math.round(a * 255);
+    if (a > 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0) return null;
+  g.putImageData(out, 0, 0);
+  const cw = x1 - x0 + 1, ch = y1 - y0 + 1, c2 = document.createElement('canvas');
+  c2.width = cw; c2.height = ch; c2.getContext('2d').drawImage(c, x0, y0, cw, ch, 0, 0, cw, ch);
+  return await new Promise(r => c2.toBlob(r, 'image/png'));
+}
+async function thumbBlob(it) {
+  const c = await DB.get('thumb', tkey(it)); if (c && c.blob) return c.blob;
+  if (it.thumb) { try { return await (await fetch(it.thumb)).blob(); } catch (e) { /* none */ } }
+  return null;
+}
+const Cut = {
+  url: '', key: '', busy: false, tried: 0, why: '',
+  src() { const it = this.key ? items.find(x => x.key === this.key) : null; return it && !it.hidden && !held(it) ? it : null; },
+  ok() { return S.v.cutout && !S.v.blur && !!this.url && !!this.src(); },
+  async init() { const c = await DB.get('kv', 'cutout'); if (c && c.blob && c.key) { this.key = c.key; this.url = URL.createObjectURL(c.blob); } },
+  async find(another) {
+    if (this.busy) return false;
+    this.busy = true; this.why = '';
+    try {
+      let used = LS.get('cutUsed', []); if (!Array.isArray(used)) used = [];
+      const skip = new Set(another ? [...used, this.key] : []);
+      const pool = shuffled(items.filter(it => it.kind === 'image' && !it.hidden && !held(it) && !skip.has(it.key)));
+      pool.sort((a, b) => (rare(b) ? 1 : 0) - (rare(a) ? 1 : 0));   // files you've marked first
+      let best = null; const t0 = performance.now(); let looked = 0;
+      for (const it of pool) {
+        if (performance.now() - t0 > 9000 || looked >= 500) break;
+        const blob = await thumbBlob(it); if (!blob) continue;
+        looked++;
+        let sc = 0; try { sc = await whiteScore(blob); } catch (e) { /* skip it */ }
+        if (sc > .45 && (!best || sc > best.sc)) best = { it, sc };
+        if (best && best.sc > .8) break;
+        if (looked % 8 === 0) await sleep(0);
+      }
+      if (!best) { if (another && used.length) LS.set('cutUsed', []); return false; }
+      const blob = await cutOut(best.it);
+      LS.set('cutUsed', [...new Set([...used, best.it.key])].slice(-200));
+      if (!blob) return false;
+      if (this.url) URL.revokeObjectURL(this.url);
+      this.key = best.it.key; this.url = URL.createObjectURL(blob);
+      DB.put('kv', 'cutout', { key: this.key, blob, at: Date.now() });
+      return true;
+    } catch (e) { return false; } finally { this.busy = false; }
   },
 };
 
@@ -4006,12 +4625,14 @@ async function enableLock() {
 (async () => {
   history.replaceState({ gd: 0 }, '');
   applySettings();
-  const [m, p, sc, lg] = await Promise.all([DB.all('meta'), DB.all('post'), DB.all('sauce'), DB.all('log')]);
+  const [m, p, sc, lg] = await Promise.all([DB.all('meta'), DB.all('post'), DB.all('sauce'), DB.all('log'), Track.load(), Cut.init()]);
   for (const [k, v] of m) meta.set(k, v);
   Post.map = p; Sauce.map = sc;
   Log.list = [...lg].map(([id, e]) => ({ id, ...e })).sort((a, b) => a.t - b.t);
   if (NATIVE) { Native.fire('setSecure', S.v.secure); Native.fire('setLock', S.v.lock, S.v.lockAfter); }
   WB.start();
+  if (Pal.v && !LS.get('wallOnce', false)) { LS.set('wallOnce', true); if (S.v.accent !== 'wall') S.set('accent', 'wall'); }   // match the phone's colors once; Appearance can change it back
+  setInterval(() => Season.run(), 60000); setTimeout(() => { Season.run(); Season.hello(); }, 2500);
   const why = WB.blockReason();
   if (why) Rest.show(why, boot); else boot();
   Fun.greet(); Fun.schedule();

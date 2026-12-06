@@ -2247,7 +2247,7 @@ const segCell = (k, label, opts, s2 = '') => `<div class="cell stack"><span clas
 const pageHead = t => `<div class="shead"><button class="ib" data-a="set-back" aria-label="Back to Settings">${icon('back')}</button><h3>${esc(t)}</h3></div>`;
 const minorsNote = () => {
   const hiddenN = items.filter(it => it.hidden).length;
-  return `Posts tagged as involving minors are never shown${viaHelper && Post.creds ? ', and new files stay blurred until their post has been checked' : ''}.${hiddenN ? ` ${plural(hiddenN, 'file', 'files')} in this folder ${hiddenN === 1 ? 'is' : 'are'} hidden.` : ''}`;
+  return `Posts tagged as involving minors are never shown${viaHelper && Post.creds ? ', and new files stay blurred until their post has been checked' : ''}.${hiddenN ? ` ${plural(hiddenN, 'file', 'files')} in this folder ${hiddenN === 1 ? 'is' : 'are'} hidden. Settings, Privacy lists ${hiddenN === 1 ? 'it' : 'them'} by name.` : ''}`;
 };
 function setHome() {
   const n = items.filter(it => !it.hidden).length, live = folder && (folder.via === 'fsa' || folder.via === 'native');
@@ -2305,7 +2305,24 @@ function setPrivacy() {
     h += `<div class="grp">${togCell('lock', 'App lock', can ? 'Unlock with your fingerprint, face or screen lock' : 'Set a screen lock on your phone first', can || S.v.lock ? '' : ' disabled')}${S.v.lock ? segCell('lockAfter', 'Lock again after leaving', [[0, 'Right away'], [60, '1 minute'], [300, '5 minutes']]) : ''}${togCell('secure', 'Hide from recent apps', 'Also blocks screenshots and screen recording')}</div>`;
   }
   if (canChange()) h += `<div class="grp" style="margin-top:12px"><label class="cell"><span class="lbl">Hide from the phone’s gallery<small>Samsung Gallery and other apps skip ${esc(folder.name)}. This app still shows everything.</small></span><input type="checkbox" class="tog" role="switch" id="nomedia"${Native.sync('noMedia') ? ' checked' : ''}></label></div>`;
-  return h + `<div class="grp"${NATIVE ? ' style="margin-top:12px"' : ''}>${togCell('blur', 'Blur the grid', 'Thumbnails stay blurred until you open a file')}</div><p class="foot">${esc(minorsNote())}</p>`;
+  return h + `<div class="grp"${NATIVE ? ' style="margin-top:12px"' : ''}>${togCell('blur', 'Blur the grid', 'Thumbnails stay blurred until you open a file')}</div><p class="foot">${esc(minorsNote())}</p>` + hiddenHTML();
+}
+// Hidden files by name and place only, never shown, so they can be found and deleted.
+function hiddenHTML() {
+  const H = items.filter(it => it.hidden);
+  if (!H.length) return '';
+  return `<p class="sh">Hidden files</p><div class="grp">${H.map(it => `<div class="cell"><span class="lbl">${esc(it.name)}<small>${esc([folder ? folder.name : '', it.path].filter(Boolean).join('/'))}, ${esc(fmtB(it.size))}</small></span></div>`).join('')}</div>
+    <p class="foot">Hidden because the post is tagged as involving a minor. ${canChange() ? 'You can delete them here without opening them.' : 'To delete them, find them by name in the Files app.'}</p>
+    ${canChange() ? `<button class="btn ghost danger" data-a="hidden-delete" aria-pressed="false">${icon('trash')}Delete ${H.length === 1 ? 'it' : 'them'} for good</button>` : ''}`;
+}
+async function deleteHidden() {
+  const H = items.filter(it => it.hidden);
+  if (!H.length || !ensureWrite(deleteHidden)) return;
+  let gone = [];
+  try { gone = (await Native.call('deleteDocs', JSON.stringify(H.map(it => it.doc)))) || []; } catch (e) { gone = []; }
+  for (const it of H) if (gone.includes(it.doc)) { DB.del('thumb', tkey(it)); dropItem(it); }
+  toast(gone.length ? `Deleted ${plural(gone.length, 'hidden file', 'hidden files')} for good` : 'Couldn’t delete them');
+  rerenderSettings();
 }
 function setPosts() {
   const c = Post.creds, bigN = items.filter(it => it.big && !it.allowBig && !it.md5 && !it.pid && !it.hidden).length;
@@ -2876,6 +2893,11 @@ function act(name) {
     case 'set-back': if (sheetDepth > 1) popLayer(); else { openSheet(settingsHTML('home'), { type: 'settings', page: 'home' }); scrim.firstElementChild.scrollTop = 0; } break;
     case 'demo-fin': case 'demo-ast': case 'demo-like': case 'demo-fav': { const b = $(`[data-a="${name}"]`, sheet); if (b) celebrate(b, name.slice(5)); } break;
     case 'trash-one': if (it) trashItems([it]); break;
+    case 'hidden-delete': {
+      const b = $('[data-a="hidden-delete"]', sheet);
+      if (b && b.getAttribute('aria-pressed') === 'true') deleteHidden();
+      else if (b) { b.setAttribute('aria-pressed', 'true'); b.textContent = 'Tap again to delete for good'; setTimeout(() => { if (b.isConnected) rerenderSettings(); }, 3500); }
+    } break;
     case 'add-files': closeSheet(); setTimeout(importFlow, 250); break;
     case 'regrant': regrant(ctx && ctx.then); break;
     case 'trash-restore-all': restoreTrash([...Trash.list]); break;

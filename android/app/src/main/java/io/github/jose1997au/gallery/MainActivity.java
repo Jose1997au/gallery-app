@@ -2,6 +2,7 @@ package io.github.jose1997au.gallery;
 
 import android.app.Activity;
 import android.app.KeyguardManager;
+import android.content.ClipData;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -16,6 +17,7 @@ import android.graphics.Matrix;
 import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
 import android.media.MediaMetadataRetriever;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -66,6 +68,7 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -88,7 +91,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final String ORIGIN = "https://" + HOST;
-    static final int REQ_TREE = 1, REQ_FILE = 2;
+    static final int REQ_TREE = 1, REQ_FILE = 2, REQ_IMPORT = 3;
     static final String UA = "NightGallery/2.0 (personal gallery app)";
     static final Set<String> R34_PARAMS = new HashSet<>(Arrays.asList("page", "s", "q", "json", "tags", "id", "fields", "api_key", "user_id"));
     static final String[] NET_HOSTS = {"saucenao.com", "danbooru.donmai.us", "e621.net", "yande.re", "konachan.com", "gelbooru.com"};
@@ -105,7 +108,10 @@ public class MainActivity extends Activity {
     SharedPreferences prefs;
     final ExecutorService work = Executors.newFixedThreadPool(3);
     final ExecutorService net = Executors.newFixedThreadPool(2);
-    int pickId = -1;
+    int pickId = -1, importId = -1;
+    boolean importMove;
+    long graceUntil;
+    final List<Uri> pendingShared = Collections.synchronizedList(new ArrayList<>());
     ValueCallback<Uri[]> fileCb;
     boolean launching, locked, prompting, autoPrompt;
     long stoppedAt;
@@ -162,6 +168,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new Client());
         web.setWebChromeClient(new Chrome());
 
+        takeShared(getIntent());
         locked = prefs.getBoolean("lock", false) && canLock();
         autoPrompt = locked;
         cover.setVisibility(locked ? View.VISIBLE : View.GONE);
@@ -171,6 +178,20 @@ public class MainActivity extends Activity {
     // ---------- lifecycle, back, lock ----------
 
     @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        takeShared(intent);
+    }
+
+    void takeShared(Intent i) {
+        List<Uri> u = Importer.shared(i);
+        if (u.isEmpty()) return;
+        pendingShared.addAll(u);
+        event("shared", "{\"count\":" + pendingShared.size() + "}");
+    }
+
+    @Override
     protected void onStart() {
         super.onStart();
         if (launching) {   // back from our own folder or file picker: not a reason to lock
@@ -178,7 +199,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (prompting) return;   // back from the phone's own PIN screen
-        if (!locked && stoppedAt > 0 && prefs.getBoolean("lock", false) && canLock()
+        if (!locked && stoppedAt > 0 && SystemClock.elapsedRealtime() > graceUntil && prefs.getBoolean("lock", false) && canLock()
                 && SystemClock.elapsedRealtime() - stoppedAt >= prefs.getInt("lockAfter", 0) * 1000L) {
             locked = true;
             autoPrompt = true;
@@ -409,6 +430,15 @@ public class MainActivity extends Activity {
         return t == null ? null : Uri.parse(t);
     }
 
+    boolean canWrite() {
+        Uri t = tree();
+        if (t == null) return false;
+        for (UriPermission p : getContentResolver().getPersistedUriPermissions()) {
+            if (p.getUri().equals(t) && p.isWritePermission()) return true;
+        }
+        return false;
+    }
+
     boolean hasPermission(Uri tree) {
         for (UriPermission p : getContentResolver().getPersistedUriPermissions()) {
             if (p.getUri().equals(tree) && p.isReadPermission()) return true;
@@ -467,11 +497,185 @@ public class MainActivity extends Activity {
                 if (Document.MIME_TYPE_DIR.equals(mime)) {
                     dirs.add(new String[]{id, path.isEmpty() ? name : path + "/" + name});
                 } else if (MIME.containsKey(ext(name))) {
-                    out.put(new JSONArray().put(id).put(path).put(name).put(c.isNull(3) ? 0 : c.getLong(3)).put(c.isNull(4) ? 0 : c.getLong(4)));
+                    out.put(new JSONArray().put(id).put(path).put(name).put(c.isNull(3) ? 0 : c.getLong(3)).put(c.isNull(4) ? 0 : c.getLong(4)).put(docId));
                 }
             }
         }
         for (String[] d : dirs) walk(tree, d[0], d[1], out, depth + 1);
+    }
+
+    // ---------- trash and hiding from other gallery apps ----------
+
+    String rootId() {
+        return DocumentsContract.getTreeDocumentId(tree());
+    }
+
+    /** Child document ids of a folder, by display name. */
+    Map<String, String> children(String parentId) throws Exception {
+        Map<String, String> out = new HashMap<>();
+        Uri kids = DocumentsContract.buildChildDocumentsUriUsingTree(tree(), parentId);
+        try (Cursor c = getContentResolver().query(kids, new String[]{Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME}, null, null, null)) {
+            if (c != null) while (c.moveToNext()) if (c.getString(1) != null) out.put(c.getString(1), c.getString(0));
+        }
+        return out;
+    }
+
+    String[] describe(String doc) throws Exception {   // display name and MIME type, or null if it's gone
+        try (Cursor c = getContentResolver().query(docUri(doc), new String[]{Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE}, null, null, null)) {
+            if (c != null && c.moveToFirst()) return new String[]{c.getString(0), c.getString(1)};
+        } catch (Exception e) {
+            return null;
+        }
+        return null;
+    }
+
+    String trashDir(boolean create) throws Exception {
+        String root = rootId(), id = children(root).get(".trash");
+        if (id == null && create) {
+            Uri made = DocumentsContract.createDocument(getContentResolver(), docUri(root), Document.MIME_TYPE_DIR, ".trash");
+            if (made == null) throw new IOException("can't make the trash folder");
+            id = DocumentsContract.getDocumentId(made);
+            try {   // keeps other gallery apps out of the trash too
+                DocumentsContract.createDocument(getContentResolver(), made, "application/octet-stream", ".nomedia");
+            } catch (Exception ignored) {
+            }
+        }
+        return id;
+    }
+
+    static String unique(String name, Set<String> taken) {
+        if (!taken.contains(name)) return name;
+        int dot = name.lastIndexOf('.');
+        String base = dot > 0 ? name.substring(0, dot) : name, ext = dot > 0 ? name.substring(dot) : "";
+        for (int i = 2; ; i++) {
+            String n = base + " (" + i + ")" + ext;
+            if (!taken.contains(n)) return n;
+        }
+    }
+
+    Uri rename(Uri u, String name) throws Exception {
+        Uri r = DocumentsContract.renameDocument(getContentResolver(), u, name);
+        return r != null ? r : u;
+    }
+
+    /** Moves a file into another folder of the tree under a name that's free there; answers {doc, name}. */
+    String moveInto(String doc, String parent, String target, String wanted) throws Exception {
+        String[] d = describe(doc);
+        if (d == null) throw new IOException("the file is gone");
+        String finalName = unique(wanted == null || wanted.isEmpty() ? d[0] : wanted, children(target).keySet());
+        Uri src = docUri(doc);
+        boolean renameAfter = false;
+        if (!d[0].equals(finalName)) {
+            Set<String> here = parent == null || parent.isEmpty() ? Collections.emptySet() : children(parent).keySet();
+            if (!here.contains(finalName)) src = rename(src, finalName);
+            else {   // the wanted name is taken where the file is now: move it under a temporary name first
+                src = rename(src, "moving-" + Long.toHexString(System.nanoTime()) + "-" + finalName);
+                renameAfter = true;
+            }
+        }
+        Uri moved = null;
+        if (parent != null && !parent.isEmpty()) {
+            try {
+                moved = DocumentsContract.moveDocument(getContentResolver(), src, docUri(parent), docUri(target));
+            } catch (Exception e) {
+                moved = null;
+            }
+        }
+        if (moved == null) {   // a storage provider that can't move: copy, then delete the original
+            String[] now = describe(DocumentsContract.getDocumentId(src));
+            Uri made = DocumentsContract.createDocument(getContentResolver(), docUri(target), d[1] != null ? d[1] : "application/octet-stream", now != null ? now[0] : finalName);
+            if (made == null) throw new IOException("can't copy the file");
+            try (InputStream in = getContentResolver().openInputStream(src); OutputStream out = getContentResolver().openOutputStream(made)) {
+                if (in == null || out == null) throw new IOException("can't copy the file");
+                byte[] buf = new byte[1 << 16];
+                int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            }
+            DocumentsContract.deleteDocument(getContentResolver(), src);
+            moved = made;
+        }
+        if (renameAfter) moved = rename(moved, finalName);
+        String id = DocumentsContract.getDocumentId(moved);
+        String[] after = describe(id);
+        return new JSONObject().put("doc", id).put("name", after != null ? after[0] : finalName).toString();
+    }
+
+    String restore(String doc, String parent, String name) throws Exception {
+        String target = parent;
+        if (target == null || target.isEmpty() || describe(target) == null) target = rootId();   // its folder is gone: back to the top
+        return moveInto(doc, trashDir(false), target, name);
+    }
+
+    String listTrash() throws Exception {
+        JSONArray out = new JSONArray();
+        String t = trashDir(false);
+        if (t == null) return out.toString();
+        Uri kids = DocumentsContract.buildChildDocumentsUriUsingTree(tree(), t);
+        String[] cols = {Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_SIZE, Document.COLUMN_LAST_MODIFIED};
+        try (Cursor c = getContentResolver().query(kids, cols, null, null, null)) {
+            if (c != null) while (c.moveToNext()) {
+                String name = c.getString(1);
+                if (name == null || name.startsWith(".")) continue;
+                out.put(new JSONArray().put(c.getString(0)).put(name).put(c.isNull(2) ? 0 : c.getLong(2)).put(c.isNull(3) ? 0 : c.getLong(3)));
+            }
+        }
+        return out.toString();
+    }
+
+    String deleteDocs(String json) throws Exception {
+        JSONArray ids = new JSONArray(json), gone = new JSONArray();
+        for (int i = 0; i < ids.length(); i++) {
+            String doc = ids.getString(i);
+            try {
+                if (describe(doc) == null || DocumentsContract.deleteDocument(getContentResolver(), docUri(doc))) gone.put(doc);
+            } catch (Exception e) {
+                if (describe(doc) == null) gone.put(doc);
+            }
+        }
+        return gone.toString();
+    }
+
+    boolean noMedia() {
+        try {
+            return children(rootId()).containsKey(".nomedia");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    void setNoMedia(boolean on) throws Exception {
+        String root = rootId(), marker = children(root).get(".nomedia");
+        if (on && marker == null) {
+            if (DocumentsContract.createDocument(getContentResolver(), docUri(root), "application/octet-stream", ".nomedia") == null) throw new IOException("can't add the marker file");
+        } else if (!on && marker != null) {
+            DocumentsContract.deleteDocument(getContentResolver(), docUri(marker));
+        }
+        rescanMedia();
+    }
+
+    /** Asks Android to look at the folder again, so gallery apps notice it's hidden or back. Phone storage only. */
+    void rescanMedia() {
+        try {
+            Uri t = tree();
+            if (t == null || !"com.android.externalstorage.documents".equals(t.getAuthority())) return;
+            String id = rootId();
+            int c = id.indexOf(':');
+            if (c < 0) return;
+            String vol = id.substring(0, c), rel = id.substring(c + 1);
+            @SuppressWarnings("deprecation")
+            String base = "primary".equalsIgnoreCase(vol) ? Environment.getExternalStorageDirectory().getAbsolutePath() : "/storage/" + vol;
+            String dir = rel.isEmpty() ? base : base + "/" + rel;
+            List<String> paths = new ArrayList<>();
+            paths.add(dir);
+            JSONArray rows = listFolder(t);
+            for (int i = 0; i < rows.length(); i++) {
+                JSONArray r = rows.getJSONArray(i);
+                String p = r.getString(1);
+                paths.add(dir + (p.isEmpty() ? "" : "/" + p) + "/" + r.getString(2));
+            }
+            MediaScannerConnection.scanFile(this, paths.toArray(new String[0]), null, null);
+        } catch (Exception ignored) {
+        }
     }
 
     String md5(String doc) throws Exception {
@@ -897,20 +1101,40 @@ public class MainActivity extends Activity {
                 done(id, "null");
                 return;
             }
-            try {
-                getContentResolver().takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            } catch (Exception ignored) {
+            try {   // read and write, so deleting and hiding work; read only if that's all that was given
+                getContentResolver().takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            } catch (Exception e) {
+                try {
+                    getContentResolver().takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                } catch (Exception ignored) {
+                }
             }
             for (UriPermission p : getContentResolver().getPersistedUriPermissions()) {   // let go of folders chosen before
                 if (!p.getUri().equals(tree)) {
                     try {
-                        getContentResolver().releasePersistableUriPermission(p.getUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        getContentResolver().releasePersistableUriPermission(p.getUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION | (p.isWritePermission() ? Intent.FLAG_GRANT_WRITE_URI_PERMISSION : 0));
                     } catch (Exception ignored) {
                     }
                 }
             }
             prefs.edit().putString("tree", tree.toString()).apply();
             done(id, folderJson(tree));
+        } else if (req == REQ_IMPORT) {
+            int id = importId;
+            importId = -1;
+            List<Uri> uris = new ArrayList<>();
+            if (res == RESULT_OK && data != null) {
+                if (data.getClipData() != null) {
+                    for (int k = 0; k < data.getClipData().getItemCount(); k++) uris.add(data.getClipData().getItemAt(k).getUri());
+                } else if (data.getData() != null) uris.add(data.getData());
+            }
+            if (uris.isEmpty()) {
+                done(id, "null");
+                return;
+            }
+            event("importing", "{\"count\":" + uris.size() + "}");
+            final boolean move = importMove;
+            work.execute(() -> done(id, Importer.copyIn(this, tree(), uris, move).toString()));
         } else if (req == REQ_FILE) {
             Uri u = res == RESULT_OK && data != null ? data.getData() : null;
             if (fileCb != null) fileCb.onReceiveValue(u == null ? null : new Uri[]{u});
@@ -930,7 +1154,7 @@ public class MainActivity extends Activity {
         public String info() {
             try {
                 PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
-                return new JSONObject().put("version", pi.versionName).put("sdk", Build.VERSION.SDK_INT).put("canLock", canLock()).toString();
+                return new JSONObject().put("version", pi.versionName).put("sdk", Build.VERSION.SDK_INT).put("canLock", canLock()).put("canWrite", canWrite()).toString();
             } catch (Exception e) {
                 return "{}";
             }
@@ -948,7 +1172,14 @@ public class MainActivity extends Activity {
                 pickId = id;
                 launching = true;
                 Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
-                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                Uri t = tree();
+                if (t != null) {   // open the picker at the current folder, so choosing it again is one tap
+                    try {
+                        i.putExtra(DocumentsContract.EXTRA_INITIAL_URI, DocumentsContract.buildDocumentUriUsingTree(t, DocumentsContract.getTreeDocumentId(t)));
+                    } catch (Exception ignored) {
+                    }
+                }
                 try {
                     startActivityForResult(i, REQ_TREE);
                 } catch (Exception e) {
@@ -993,6 +1224,125 @@ public class MainActivity extends Activity {
                     done(id, saveDownload(name, mime, b64));
                 } catch (Throwable e) {
                     done(id, err(e));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void trash(int id, String doc, String parent) {
+            work.execute(() -> {
+                try {
+                    String r = moveInto(doc, parent, trashDir(true), null);
+                    done(id, r);
+                } catch (Throwable e) {
+                    done(id, err(e));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void restore(int id, String doc, String parent, String name) {
+            work.execute(() -> {
+                try {
+                    done(id, MainActivity.this.restore(doc, parent, name));
+                } catch (Throwable e) {
+                    done(id, err(e));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void listTrash(int id) {
+            work.execute(() -> {
+                try {
+                    done(id, MainActivity.this.listTrash());
+                } catch (Throwable e) {
+                    done(id, err(e));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void deleteDocs(int id, String json) {
+            work.execute(() -> {
+                try {
+                    done(id, MainActivity.this.deleteDocs(json));
+                } catch (Throwable e) {
+                    done(id, err(e));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public String noMedia() {
+            return tree() != null && MainActivity.this.noMedia() ? "true" : "false";
+        }
+
+        @JavascriptInterface
+        public void setNoMedia(int id, boolean on) {
+            work.execute(() -> {
+                try {
+                    MainActivity.this.setNoMedia(on);
+                    done(id, "{\"ok\":true}");
+                } catch (Throwable e) {
+                    done(id, err(e));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void importFiles(int id, boolean move) {
+            runOnUiThread(() -> {
+                importId = id;
+                importMove = move;
+                launching = true;
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("*/*");
+                i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                try {
+                    startActivityForResult(i, REQ_IMPORT);
+                } catch (Exception e) {
+                    launching = false;
+                    importId = -1;
+                    done(id, err(e));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public String pendingShared() {
+            return String.valueOf(pendingShared.size());
+        }
+
+        @JavascriptInterface
+        public void importShared(int id) {
+            work.execute(() -> {
+                List<Uri> list;
+                synchronized (pendingShared) {
+                    list = new ArrayList<>(pendingShared);
+                    pendingShared.clear();
+                }
+                done(id, Importer.copyIn(MainActivity.this, tree(), list, false).toString());
+            });
+        }
+
+        @JavascriptInterface
+        public void share(String doc) {
+            runOnUiThread(() -> {
+                try {
+                    Uri u = docUri(doc);
+                    String mime = getContentResolver().getType(u);
+                    if (mime == null) mime = MIME.getOrDefault(ext(doc), "*/*");
+                    Intent s = new Intent(Intent.ACTION_SEND);
+                    s.setType(mime);
+                    s.putExtra(Intent.EXTRA_STREAM, u);
+                    s.setClipData(ClipData.newRawUri("", u));
+                    s.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    graceUntil = SystemClock.elapsedRealtime() + 30000;   // a quick share isn't a reason to lock the app
+                    startActivity(Intent.createChooser(s, null));
+                } catch (Exception ignored) {
                 }
             });
         }

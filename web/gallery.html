@@ -18,7 +18,7 @@
 :root {
   --night: #0d1226; --dusk: #171d38; --dusk2: #232b50; --ink: #e9ecf8; --mist: #9aa3c4; --faint: #59628a;
   --line: rgba(233, 236, 248, .1); --rose: #ff6b9a; --gold: #ffd36a; --mint: #72e5c6; --sky: #8fc7ff;
-  --acc: var(--gold); --fin: var(--mint); --ast: var(--sky); --tile: 108px; --gap: 2px; --rad: 0px;
+  --acc: var(--gold); --fin: var(--mint); --ast: var(--sky); --like: var(--rose); --fav: var(--gold); --tile: 108px; --gap: 2px; --rad: 0px;
   --sky0: #3a3684; --sky1: #22225e; --sky2: #141a42;
   --top: env(safe-area-inset-top, 0px); --bot: env(safe-area-inset-bottom, 0px); --left: env(safe-area-inset-left, 0px); --right: env(safe-area-inset-right, 0px);
 }
@@ -82,8 +82,9 @@ a { color: var(--ink); }
 .tile .kind .i { width: 12px; height: 12px; }
 .tile .marks { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 1px; padding: 16px 5px 4px; background: linear-gradient(rgba(4, 6, 16, 0), rgba(4, 6, 16, .74)); pointer-events: none; }
 .marks .i { width: 17px; height: 17px; }
-.marks .heart { color: var(--rose); }
-.marks .star { color: var(--gold); }
+.marks .heart { display: flex; color: var(--like); }
+.marks .star { display: flex; color: var(--fav); }
+.marks .emo { width: 17px; height: 17px; font-size: 14px; }
 .marks .cnt { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .marks .fin, .marks .ast { display: flex; align-items: center; gap: 1px; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .marks .fin { color: var(--fin); }
@@ -106,8 +107,8 @@ a { color: var(--ink); }
 #nav .pill { display: grid; place-items: center; width: 58px; height: 30px; border-radius: 15px; transition: background .15s; }
 #nav button[aria-current="page"] { color: var(--ink); font-weight: 650; }
 #nav button[aria-current="page"] .pill { background: var(--dusk2); }
-#nav [data-tab="likes"][aria-current="page"] .pill { color: var(--rose); }
-#nav [data-tab="favs"][aria-current="page"] .pill { color: var(--gold); }
+#nav [data-tab="likes"][aria-current="page"] .pill { color: var(--like); }
+#nav [data-tab="favs"][aria-current="page"] .pill { color: var(--fav); }
 #nav .n { font-variant-numeric: tabular-nums; }
 
 /* viewer */
@@ -128,8 +129,8 @@ a { color: var(--ink); }
 .rb .disc { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 24px; background: rgba(8, 11, 26, .58); }
 .rb .i { width: 28px; height: 28px; }
 .rb .n { min-height: 16px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
-#rlike[aria-pressed="true"] { color: var(--rose); }
-#rfav[aria-pressed="true"] { color: var(--gold); }
+#rlike[aria-pressed="true"] { color: var(--like); }
+#rfav[aria-pressed="true"] { color: var(--fav); }
 #rfin.on { color: var(--fin); }
 #rast.on { color: var(--ast); }
 #rfin .i, #rast .i { stroke-width: 2; }
@@ -276,13 +277,16 @@ html.nobadge .tile .kind, html.nobadge .tile .marks { display: none; }
 #viewer.nocap .vcap { display: none; }
 .vtop { padding-left: calc(6px + var(--left)); padding-right: calc(6px + var(--right)); }
 .rail { right: calc(6px + var(--right)); }
-.bigheart { position: absolute; z-index: 4; width: 112px; height: 112px; margin: -56px 0 0 -56px; color: var(--rose); pointer-events: none; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .45)); }
+.bigheart { position: absolute; z-index: 4; display: grid; place-items: center; width: 112px; height: 112px; margin: -56px 0 0 -56px; color: var(--like); pointer-events: none; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .45)); }
 .bigheart .i { width: 100%; height: 100%; }
+.bigheart .emo { width: 100%; height: 100%; font-size: 92px; }
 .emo { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; font-size: 20px; line-height: 1; font-style: normal; }
 .rb .emo { width: 28px; height: 28px; font-size: 24px; }
 .marks .emo { width: 15px; height: 15px; font-size: 12.5px; }
 .rb.cfin.on { color: var(--fin); }
 .rb.cast.on { color: var(--ast); }
+.rb.clike.on { color: var(--like); }
+.rb.cfav.on { color: var(--fav); }
 
 /* settings, laid out like the phone's own grouped lists */
 .shead { display: flex; align-items: center; gap: 4px; margin: 0 0 4px -10px; }
@@ -343,6 +347,37 @@ button.cell:active, label.cell:active { background: rgba(255, 255, 255, .06); }
 .src .ext-i { flex: none; width: 18px; height: 18px; color: var(--faint); }
 .via { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 0; color: var(--mist); font-size: 13.5px; }
 .via .i { width: 17px; height: 17px; }
+html[data-font="condensed"] body { font-family: "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; }
+html[data-font="serif"] body { font-family: "Noto Serif", "Droid Serif", Georgia, serif; }
+html[data-font="mono"] body { font-family: "Droid Sans Mono", "Cutive Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+html[data-font="casual"] body { font-family: "Coming Soon", casual, "Comic Sans MS", "Chalkboard SE", cursive; }
+html.nolabels #nav button > span:last-child { display: none; }
+html.nolabels #nav button { min-height: 46px; }
+#bgsky { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+#bgsky[hidden] { display: none; }
+#app { position: relative; z-index: 1; }
+html.starry body, html.starry #main { background: transparent; }
+html.starry { background: var(--night); }
+.slot .amb { position: absolute; inset: -6%; z-index: 0; width: 112%; height: 112%; object-fit: cover; filter: blur(18px) saturate(1.35) brightness(.5); pointer-events: none; }
+.slot > img.media, .slot > video, .slot > .poster, .slot > .playmark, .slot > .waitnote, .slot > .fail { position: relative; z-index: 1; }
+#vdel[hidden], #vshare[hidden], #badd[hidden] { display: none; }
+.trow { gap: 10px; padding: 8px 10px; }
+.trow .tthumb { flex: none; width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: var(--dusk2); }
+.trow .lbl { font-size: 14.5px; overflow-wrap: anywhere; }
+.trow .ib { flex: none; width: 40px; height: 40px; }
+.trow .ib[aria-pressed="true"] { background: #c8453a; color: #fff; }
+.btn.danger, .btn.ghost.danger { color: #ff9a8f; }
+.btn.danger[aria-pressed="true"] { background: #c8453a; color: #fff; }
+.dupg { margin: 0 0 16px; }
+.dups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+.dupt { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 0 0 6px; overflow: hidden; border: 2px solid transparent; border-radius: 14px; background: rgba(255, 255, 255, .055); text-align: left; font-size: 12px; }
+.dupt img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--dusk2); }
+.dupt span, .dupt small { padding: 0 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dupt small { color: var(--mist); }
+.dupt .keepb { position: absolute; top: 6px; left: 6px; padding: 2px 8px; border-radius: 9px; background: var(--acc); color: #1a1405; font-size: 11.5px; font-weight: 750; }
+.dupt[aria-pressed="true"] { border-color: var(--acc); }
+.dupt[aria-pressed="false"] img { opacity: .55; }
+.dupt[aria-pressed="false"] .keepb { display: none; }
 .icons .emoji { display: grid; place-items: center; height: 46px; border-radius: 13px; background: rgba(255, 255, 255, .06); }
 .icons .emoji.on { background: color-mix(in srgb, var(--c) 20%, transparent); box-shadow: inset 0 0 0 2px var(--c); }
 .cell .ico .emo { width: 20px; height: 20px; font-size: 17px; }
@@ -399,6 +434,9 @@ button.cell:active, label.cell:active { background: rgba(255, 255, 255, .06); }
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h2.6c4.2 0 6.6 10 10.8 10H20M17 14l3 3-3 3M4 17h2.6c1.7 0 3-1.6 4-3.6M13.4 9.6c1-1.5 2.3-2.6 4-2.6H20M17 4l3 3-3 3"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
   <symbol id="i-restore" viewBox="0 0 24 24"><path d="M12 15.5v-11M7.5 9L12 4.5 16.5 9M5 19.5h14"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V3.8M7.8 8L12 3.8 16.2 8M8 11H6.4a1.9 1.9 0 0 0-1.9 1.9v5.7a1.9 1.9 0 0 0 1.9 1.9h11.2a1.9 1.9 0 0 0 1.9-1.9v-5.7a1.9 1.9 0 0 0-1.9-1.9H16"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4.8h5v1.7M6.5 6.5l.9 12.6a1.6 1.6 0 0 0 1.6 1.4h6a1.6 1.6 0 0 0 1.6-1.4l.9-12.6M10.2 10.5v6.2M13.8 10.5v6.2"/></symbol>
+  <symbol id="i-copies" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="12.5" rx="2.4"/><path d="M16 8V5.9a2.4 2.4 0 0 0-2.4-2.4H5.9a2.4 2.4 0 0 0-2.4 2.4v7.7A2.4 2.4 0 0 0 5.9 16H8"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
   <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.3 0 1.9-.8 1.9-1.7 0-1.2-1-1.5-1-2.5 0-.9.8-1.5 1.7-1.5h2.2a3.7 3.7 0 0 0 3.7-3.7C20.5 7 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11" r="1.1"/><circle cx="10.6" cy="7.4" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
@@ -435,10 +473,12 @@ button.cell:active, label.cell:active { background: rgba(255, 255, 255, .06); }
   </div>
 </section>
 
+<canvas id="bgsky" aria-hidden="true" hidden></canvas>
 <div id="app" hidden>
   <header id="top">
     <div class="bar" id="bar">
       <h1 id="ftitle">Gallery</h1>
+      <button class="ib" id="badd" aria-label="Add files" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
       <button class="ib" id="bsearch" aria-label="Search names and tags"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
       <button class="ib" id="bshuffle" aria-label="Shuffle"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
       <button class="ib" id="bslides" aria-label="Slideshow"><svg class="i" aria-hidden="true"><use href="#i-slides"/></svg></button>
@@ -460,8 +500,8 @@ button.cell:active, label.cell:active { background: rgba(255, 255, 255, .06); }
   <div id="checkbar" hidden><span id="checktext"></span><span class="cbar"><i id="checkfill"></i></span></div>
   <nav id="nav" aria-label="Sections">
     <button data-tab="gallery" aria-current="page"><span class="pill"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Gallery</span></button>
-    <button data-tab="likes"><span class="pill"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><span>Likes <span class="n" id="nlikes"></span></span></button>
-    <button data-tab="favs"><span class="pill"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span>Favorites <span class="n" id="nfavs"></span></span></button>
+    <button data-tab="likes"><span class="pill" id="plikes"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><span><span id="llikes">Likes</span> <span class="n" id="nlikes"></span></span></button>
+    <button data-tab="favs"><span class="pill" id="pfavs"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span><span id="lfavs">Favorites</span> <span class="n" id="nfavs"></span></span></button>
   </nav>
 </div>
 
@@ -475,6 +515,8 @@ button.cell:active, label.cell:active { background: rgba(255, 255, 255, .06); }
     <span class="mpill" id="vmode" hidden></span>
     <button class="ib" id="vss" aria-label="Slideshow"><svg class="i" aria-hidden="true"><use href="#i-slides"/></svg></button>
     <button class="ib" id="vstop" aria-label="Stop slideshow" hidden><svg class="i f" aria-hidden="true"><use href="#i-stop"/></svg></button>
+    <button class="ib" id="vshare" aria-label="Share" hidden><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></button>
+    <button class="ib" id="vdel" aria-label="Move to Trash" hidden><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button>
     <button class="ib" id="vinfo" aria-label="Post info"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></button>
   </div>
   <button class="vcap" id="vcap" aria-label="Post info"><b></b><span></span></button>
@@ -558,6 +600,8 @@ function setInsets(i) {
 function onNative(name, d) {
   if (name === 'insets') setInsets(d);
   else if (name === 'resume') { rescan(false); Awake.refresh(); }
+  else if (name === 'shared') importShared();
+  else if (name === 'importing' && d && d.count) toast(d.count === 1 ? 'Adding 1 file…' : `Adding ${d.count} files…`);
 }
 if (NATIVE) setInsets(Native.sync('insets'));
 const b64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.onerror = () => rej(fr.error); fr.readAsDataURL(blob); });
@@ -571,26 +615,32 @@ const THEMES = [
   { id: 'wave', name: 'Wave', g: ['#2d5b8a', '#1d3d66', '#0e1c38'] }, { id: 'ember', name: 'Ember', g: ['#8a3340', '#4a1d27', '#190d10'] },
 ];
 const CICONS = ['fin', 'assist', 'check', 'plusc', 'drop', 'splash', 'flame', 'bolt', 'sparkle', 'crown', 'trophy', 'target', 'moon', 'flag', 'skull'];
-const FILLED = new Set(['drop', 'splash', 'flame', 'bolt', 'sparkle', 'crown', 'moon']);
+const FILLED = new Set(['heart', 'star', 'drop', 'splash', 'flame', 'bolt', 'sparkle', 'crown', 'moon']);
+const LICONS = ['heart', 'star', ...CICONS];
 const WORTH = [[0.25, '¼'], [0.333, '⅓'], [0.5, '½'], [0.75, '¾'], [1, 'Full']];
 const DEF = {
   theme: 'night', accent: 'gold', glass: 'full', cols: 3, tiles: 'square', badges: true, months: true, blur: false, startTab: 'gallery',
   finName: 'Finished', astName: 'Assist', finIcon: 'fin', astIcon: 'assist', finEmoji: '', astEmoji: '', finColor: 'mint', astColor: 'sky', astWorth: 0.5, fx: 'full', haptics: true,
   bars: true, awake: false, dtap: 'zoom', swipeClose: true, caption: true, rail: 'right', mute: false, loop: true,
   lock: false, lockAfter: 0, secure: false, sauceMode: 'auto', sauceMin: 80, bkPosts: true, bkKeys: false,
+  likeName: 'Likes', favName: 'Favorites', likeIcon: 'heart', favIcon: 'star', likeEmoji: '', favEmoji: '', likeColor: 'rose', favColor: 'gold',
+  font: 'system', gifPlay: false, viewerBg: 'black', edgeTap: false, vspeed: 1, autoNext: false, title: '', stars: false, navLabels: true, trashDays: 30, importMove: true,
 };
 const CHOICES = {
   theme: THEMES.map(t => t.id), accent: ACCENTS, glass: ['full', 'subtle', 'off'], cols: [2, 3, 4, 5], tiles: ['square', 'round'], startTab: ['gallery', 'likes', 'favs'],
   finIcon: CICONS, astIcon: CICONS, finColor: Object.keys(COLORS), astColor: Object.keys(COLORS), astWorth: WORTH.map(w => w[0]), fx: ['full', 'simple', 'off'],
   dtap: ['zoom', 'like'], rail: ['right', 'left'], lockAfter: [0, 60, 300], sauceMode: ['auto', 'ask'], sauceMin: [70, 80, 90],
+  likeIcon: LICONS, favIcon: LICONS, likeColor: Object.keys(COLORS), favColor: Object.keys(COLORS), font: ['system', 'condensed', 'serif', 'mono', 'casual'],
+  viewerBg: ['black', 'blur'], vspeed: [0.5, 0.75, 1, 1.25, 1.5, 2], trashDays: [7, 30, 90, 0],
 };
 function cleanSetting(k, v) {
   const d = DEF[k];
   if (d === undefined) return undefined;
   if (CHOICES[k]) return CHOICES[k].includes(v) ? v : d;
   if (typeof d === 'boolean') return typeof v === 'boolean' ? v : d;
-  if (k === 'finName' || k === 'astName') { const t = String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 16); return t || d; }
-  if (k === 'finEmoji' || k === 'astEmoji') return String(v ?? '').trim().slice(0, 16);
+  if (/^(fin|ast|like|fav)Name$/.test(k)) { const t = String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 16); return t || d; }
+  if (/^(fin|ast|like|fav)Emoji$/.test(k)) return String(v ?? '').trim().slice(0, 16);
+  if (k === 'title') return String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 30);
   return typeof v === typeof d ? v : d;
 }
 const S = {
@@ -617,11 +667,17 @@ function applySettings(k) {
   h.dataset.theme = v.theme; h.dataset.glass = v.glass; h.dataset.tiles = v.tiles;
   h.classList.toggle('nobadge', !v.badges);
   h.style.setProperty('--acc', COLORS[v.accent]); h.style.setProperty('--fin', cColor('fin')); h.style.setProperty('--ast', cColor('ast'));
+  h.style.setProperty('--like', cColor('like')); h.style.setProperty('--fav', cColor('fav'));
   h.style.setProperty('--cols', gridCols());
+  h.dataset.font = v.font; h.classList.toggle('nolabels', !v.navLabels); h.classList.toggle('starry', v.stars);
+  $('#plikes').innerHTML = cIcon('like', false); $('#pfavs').innerHTML = cIcon('fav', false);
+  $('#llikes').textContent = cName('like'); $('#lfavs').textContent = cName('fav');
+  $('#bgsky').hidden = !v.stars; if (v.stars) drawBgSky();
   const night = getComputedStyle(h).getPropertyValue('--night').trim() || '#0d1226';
   if (!document.body.classList.contains('viewing')) setTheme(night);
   if (!k) return;
-  if (['months', 'blur', 'finIcon', 'astIcon', 'finEmoji', 'astEmoji', 'astWorth', 'finName', 'astName'].includes(k)) scheduleRender();
+  if (['months', 'blur', 'finIcon', 'astIcon', 'finEmoji', 'astEmoji', 'astWorth', 'finName', 'astName', 'likeIcon', 'favIcon', 'likeEmoji', 'favEmoji', 'likeName', 'favName', 'gifPlay'].includes(k)) scheduleRender();
+  if (['title', 'likeName', 'favName'].includes(k) && folder) setTitle();
   if (V.open) { updateRail(); vw.classList.toggle('lrail', v.rail === 'left'); vw.classList.toggle('nocap', !v.caption); }
   if (k === 'secure') Native.fire('setSecure', v.secure);
   if (k === 'lock' || k === 'lockAfter') Native.fire('setLock', v.lock, v.lockAfter);
@@ -819,8 +875,8 @@ function setMeta(it, patch) {
   refreshTile(it); updateCounts();
   if (V.open) { V.dirty = true; if (V.cur === it) updateRail(); }
 }
-function toggleLike(it) { const on = !M(it).like; setMeta(it, { like: on ? Date.now() : 0 }); toast(on ? 'Liked' : 'Removed from Likes'); }
-function toggleFav(it) { const on = !M(it).fav; setMeta(it, { fav: on ? Date.now() : 0 }); toast(on ? 'Added to Favorites' : 'Removed from Favorites'); }
+function toggleLike(it) { const on = !M(it).like; setMeta(it, { like: on ? Date.now() : 0 }); toast(on ? (cName('like') === 'Likes' ? 'Liked' : `Added to ${cName('like')}`) : `Removed from ${cName('like')}`); }
+function toggleFav(it) { const on = !M(it).fav; setMeta(it, { fav: on ? Date.now() : 0 }); toast(on ? `Added to ${cName('fav')}` : `Removed from ${cName('fav')}`); }
 const COUNT = { fin: { key: 'fin', at: 'finAt' }, ast: { key: 'ast', at: 'astAt' } };
 // Every count is also kept as a dated entry, for the charts in Stats.
 const Log = {
@@ -877,8 +933,8 @@ function celebrate(btn, kind) {
     { transform: `${at(Math.cos(ang) * d, Math.sin(ang) * d)} scale(${sc * .8}) rotate(${spin}deg)`, opacity: 0 },
   ], { duration: dur, easing: 'cubic-bezier(.12, .7, .3, 1)', fill: 'forwards' });
   const ring = (color, to) => add('ring', color).animate([{ transform: 'translate(-50%, -50%) scale(.7)', opacity: .9 }, { transform: `translate(-50%, -50%) scale(${to})`, opacity: 0 }], { duration: 640, easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'forwards' });
-  if (kind === 'like') for (let k = 0; k < 8; k++) fly(add('pt', 'var(--rose)', icon('heart', 'i f')), k / 8 * Math.PI * 2 + rnd(-.3, .3), rnd(36, 56), rnd(560, 820), rnd(-40, 40), rnd(.6, 1));
-  if (kind === 'fav') { ring('var(--gold)', 1.9); for (let k = 0; k < 7; k++) fly(add('pt', k % 2 ? '#fff4d6' : 'var(--gold)', SPARK), k / 7 * Math.PI * 2 + rnd(-.25, .25), rnd(34, 58), rnd(650, 950), rnd(90, 220), rnd(.6, 1.1)); }
+  if (kind === 'like') for (let k = 0; k < 8; k++) fly(add('pt', 'var(--like)', cIcon('like', true)), k / 8 * Math.PI * 2 + rnd(-.3, .3), rnd(36, 56), rnd(560, 820), rnd(-40, 40), rnd(.6, 1));
+  if (kind === 'fav') { ring('var(--fav)', 1.9); for (let k = 0; k < 7; k++) fly(add('pt', k % 2 ? '#fff4d6' : 'var(--fav)', SPARK), k / 7 * Math.PI * 2 + rnd(-.25, .25), rnd(34, 58), rnd(650, 950), rnd(90, 220), rnd(.6, 1.1)); }
   if (kind === 'fin') {
     ring('var(--fin)', 2.5);
     for (let k = 0; k < 16; k++) {
@@ -943,7 +999,7 @@ function tileHTML(it) {
   const kind = it.kind === 'gif' ? '<span class="kind">GIF</span>'
     : it.kind === 'video' ? `<span class="kind">${it.dur ? fmtT(it.dur) : icon('play', 'i f')}</span>` : '';
   const cnt = m.fin || m.ast ? `<span class="cnt">${m.fin ? `<span class="fin">${cIcon('fin', true)}${m.fin}</span>` : ''}${m.ast ? `<span class="ast">${cIcon('ast', true)}${m.ast}</span>` : ''}</span>` : '';
-  const marks = m.like || m.fav || cnt ? `<span class="marks">${m.like ? icon('heart', 'i f heart') : ''}${m.fav ? icon('star', 'i f star') : ''}${cnt}</span>` : '';
+  const marks = m.like || m.fav || cnt ? `<span class="marks">${m.like ? `<span class="heart">${cIcon('like', true)}</span>` : ''}${m.fav ? `<span class="star">${cIcon('fav', true)}</span>` : ''}${cnt}</span>` : '';
   const src = tileSrc(it);
   return `<button class="tile${held(it, true) ? ' wait' : ''}" data-id="${it.id}" aria-label="${esc(tileLabel(it))}"><img alt=""${src ? ` src="${esc(src)}" class="on"` : ''} draggable="false">${it.thumbFail ? `<span class="ph">${icon(it.kind === 'video' ? 'video' : 'image')}</span>` : ''}${kind}${marks}</button>`;
 }
@@ -956,8 +1012,8 @@ function refreshTile(it) {
 function emptyHTML() {
   if (!items.length) return `<div class="empty">${icon('folder', 'i glyph')}<h2>No images, GIFs or videos here</h2><p>${esc(folder ? folder.name : 'This folder')} doesn't have any files the gallery can show.</p><button class="btn primary" data-a="change-folder">Choose a different folder</button></div>`;
   if (view.q.trim()) return `<div class="empty">${icon('search', 'i glyph')}<h2>Nothing matches “${esc(view.q.trim())}”</h2><p>Search looks at file names, folder names and the post's tags.</p></div>`;
-  if (view.tab === 'likes') return `<div class="empty">${icon('heart', 'i glyph')}<h2>Nothing liked yet</h2><p>Open anything and tap the heart. It shows up here.</p></div>`;
-  if (view.tab === 'favs') return `<div class="empty">${icon('star', 'i glyph')}<h2>No favorites yet</h2><p>Open anything and tap the star to keep it here.</p></div>`;
+  if (view.tab === 'likes') return `<div class="empty">${cIcon('like', false, 'i glyph')}<h2>${cName('like') === 'Likes' ? 'Nothing liked yet' : `Nothing in ${esc(cName('like'))} yet`}</h2><p>Open anything and tap ${S.v.likeEmoji || S.v.likeIcon !== 'heart' ? 'its button' : 'the heart'}. It shows up here.</p></div>`;
+  if (view.tab === 'favs') return `<div class="empty">${cIcon('fav', false, 'i glyph')}<h2>${cName('fav') === 'Favorites' ? 'No favorites yet' : `Nothing in ${esc(cName('fav'))} yet`}</h2><p>Open anything and tap ${S.v.favEmoji || S.v.favIcon !== 'star' ? 'its button' : 'the star'} to keep it here.</p></div>`;
   return `<div class="empty">${icon('image', 'i glyph')}<h2>Nothing to show</h2><p>Try another filter.</p></div>`;
 }
 function render() {
@@ -981,11 +1037,24 @@ function render() {
   io = new IntersectionObserver(es => {
     for (const e of es) {
       const it = byId.get(+e.target.dataset.id); if (!it) continue;
-      if (e.isIntersecting) { Thumbs.visible.add(it.id); Thumbs.want(it); Post.want(it, 1); }
-      else Thumbs.visible.delete(it.id);
+      if (e.isIntersecting) { Thumbs.visible.add(it.id); Thumbs.want(it); Post.want(it, 1); if (S.v.gifPlay && it.kind === 'gif') gifOn(it, e.target); }
+      else { Thumbs.visible.delete(it.id); gifOff(it, e.target); }
     }
   }, { rootMargin: '500px 0px' });
   $$('.tile', main).forEach(t => io.observe(t));
+}
+// "Play GIFs in the grid": a visible GIF tile shows the GIF itself, and goes back to its thumbnail off screen.
+async function gifOn(it, el) {
+  if (held(it, true) || S.v.blur || el.dataset.playing) return;
+  let u = it.doc ? mediaURL(it) : it.gifURL;
+  if (!u) { try { u = it.gifURL = URL.createObjectURL(await fileOf(it)); } catch (e) { return; } }
+  const img = el.querySelector('img'); if (!img || !Thumbs.visible.has(it.id) || !el.isConnected) return;
+  el.dataset.playing = '1'; img.onload = () => img.classList.add('on'); img.src = u;
+}
+function gifOff(it, el) {
+  if (!el.dataset.playing) return;
+  delete el.dataset.playing;
+  const img = el.querySelector('img'); if (img) img.src = tileSrc(it) || '';
 }
 function scheduleRender() {
   clearTimeout(renderT);
@@ -996,7 +1065,7 @@ function updateCounts() {
   for (const it of items) { if (it.hidden) continue; const m = meta.get(it.key); if (m) { if (m.like) l++; if (m.fav) f++; } }
   $('#nlikes').textContent = l || ''; $('#nfavs').textContent = f || '';
 }
-function setTitle() { $('#ftitle').textContent = view.tab === 'likes' ? 'Likes' : view.tab === 'favs' ? 'Favorites' : (folder ? folder.name : 'Gallery'); }
+function setTitle() { $('#ftitle').textContent = view.tab === 'likes' ? cName('like') : view.tab === 'favs' ? cName('fav') : (S.v.title || (folder ? folder.name : 'Gallery')); }
 function setTab(t) {
   view.tab = t;
   $$('#nav [data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -1103,7 +1172,7 @@ const Thumbs = {
     if (it.thumb) URL.revokeObjectURL(it.thumb);
     it.thumb = URL.createObjectURL(blob); this.urls.set(it.id, it.thumb);
     const el = tileEl(it);
-    if (el) {
+    if (el && !el.dataset.playing) {
       const img = el.querySelector('img'), src = tileSrc(it);
       if (src) { img.onload = () => { img.classList.add('on'); if (it.quick && img.src !== it.quick) { URL.revokeObjectURL(it.quick); it.quick = null; } }; img.src = src; }
       else if (it.quick) { URL.revokeObjectURL(it.quick); it.quick = null; }
@@ -1170,24 +1239,28 @@ function fillSlot(s, it, role) {
     s.dataset.role = role;
     if (role === 'cur' && s.classList.contains('wait') && !s.querySelector('.waitnote')) s.insertAdjacentHTML('beforeend', '<span class="waitnote">Checking the post…</span>');
     if (role !== 'cur') { const n = s.querySelector('.waitnote'); if (n) n.remove(); }
-    const m = s.querySelector('img'); if (m) { m.style.transition = ''; m.style.transform = ''; }
+    const m = s.querySelector('img.media'); if (m) { m.style.transition = ''; m.style.transform = ''; }
     return;
   }
   clearSlot(s); s.dataset.id = it.id; s.dataset.role = role;
   const wait = held(it);
   if (wait) s.classList.add('wait');
+  if (S.v.viewerBg === 'blur' && (it.tiny || it.thumb)) { const b = new Image(); b.className = 'amb'; b.alt = ''; b.src = it.tiny || it.thumb; s.append(b); }
   if (it.kind === 'video' && role === 'cur') {
     const v = document.createElement('video');
     v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
-    v.loop = S.v.loop; v.muted = S.v.mute;
+    v.loop = S.v.loop && !(S.v.autoNext && !SS.on); v.muted = S.v.mute;
+    v.defaultPlaybackRate = v.playbackRate = S.v.vspeed;
     if (it.thumb) v.poster = it.thumb;
     v.src = fullURL(it); s.append(v); wireVideo(v);
+    v.addEventListener('ratechange', () => { if (v.playbackRate !== S.v.vspeed && v.readyState === 0) v.playbackRate = S.v.vspeed; });
+    v.addEventListener('ended', () => { if (S.v.autoNext && !SS.on && V.open && V.cur === it && V.list[V.i + 1] && !v.loop) go(1); });
     if (!wait) playVideo(v, it);
   } else if (it.kind === 'video') {
     if (it.thumb) { const img = new Image(); img.className = 'poster'; img.alt = ''; img.src = it.thumb; s.append(img); }
     s.insertAdjacentHTML('beforeend', `<span class="playmark">${icon('play', 'i f')}</span>`);
   } else {
-    const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
+    const img = new Image(); img.className = 'media'; img.alt = ''; img.decoding = 'async'; img.draggable = false;
     img.onerror = () => { if (!s.querySelector('.fail')) s.insertAdjacentHTML('beforeend', '<p class="fail">This file can’t be shown here.</p>'); };
     img.src = fullURL(it); s.append(img);
   }
@@ -1269,19 +1342,21 @@ function hide(it) {
   V.slots.forEach(clearSlot); fillAll();
 }
 const curVideo = () => { const s = V.slots[1]; return s ? s.querySelector('video') : null; };
-const curImg = () => { const s = V.slots[1]; return s ? s.querySelector('img:not(.poster)') : null; };
+const curImg = () => { const s = V.slots[1]; return s ? s.querySelector('img.media') : null; };
 function updateChrome() {
   const it = V.cur; if (!it) return;
   $('#vcount').textContent = `${V.i + 1} of ${V.list.length}`;
   vw.classList.toggle('vid', it.kind === 'video');
+  $('#vdel').hidden = !canChange();
+  $('#vshare').hidden = !(canChange() || (!NATIVE && navigator.canShare));
   $('.vctl', vw).hidden = it.kind !== 'video';
   updateRail(); updateCaption(); syncCtl();
 }
 function updateRail() {
   const it = V.cur; if (!it) return;
   const m = M(it);
-  $('#rlike').setAttribute('aria-pressed', String(!!m.like)); $('#rlike .disc').innerHTML = icon('heart', m.like ? 'i f' : 'i');
-  $('#rfav').setAttribute('aria-pressed', String(!!m.fav)); $('#rfav .disc').innerHTML = icon('star', m.fav ? 'i f' : 'i');
+  $('#rlike').setAttribute('aria-pressed', String(!!m.like)); setDisc($('#rlike .disc'), cIcon('like', !!m.like)); $('#rlike').setAttribute('aria-label', `Add to ${cName('like')}`);
+  $('#rfav').setAttribute('aria-pressed', String(!!m.fav)); setDisc($('#rfav .disc'), cIcon('fav', !!m.fav)); $('#rfav').setAttribute('aria-label', `Add to ${cName('fav')}`);
   $('#rfin .n').textContent = m.fin || ''; $('#rfin').classList.toggle('on', m.fin > 0);
   $('#rast .n').textContent = m.ast || ''; $('#rast').classList.toggle('on', m.ast > 0);
   setDisc($('#rfin .disc'), cIcon('fin', m.fin > 0)); setDisc($('#rast .disc'), cIcon('ast', m.ast > 0));
@@ -1396,7 +1471,14 @@ function tap(x, y) {
   if (G.last && now - G.last.t < 300 && Math.hypot(x - G.last.x, y - G.last.y) < 40) { clearTimeout(G.tapT); G.last = null; doubleTap(x, y); return; }
   G.last = { t: now, x, y };
   clearTimeout(G.tapT);
-  G.tapT = setTimeout(() => { G.last = null; vw.classList.toggle('bare'); }, 280);
+  G.tapT = setTimeout(() => {
+    G.last = null;
+    if (S.v.edgeTap && !SS.on && V.z.s <= 1.01) {   // tap the sides to go back or forward
+      if (x < innerWidth * 0.22) { if (V.list[V.i - 1]) go(-1); return; }
+      if (x > innerWidth * 0.78) { if (V.list[V.i + 1]) go(1); return; }
+    }
+    vw.classList.toggle('bare');
+  }, 280);
 }
 let hintT = 0;
 function hint(text) { const h = $('#vhint'); h.textContent = text; h.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(() => h.classList.remove('show'), 650); }
@@ -1418,7 +1500,7 @@ function doubleTap(x, y) {
 function likeBurst(it, x, y) {
   if (!M(it).like) { setMeta(it, { like: Date.now() }); celebrate($('#rlike'), 'like'); toast('Liked'); } else buzz('like');
   if (reduced || S.v.fx === 'off') return;
-  const h = document.createElement('span'); h.className = 'bigheart'; h.innerHTML = icon('heart', 'i f');
+  const h = document.createElement('span'); h.className = 'bigheart'; h.innerHTML = cIcon('like', true);
   h.style.left = x + 'px'; h.style.top = y + 'px'; vw.append(h);
   h.animate([{ transform: 'scale(0) rotate(-14deg)', opacity: 0 }, { transform: 'scale(1.18) rotate(4deg)', opacity: 1, offset: .3 }, { transform: 'scale(.95) rotate(0deg)', opacity: 1, offset: .52 },
     { transform: 'scale(1)', opacity: 1, offset: .78 }, { transform: 'scale(1.08) translateY(-46px)', opacity: 0 }], { duration: 950, easing: 'ease-out', fill: 'forwards' }).onfinish = () => h.remove();
@@ -2148,6 +2230,7 @@ function infoHTML(it) {
   }
   const times = (n, at) => `${n === 1 ? 'Once' : n + ' times'}, last on ${fmtWhen(at)}`;
   h += `<h4>File</h4><dl class="kv">${dd('Name', esc(it.name))}${it.path ? dd('Folder', esc(it.path)) : ''}${dd('Size', fmtB(it.size))}${dd('Saved', esc(fmtD(it.mtime)))}${m.fin ? dd(esc(cName('fin')), esc(times(m.fin, m.finAt))) : ''}${m.ast ? dd(esc(cName('ast')), esc(times(m.ast, m.astAt))) : ''}</dl>`;
+  if (canChange()) h += `<button class="btn ghost danger" data-a="trash-one">${icon('trash')}Move to Trash</button>`;
   return h;
 }
 function openInfo(it) { if (!it) return; openSheet(infoHTML(it), { type: 'info', it }); Post.want(it, 0); }
@@ -2172,42 +2255,48 @@ function setHome() {
   const srcVal = !Sauce.key ? 'Off' : Sauce.state === 'badkey' ? 'Key not accepted' : S.v.sauceMode === 'auto' ? 'Automatic' : 'When asked';
   const ver = NATIVE ? `Night Gallery ${appInfo().version || ''}`.trim() : 'Gallery, web version';
   return `<div class="shello"><span class="mark">${icon('sparkle', 'i f')}</span><div><h3>Settings</h3><p>${esc(folder ? folder.name : 'No folder yet')}, ${plural(n, 'file', 'files')}</p></div></div>
-    <div class="grp">${navCell('look', 'palette', '#8e6cf0', 'Appearance', THEME_NAME[S.v.theme])}${navCell('counters', cIcon('fin', true), '#1fae86', `${esc(cName('fin'))} and ${esc(cName('ast'))}`)}${navCell('viewer', 'image', '#4a8ff5', 'Viewer')}${navCell('privacy', 'lock', '#6b7392', 'Privacy', S.v.lock ? 'App lock on' : '')}</div>
+    <div class="grp">${navCell('look', 'palette', '#8e6cf0', 'Appearance', THEME_NAME[S.v.theme])}${navCell('marks', cIcon('like', true), '#e0457b', `${esc(cName('like'))} and ${esc(cName('fav'))}`)}${navCell('counters', cIcon('fin', true), '#1fae86', `${esc(cName('fin'))} and ${esc(cName('ast'))}`)}${navCell('viewer', 'image', '#4a8ff5', 'Viewer')}${navCell('privacy', 'lock', '#6b7392', 'Privacy', S.v.lock ? 'App lock on' : '')}</div>
     <p class="sh">Your files</p>
-    <div class="grp">${navCell('posts', 'tag', '#e2a03a', 'Post info', postVal)}${canNet ? navCell('sources', 'scan', '#22aab0', 'Find sources', srcVal) : ''}${navCell('stats', 'chart', '#ef5a86', 'Your stats')}${navCell('backup', 'save', '#5d7fa8', 'Backup')}</div>
+    <div class="grp">${navCell('posts', 'tag', '#e2a03a', 'Post info', postVal)}${canNet ? navCell('sources', 'scan', '#22aab0', 'Find sources', srcVal) : ''}${canChange() ? navCell('dups', 'copies', '#7d6cf0', 'Duplicates') + navCell('trash', 'trash', '#8b93a8', 'Trash', Trash.list.length ? String(Trash.list.length) : '') : ''}${navCell('stats', 'chart', '#ef5a86', 'Your stats')}${navCell('backup', 'save', '#5d7fa8', 'Backup')}</div>
     <p class="sh">Folder</p>
-    <div class="grp">${live ? actCell('rescan', 'reset', '#3f9b6b', 'Look for new files') : ''}${actCell('change-folder', 'folder', '#c27c2c', 'Choose a different folder')}</div>
+    <div class="grp">${canChange() ? actCell('add-files', 'plus', '#2f8fdc', 'Add files', S.v.importMove ? 'Moves them here from where they are now' : 'Copies them here') : ''}${live ? actCell('rescan', 'reset', '#3f9b6b', 'Look for new files') : ''}${actCell('change-folder', 'folder', '#c27c2c', 'Choose a different folder')}</div>
+    ${canChange() ? `<div class="grp" style="margin-top:12px">${segCell('importMove', 'When adding files', [[true, 'Move them here'], [false, 'Copy them here']], 'Moving keeps them out of the phone’s gallery once this folder is hidden')}</div><p class="foot">You can also share pictures to Night Gallery from any app.</p>` : ''}
     <p class="foot">${live ? 'New files also show up on their own when you come back to the gallery.' : 'To see files you add later, choose the folder again.'}</p>
     <p class="foot">${esc(minorsNote())}</p>
     <p class="foot">${esc(ver)}</p>`;
 }
 function setLook() {
   return pageHead('Appearance') + `<p class="sh">Theme</p><div class="grp"><div class="themes">${THEMES.map(t => `<button class="th" data-set="theme" data-v="${t.id}" aria-pressed="${S.v.theme === t.id}"><i style="--a:${t.g[0]};--b:${t.g[1]};--c:${t.g[2]}"></i>${t.name}</button>`).join('')}</div></div>
-    <p class="sh">Accent</p><div class="grp"><div class="swatches" role="group" aria-label="Accent color">${ACCENTS.map(a => `<button class="swc" style="--c:${COLORS[a]}" data-set="accent" data-v="${a}" aria-pressed="${S.v.accent === a}" aria-label="${a}"></button>`).join('')}</div></div>
-    <p class="sh">Grid</p><div class="grp">${segCell('cols', 'Tiles per row', [[2, '2'], [3, '3'], [4, '4'], [5, '5']], 'You can also pinch the grid with two fingers')}${segCell('tiles', 'Tile shape', [['square', 'Square'], ['round', 'Rounded']])}${togCell('badges', 'Badges on tiles', 'Likes, favorites, counts and video length')}${togCell('months', 'Month headers')}</div>
+    <p class="sh">Accent</p><div class="grp"><div class="swatches" role="group" aria-label="Accent color">${ACCENTS.map(a => `<button class="swc" style="--c:${COLORS[a]}" data-set="accent" data-v="${a}" aria-pressed="${S.v.accent === a}" aria-label="${a}"></button>`).join('')}</div>${togCell('stars', 'Night sky behind the grid', 'Shows between tiles and behind short lists')}</div>
+    <p class="sh">Text</p><div class="grp">${segCell('font', 'Font', [['system', 'Phone'], ['condensed', 'Narrow'], ['serif', 'Serif'], ['mono', 'Mono'], ['casual', 'Casual']])}<label class="cell"><span class="lbl">Title at the top</span><input type="text" data-set="title" value="${esc(S.v.title)}" placeholder="${esc(folder ? folder.name : 'Folder name')}" maxlength="30" autocomplete="off" enterkeyhint="done"></label></div>
+    <p class="sh">Grid</p><div class="grp">${segCell('cols', 'Tiles per row', [[2, '2'], [3, '3'], [4, '4'], [5, '5']], 'You can also pinch the grid with two fingers')}${segCell('tiles', 'Tile shape', [['square', 'Square'], ['round', 'Rounded']])}${togCell('badges', 'Badges on tiles', 'Likes, favorites, counts and video length')}${togCell('months', 'Month headers')}${togCell('gifPlay', 'Play GIFs in the grid', 'Uses more battery')}${togCell('navLabels', 'Labels under the bottom buttons')}</div>
     <p class="sh">Glass</p><div class="grp">${segCell('glass', 'Blur behind bars and panels', [['full', 'Full'], ['subtle', 'Subtle'], ['off', 'Off']], 'Off is easiest on older phones')}</div>
     <p class="sh">Start</p><div class="grp">${segCell('startTab', 'Open to', [['gallery', 'Gallery'], ['likes', 'Likes'], ['favs', 'Favorites']])}</div>`;
 }
-function counterPreview() {
-  return ['fin', 'ast'].map(k => `<button class="rb c${k} on" data-a="demo-${k}" aria-label="Try ${esc(cName(k))}"><span class="disc">${cIcon(k, true)}</span><span class="n">${esc(cName(k))}</span></button>`).join('');
+function counterPreview(kinds = ['fin', 'ast']) {
+  return kinds.map(k => `<button class="rb c${k} on" data-a="demo-${k}" aria-label="Try ${esc(cName(k))}"><span class="disc">${cIcon(k, true)}</span><span class="n">${esc(cName(k))}</span></button>`).join('');
+}
+function pickerGroup(kind, title, icons) {
+  const emoji = S.v[kind + 'Emoji'];
+  return `<p class="sh">${title}</p><div class="grp" style="--c:${cColor(kind)}">
+    <label class="cell"><span class="lbl">Name</span><input type="text" data-set="${kind}Name" value="${esc(cName(kind))}" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+    <div class="icons" role="group" aria-label="Icon">${icons.map(n => `<button data-set="${kind}Icon" data-v="${n}" aria-pressed="${!emoji && S.v[kind + 'Icon'] === n}" aria-label="${n}">${icon(n, FILLED.has(n) ? 'i f' : 'i')}</button>`).join('')}<label class="emoji${emoji ? ' on' : ''}"><input type="text" data-set="${kind}Emoji" value="${esc(emoji)}" placeholder="Emoji" maxlength="16" autocomplete="off" aria-label="Or use an emoji"></label></div>
+    <div class="swatches" role="group" aria-label="Color">${Object.entries(COLORS).map(([n, c]) => `<button class="swc" style="--c:${c}" data-set="${kind}Color" data-v="${n}" aria-pressed="${S.v[kind + 'Color'] === n}" aria-label="${n}"></button>`).join('')}</div></div>`;
 }
 function setCounters() {
-  const one = (kind, title) => {
-    const emoji = S.v[kind + 'Emoji'];
-    return `<p class="sh">${title}</p><div class="grp" style="--c:${cColor(kind)}">
-      <label class="cell"><span class="lbl">Name</span><input type="text" data-set="${kind}Name" value="${esc(cName(kind))}" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
-      <div class="icons" role="group" aria-label="Icon">${CICONS.map(n => `<button data-set="${kind}Icon" data-v="${n}" aria-pressed="${!emoji && S.v[kind + 'Icon'] === n}" aria-label="${n}">${icon(n, FILLED.has(n) ? 'i f' : 'i')}</button>`).join('')}<label class="emoji${emoji ? ' on' : ''}"><input type="text" data-set="${kind}Emoji" value="${esc(emoji)}" placeholder="Emoji" maxlength="16" autocomplete="off" aria-label="Or use an emoji"></label></div>
-      <div class="swatches" role="group" aria-label="Color">${Object.entries(COLORS).map(([n, c]) => `<button class="swc" style="--c:${c}" data-set="${kind}Color" data-v="${n}" aria-pressed="${S.v[kind + 'Color'] === n}" aria-label="${n}"></button>`).join('')}</div></div>`;
-  };
-  return pageHead('Counters') + `<div class="cprev" id="cprev">${counterPreview()}</div><p class="foot" style="margin-top:0;text-align:center">Tap them to try</p>`
-    + one('fin', 'First counter') + one('ast', 'Second counter')
+  return pageHead('Counters') + `<div class="cprev" id="cprev" data-kinds="fin,ast">${counterPreview(['fin', 'ast'])}</div><p class="foot" style="margin-top:0;text-align:center">Tap them to try</p>`
+    + pickerGroup('fin', 'First counter', CICONS) + pickerGroup('ast', 'Second counter', CICONS)
     + `<p class="sh">Scoring</p><div class="grp">${segCell('astWorth', `One ${esc(cName('ast'))} is worth`, WORTH, `of a ${esc(cName('fin'))}, when sorting by points`)}</div>
     <p class="sh">Feel</p><div class="grp">${segCell('fx', 'Celebration', [['full', 'Full'], ['simple', 'Simple'], ['off', 'Off']])}${togCell('haptics', 'Vibrate')}</div>`;
 }
+function setMarks() {
+  return pageHead(`${cName('like')} and ${cName('fav')}`) + `<div class="cprev" id="cprev" data-kinds="like,fav">${counterPreview(['like', 'fav'])}</div><p class="foot" style="margin-top:0;text-align:center">Tap them to try. The names are also the tabs at the bottom.</p>`
+    + pickerGroup('like', 'First collection', LICONS) + pickerGroup('fav', 'Second collection', LICONS);
+}
 function setViewer() {
   return pageHead('Viewer') + `<div class="grp">${NATIVE ? togCell('bars', 'Full screen', 'Hide the status and navigation bars while viewing') : ''}${togCell('awake', 'Keep the screen on', 'While something is open')}${togCell('caption', 'Show artist and characters')}${togCell('swipeClose', 'Swipe down to close')}</div>
-    <div class="grp" style="margin-top:12px">${segCell('dtap', 'Double-tap a picture to', [['zoom', 'Zoom'], ['like', 'Like']])}${segCell('rail', 'Buttons on the', [['right', 'Right'], ['left', 'Left']])}</div>
-    <p class="sh">Videos</p><div class="grp"><label class="cell"><span class="lbl">Play with sound</span><input type="checkbox" class="tog" role="switch" data-set="mute" data-inv="1"${S.v.mute ? '' : ' checked'}></label>${togCell('loop', 'Loop')}</div>`;
+    <div class="grp" style="margin-top:12px">${segCell('dtap', 'Double-tap a picture to', [['zoom', 'Zoom'], ['like', 'Like']])}${segCell('rail', 'Buttons on the', [['right', 'Right'], ['left', 'Left']])}${segCell('viewerBg', 'Behind pictures', [['black', 'Black'], ['blur', 'Blurred picture']])}${togCell('edgeTap', 'Tap the sides to go back or forward', 'Tapping the middle still hides the buttons')}</div>
+    <p class="sh">Videos</p><div class="grp"><label class="cell"><span class="lbl">Play with sound</span><input type="checkbox" class="tog" role="switch" data-set="mute" data-inv="1"${S.v.mute ? '' : ' checked'}></label>${togCell('loop', 'Loop')}${togCell('autoNext', 'Go to the next file when a video ends', 'Videos play once instead of looping')}${segCell('vspeed', 'Speed', [[0.5, '0.5×'], [0.75, '0.75×'], [1, '1×'], [1.25, '1.25×'], [1.5, '1.5×'], [2, '2×']])}</div>`;
 }
 function setPrivacy() {
   let h = pageHead('Privacy');
@@ -2215,6 +2304,7 @@ function setPrivacy() {
     const can = !!appInfo().canLock;
     h += `<div class="grp">${togCell('lock', 'App lock', can ? 'Unlock with your fingerprint, face or screen lock' : 'Set a screen lock on your phone first', can || S.v.lock ? '' : ' disabled')}${S.v.lock ? segCell('lockAfter', 'Lock again after leaving', [[0, 'Right away'], [60, '1 minute'], [300, '5 minutes']]) : ''}${togCell('secure', 'Hide from recent apps', 'Also blocks screenshots and screen recording')}</div>`;
   }
+  if (canChange()) h += `<div class="grp" style="margin-top:12px"><label class="cell"><span class="lbl">Hide from the phone’s gallery<small>Samsung Gallery and other apps skip ${esc(folder.name)}. This app still shows everything.</small></span><input type="checkbox" class="tog" role="switch" id="nomedia"${Native.sync('noMedia') ? ' checked' : ''}></label></div>`;
   return h + `<div class="grp"${NATIVE ? ' style="margin-top:12px"' : ''}>${togCell('blur', 'Blur the grid', 'Thumbnails stay blurred until you open a file')}</div><p class="foot">${esc(minorsNote())}</p>`;
 }
 function setPosts() {
@@ -2275,7 +2365,7 @@ function setStats() {
   const best = items.filter(it => !it.hidden && points(it) > 0).sort((a, b) => points(b) - points(a)).slice(0, 5);
   const bestHTML = best.length ? `<p class="sh">Most points</p><div class="grp">${best.map(it => { const c = Post.get(it), a = c && c.s === 'ok' ? byType(c.p, 'artist').map(pretty).join(', ') : ''; return `<button class="cell" data-open="${it.id}"><span class="lbl">${esc(a || it.name)}${a ? sub(esc(it.name)) : ''}</span><span class="val">${fmtPts(points(it))} pts</span></button>`; }).join('')}</div>` : '';
   const tile = (v, l) => `<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`;
-  return pageHead('Your stats') + `<div class="stats">${tile(fmtPts(fin + ast * w), 'Points')}${tile(fin, cName('fin'))}${tile(ast, cName('ast'))}${tile(likes, 'Liked')}${tile(favs, 'Favorites')}${tile(streak, streak === 1 ? 'Day streak' : 'Days in a row')}</div>
+  return pageHead('Your stats') + `<div class="stats">${tile(fmtPts(fin + ast * w), 'Points')}${tile(fin, cName('fin'))}${tile(ast, cName('ast'))}${tile(likes, cName('like'))}${tile(favs, cName('fav'))}${tile(streak, streak === 1 ? 'Day streak' : 'Days in a row')}</div>
     <p class="sh">Points per day, last 14 days</p><div class="grp chart">${chart}</div>` + bestHTML + top('artist', 'Top artists') + top('character', 'Top characters') + top('copyright', 'Top series')
     + `<p class="foot">Each ${esc(cName('fin'))} is 1 point and each ${esc(cName('ast'))} is ${WORTH.find(x => x[0] === w)[1]}. Tap a name to see those files.</p>`;
 }
@@ -2284,7 +2374,32 @@ function setBackup() {
     <div class="grp">${togCell('bkPosts', 'Include post info', 'Saves looking everything up again after restoring')}${togCell('bkKeys', 'Include API keys', 'Only if you keep the file somewhere private')}</div>
     <div class="btns"><button class="btn ghost" data-a="export">${icon('save')}Save backup</button><button class="btn ghost" data-a="import">${icon('restore')}Restore</button></div>`;
 }
-const SETP = { home: setHome, look: setLook, counters: setCounters, viewer: setViewer, privacy: setPrivacy, posts: setPosts, sources: setSources, stats: setStats, backup: setBackup };
+function setTrash() {
+  let h = pageHead('Trash');
+  if (!canChange()) return h + '<p class="note">The trash works in the app.</p>';
+  setTimeout(syncTrash, 0);
+  const L = [...Trash.list].sort((a, b) => b.t - a.t);
+  h += `<p class="note">Deleted files wait in a hidden .trash folder inside ${esc(folder.name)}. Other gallery apps don’t show it.</p>
+    <div class="grp">${segCell('trashDays', 'Delete for good after', [[7, '7 days'], [30, '30 days'], [90, '90 days'], [0, 'Never']])}</div>`;
+  if (!L.length) return h + '<p class="note" style="margin-top:14px">The trash is empty.</p>';
+  return h + `<div class="btns"><button class="btn ghost" data-a="trash-restore-all">${icon('restore')}Restore all</button><button class="btn ghost danger" data-a="trash-empty" aria-pressed="false">Empty trash</button></div>
+    <div class="grp">${L.map(e => `<div class="cell trow"><img class="tthumb" alt="" loading="lazy" src="/thumb/${encodeURIComponent(e.doc)}"><span class="lbl">${esc(e.orig || e.name)}<small>${esc(fmtB(e.size))}, deleted ${esc(ago(e.t))}</small></span><button class="ib" data-tr="restore" data-doc="${esc(e.doc)}" aria-label="Restore">${icon('restore')}</button><button class="ib" data-tr="delete" data-doc="${esc(e.doc)}" aria-pressed="false" aria-label="Delete for good">${icon('x')}</button></div>`).join('')}</div>`;
+}
+const dupThumb = it => it.doc ? '/thumb/' + encodeURIComponent(it.doc) : it.thumb || it.tiny || '';
+function setDups() {
+  const h = pageHead('Duplicates');
+  if (!canChange()) return h + '<p class="note">Finding and deleting duplicates works in the app.</p>';
+  if (Dups.busy) return h + `<p class="note" id="dstat">Reading files: ${Dups.done} of ${Dups.total}…</p>`;
+  if (!Dups.groups) { setTimeout(() => Dups.scan(), 0); return h + '<p class="note" id="dstat">Looking for duplicates…</p>'; }
+  const live = Dups.groups.map((g, i) => ({ i, g, list: g.list.filter(it => byId.get(it.id) === it) })).filter(x => x.list.length > 1);
+  if (!live.length) return h + '<p class="note">No duplicates in this folder.</p><button class="btn ghost" data-a="dups-rescan">Check again</button>';
+  const total = live.reduce((n, x) => n + Dups.extras(x.i).length, 0);
+  return h + `<p class="note">Copies of the same file, even with different names, and different files of the same Rule34 post. The biggest one in each group is kept. Tap a picture to keep that one instead. Likes and counts move to the one you keep.</p>
+    <div class="btns"><button class="btn primary" data-a="dups-all">${icon('trash')}Move ${plural(total, 'extra file', 'extra files')} to Trash</button></div>`
+    + live.map(({ i, g, list }) => { const ex = Dups.extras(i); return `<div class="dupg"><p class="sh">${g.exact ? 'Exact copies' : 'Same picture, different files'}</p><div class="dups">${list.map(it => `<button class="dupt" data-dk="${i}:${it.id}" aria-pressed="${Dups.keep.get(i) === it.id}"><img alt="" loading="lazy" src="${esc(dupThumb(it))}"><b class="keepb">Keep</b><span>${esc(it.name)}</span><small>${esc(fmtB(it.size))}${it.path ? ', ' + esc(it.path) : ''}</small></button>`).join('')}</div><button class="btn ghost" data-dg="${i}"${ex.length ? '' : ' disabled'}>Move ${ex.length} to Trash</button></div>`; }).join('')
+    + '<button class="btn ghost" data-a="dups-rescan">Check again</button>';
+}
+const SETP = { home: setHome, look: setLook, marks: setMarks, counters: setCounters, viewer: setViewer, privacy: setPrivacy, posts: setPosts, sources: setSources, stats: setStats, backup: setBackup, trash: setTrash, dups: setDups };
 const settingsHTML = page => (SETP[page] || setHome)();
 function openSettings(page = 'home') {
   const inSettings = sheetOpen && sheetCtx && sheetCtx.type === 'settings', from = inSettings ? sheetCtx.page : null;
@@ -2299,9 +2414,9 @@ function rerenderSettings() {
 }
 // Live updates while typing a counter's name or emoji, without redrawing the field being typed in.
 function counterTyped(input) {
-  const k = input.dataset.set, kind = k.slice(0, 3);
+  const k = input.dataset.set, kind = k.replace(/(Name|Emoji)$/, '');
   S.set(k, input.value);
-  const prev = $('#cprev'); if (prev) prev.innerHTML = counterPreview();
+  const prev = $('#cprev'); if (prev) prev.innerHTML = counterPreview((prev.dataset.kinds || 'fin,ast').split(','));
   if (k.endsWith('Emoji')) {
     input.parentElement.classList.toggle('on', !!S.v[k]);
     $$(`[data-set="${kind}Icon"]`, sheet).forEach(b => b.setAttribute('aria-pressed', String(!S.v[k] && S.v[kind + 'Icon'] === b.dataset.v)));
@@ -2449,21 +2564,21 @@ let scanBusy = false, lastScan = 0;
 const listKey = h => 'list:' + h.name;
 function saveListing() {
   if (folder && folder.via === 'fsa') DB.put('kv', 'list:' + folder.name, items.map(it => [it.path, it.name, it.size, it.mtime]));
-  if (folder && folder.via === 'native') DB.put('kv', 'list:native:' + folder.uri, items.map(it => [it.doc, it.path, it.name, it.size, it.mtime]));
+  if (folder && folder.via === 'native') DB.put('kv', 'list:native:' + folder.uri, items.map(it => [it.doc, it.path, it.name, it.size, it.mtime, it.parent || '']));
 }
 // In the app, Android lists the whole folder (names, sizes, dates) in one go, so there's nothing slow to wait for.
-const rowItem = r => { const it = makeItem({ name: String(r[2]), size: +r[3] || 0, lastModified: +r[4] || 0 }, String(r[1] || ''), null); it.doc = String(r[0]); return it; };
+const rowItem = r => { const it = makeItem({ name: String(r[2]), size: +r[3] || 0, lastModified: +r[4] || 0 }, String(r[1] || ''), null); it.doc = String(r[0]); it.parent = r[5] ? String(r[5]) : ''; return it; };
 async function loadNative(f) {
   closeAll();
   LS.set('lastFolder', f.name);
   const fo = { name: f.name || 'Folder', via: 'native', uri: f.uri };
   const saved = await DB.get('kv', 'list:native:' + f.uri);
-  if (Array.isArray(saved) && saved.length) { setFolder(fo, saved.map(rowItem)); lastScan = 0; rescan(false, true); return; }
+  if (Array.isArray(saved) && saved.length) { setFolder(fo, saved.map(rowItem)); Trash.load().then(autoEmptyTrash); lastScan = 0; rescan(false, true); checkShared(); return; }
   showScanning(fo.name);
   let rows;
   try { rows = await Native.call('listFolder', f.uri); } catch (e) { showWelcome({ error: `Couldn’t open ${fo.name}. Choose it again.` }); return; }
   setFolder(fo, (Array.isArray(rows) ? rows : []).map(rowItem));
-  lastScan = Date.now(); saveListing();
+  lastScan = Date.now(); saveListing(); Trash.load().then(autoEmptyTrash); checkShared();
 }
 async function loadFromHandle(h) {
   closeAll();
@@ -2530,7 +2645,7 @@ async function rescan(manual, startup) {
   } catch (e) { if (manual) toast('Couldn’t read the folder'); }
   finally { scanBusy = false; lastScan = Date.now(); }
 }
-async function rescanNative(manual, startup) {
+async function rescanNative(manual, startup, silent) {
   if (scanBusy || (!manual && !startup && Date.now() - lastScan < 20000)) return;
   scanBusy = true;
   const fo = folder;
@@ -2540,18 +2655,18 @@ async function rescanNative(manual, startup) {
     catch (e) { if (startup) showWelcome({ error: `Couldn’t open ${fo.name} anymore. Choose it again.` }); else if (manual) toast('Couldn’t read the folder'); return; }
     if (folder !== fo || !Array.isArray(rows)) return;
     const old = new Map(items.map(it => [it.doc, it])), next = [];
-    let added = 0;
+    let added = 0, filled = false;
     for (const r of rows) {
       const o = old.get(String(r[0]));
-      if (o && o.size === +r[3]) { next.push(o); old.delete(o.doc); } else { next.push(prepItem(rowItem(r))); added++; }
+      if (o && o.size === +r[3]) { if (!o.parent && r[5]) { o.parent = String(r[5]); filled = true; } next.push(o); old.delete(o.doc); } else { next.push(prepItem(rowItem(r))); added++; }
     }
     const removed = old.size;
-    if (!added && !removed) { if (manual) toast('No new files'); return; }
+    if (!added && !removed) { if (filled) saveListing(); if (manual) toast('No new files'); return; }
     for (const it of old.values()) if (it.thumb) { URL.revokeObjectURL(it.thumb); Thumbs.urls.delete(it.id); }
     items = next; byId = new Map(items.map(it => [it.id, it]));
     if (V.open) V.dirty = true; else render();
     updateCounts(); updateCheckbar(); Post.lookAll(); saveListing();
-    if (manual || !startup) toast(added ? `Added ${plural(added, 'new file', 'new files')}` : `${plural(removed, 'file', 'files')} no longer in the folder`);
+    if (!silent && (manual || !startup)) toast(added ? `Added ${plural(added, 'new file', 'new files')}` : `${plural(removed, 'file', 'files')} no longer in the folder`);
   } finally { scanBusy = false; lastScan = Date.now(); }
 }
 let firstFolder = true;
@@ -2566,6 +2681,7 @@ function setFolder(f, list) {
   Post.wasLive = lookupsLive();
   if (firstFolder) { firstFolder = false; view.tab = S.v.startTab; $$('#nav [data-tab]').forEach(b => { if (b.dataset.tab === view.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
   setTitle(); render(); scrollTo(0, 0); updateCheckbar();
+  $('#badd').hidden = !canChange();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   Post.lookAll(); Sauce.lookAll();
 }
@@ -2658,6 +2774,9 @@ $('#bsort').onclick = () => {
   openSheet(`<h3>Sort ${view.tab === 'gallery' ? 'the gallery' : view.tab === 'likes' ? 'Likes' : 'Favorites'}</h3>${opts.map(([k, l]) => `<button class="row" data-sort="${k}"><span>${l}</span>${sortOf() === k ? icon('check', 'i chk') : ''}</button>`).join('')}`, { type: 'sort' });
 };
 $('#bset').onclick = () => openSettings();
+$('#vdel').onclick = () => { if (V.cur) trashItems([V.cur]); };
+$('#vshare').onclick = () => { if (V.cur) shareItem(V.cur); };
+$('#badd').onclick = () => importFlow();
 // one tap shuffles the grid (and so the slideshow's "As shown" order); tap again for a new order
 $('#bshuffle').onclick = () => {
   for (const it of items) it.rnd = Math.random();
@@ -2687,7 +2806,7 @@ sheet.addEventListener('click', e => {
   if (st) {
     const k = st.dataset.set, raw = st.dataset.v;
     if (k === 'finIcon' || k === 'astIcon') S.set(k.slice(0, 3) + 'Emoji', '');
-    S.set(k, typeof DEF[k] === 'number' ? +raw : raw);
+    S.set(k, typeof DEF[k] === 'number' ? +raw : typeof DEF[k] === 'boolean' ? raw === 'true' : raw);
     rerenderSettings(); return;
   }
   const op = e.target.closest('[data-open]');
@@ -2696,6 +2815,18 @@ sheet.addEventListener('click', e => {
     if (it) { closeAll(); setTimeout(() => { const l = view.list.includes(it) ? view.list : [it]; openViewer(l, l.indexOf(it)); }, 60); }
     return;
   }
+  const tr = e.target.closest('[data-tr]');
+  if (tr) {
+    const ent = Trash.list.find(x => x.doc === tr.dataset.doc); if (!ent) return;
+    if (tr.dataset.tr === 'restore') restoreTrash([ent]);
+    else if (tr.getAttribute('aria-pressed') === 'true') deleteForever([ent]);
+    else { tr.setAttribute('aria-pressed', 'true'); toast('Tap again to delete it for good'); setTimeout(() => { if (tr.isConnected) tr.setAttribute('aria-pressed', 'false'); }, 3500); }
+    return;
+  }
+  const dk = e.target.closest('[data-dk]');
+  if (dk) { const [gi, id] = dk.dataset.dk.split(':').map(Number); Dups.keep.set(gi, id); rerenderSettings(); return; }
+  const dg = e.target.closest('[data-dg]');
+  if (dg) { trashDups([+dg.dataset.dg]); return; }
   const col = e.target.closest('.col');
   if (col) { const cols = col.parentElement; $$('.col', cols).forEach(c => c.setAttribute('aria-pressed', String(c === col))); cols.classList.add('sel'); $('#ctip').textContent = col.dataset.tip; return; }
   const md = e.target.closest('[data-mode]');
@@ -2719,6 +2850,7 @@ sheet.addEventListener('click', e => {
   const a = e.target.closest('[data-a]'); if (a) act(a.dataset.a, a);
 });
 sheet.addEventListener('change', e => {
+  if (e.target.id === 'nomedia') { const on = e.target.checked; e.target.checked = !on; setHidden(on); return; }
   if (e.target.matches('input.tog[data-set]')) {
     const k = e.target.dataset.set, v = e.target.dataset.inv ? !e.target.checked : e.target.checked;
     if (k === 'lock' && v) { e.target.checked = false; enableLock(); return; }
@@ -2729,7 +2861,7 @@ sheet.addEventListener('change', e => {
   if (e.target.id === 'ssLoop') { SS.cfg.loop = e.target.checked; SS.save(); }
 });
 sheet.addEventListener('input', e => {
-  if (e.target.matches('input[type="text"][data-set]')) { counterTyped(e.target); return; }
+  if (e.target.matches('input[type="text"][data-set]')) { if (/^(fin|ast|like|fav)(Name|Emoji)$/.test(e.target.dataset.set)) counterTyped(e.target); else S.set(e.target.dataset.set, e.target.value); return; }
   if (e.target.id === 'ssSecs') { SS.per().secs = +e.target.value; SS.save(); $('#ssSecsVal').textContent = fmtSecs(+e.target.value); }
 });
 function act(name) {
@@ -2742,7 +2874,18 @@ function act(name) {
     case 'relookup': if (it) { Post.map.delete(it.key); DB.del('post', it.key); Post.want(it, 0); sheet.innerHTML = infoHTML(it); } break;
     case 'settings': openSettings('posts'); break;
     case 'set-back': if (sheetDepth > 1) popLayer(); else { openSheet(settingsHTML('home'), { type: 'settings', page: 'home' }); scrim.firstElementChild.scrollTop = 0; } break;
-    case 'demo-fin': case 'demo-ast': { const b = $(`[data-a="${name}"]`, sheet); if (b) celebrate(b, name.slice(5)); } break;
+    case 'demo-fin': case 'demo-ast': case 'demo-like': case 'demo-fav': { const b = $(`[data-a="${name}"]`, sheet); if (b) celebrate(b, name.slice(5)); } break;
+    case 'trash-one': if (it) trashItems([it]); break;
+    case 'add-files': closeSheet(); setTimeout(importFlow, 250); break;
+    case 'regrant': regrant(ctx && ctx.then); break;
+    case 'trash-restore-all': restoreTrash([...Trash.list]); break;
+    case 'trash-empty': {
+      const b = $('[data-a="trash-empty"]', sheet);
+      if (b && b.getAttribute('aria-pressed') === 'true') deleteForever([...Trash.list]);
+      else if (b) { b.setAttribute('aria-pressed', 'true'); b.textContent = `Tap again to delete ${plural(Trash.list.length, 'file', 'files')} for good`; setTimeout(() => { if (b.isConnected) { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Empty trash'; } }, 3500); }
+    } break;
+    case 'dups-all': trashDups(Dups.groups ? Dups.groups.map((g, i) => i) : []); break;
+    case 'dups-rescan': Dups.groups = null; rerenderSettings(); break;
     case 'sauce-one': if (it) { Sauce.want(it, true); refreshInfo(it); } break;
     case 'open-sources': openSettings('sources'); break;
     case 'sauce-save': saveSauceKey(); break;
@@ -2782,7 +2925,7 @@ document.addEventListener('visibilitychange', () => {
   else { rescan(false); Awake.refresh(); }
 });
 let rsT = 0;
-addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { document.documentElement.style.setProperty('--cols', gridCols()); if (!$('#welcome').hidden) drawSky(); if (V.open) { clampZoom(); applyZoom(false); } }, 150); });
+addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { document.documentElement.style.setProperty('--cols', gridCols()); if (S.v.stars) drawBgSky(); if (!$('#welcome').hidden) drawSky(); if (V.open) { clampZoom(); applyZoom(false); } }, 150); });
 
 /* pinch the grid with two fingers to change how many tiles fit in a row */
 {
@@ -2802,6 +2945,222 @@ function setCols(n, at) {
   const go = () => { S.set('cols', n); if (tile && tile.isConnected) scrollBy(0, tile.getBoundingClientRect().top - top); };
   if (document.startViewTransition && !reduced) document.startViewTransition(go); else go();
   buzz('tick');
+}
+let bgSkyKey = '';
+function drawBgSky() {   // a still night sky in the theme's colours, behind the grid
+  const c = $('#bgsky'), W = innerWidth, H = innerHeight, key = `${W}x${H}:${S.v.theme}`;
+  if (bgSkyKey === key) return;
+  bgSkyKey = key;
+  const dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const css = getComputedStyle(document.documentElement), col = n => css.getPropertyValue(n).trim();
+  const grad = g.createRadialGradient(W / 2, H * 1.15, 0, W / 2, H * 1.15, Math.max(W, H) * 1.05);
+  grad.addColorStop(0, col('--sky0')); grad.addColorStop(.35, col('--sky1')); grad.addColorStop(.62, col('--sky2')); grad.addColorStop(1, col('--night'));
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  let seed = 7771; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0, n = Math.round(W * H / 2600); i < n; i++) {
+    const x = r() * W, y = r() * H, rad = r() < .06 ? .9 + r() * .7 : .3 + r() * .55;
+    g.globalAlpha = .25 + r() * .55; g.fillStyle = r() < .14 ? '#ffe8b8' : '#dfe6ff';
+    g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 1;
+}
+
+/* ---------- trash: in the app, deleted files move to a hidden .trash folder inside the chosen folder ---------- */
+const Trash = {
+  list: [], uri: '',
+  async load() { this.uri = folder && folder.via === 'native' ? folder.uri : ''; this.list = this.uri ? ((await DB.get('kv', 'trash:' + this.uri)) || []) : []; },
+  save() { if (this.uri) DB.put('kv', 'trash:' + this.uri, this.list); },
+  add(e) { this.list.push(e); this.save(); },
+  drop(docs) { const d = new Set(docs); this.list = this.list.filter(x => !d.has(x.doc)); this.save(); },
+};
+const ago = t => { const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
+const canChange = () => NATIVE && !!folder && folder.via === 'native';
+// Folders chosen before this version only gave the app permission to read; deleting and hiding need it to write.
+function ensureWrite(then) {
+  if (!canChange()) { toast('Deleting and hiding work in the app'); return false; }
+  if (appInfo().canWrite) return true;
+  openSheet(`<h3>Allow changes to this folder</h3><p class="note">To delete files or hide the folder, Night Gallery needs permission to change ${esc(folder.name)}. The folder picker opens right at it: tap Use this folder, then Allow.</p><div class="btns"><button class="btn primary" data-a="regrant">Choose the folder</button></div>`, { type: 'regrant', then });
+  return false;
+}
+async function regrant(then) {
+  closeSheet();
+  let f = null;
+  try { f = await Native.call('pickFolder'); } catch (e) { /* no picker */ }
+  if (!f || !f.uri) return;
+  if (f.uri !== folder.uri) { loadNative(f); return; }
+  if (!appInfo().canWrite) { toast('The app still can’t change this folder'); return; }
+  toast('Done. The app can change this folder now.');
+  if (then) setTimeout(then, 300);
+}
+function dropItem(it) {
+  if (sheetCtx && sheetCtx.it === it) closeSheet();
+  items = items.filter(x => x !== it); byId.delete(it.id); Thumbs.visible.delete(it.id);
+  if (it.thumb) { URL.revokeObjectURL(it.thumb); Thumbs.urls.delete(it.id); it.thumb = null; }
+  updateCounts(); updateCheckbar(); saveListing(); scheduleRender();
+  if (!V.open) return;
+  const k = V.list.indexOf(it); if (k < 0) return;
+  V.list.splice(k, 1);
+  if (!V.list.length) { closeAll(); return; }
+  if (k < V.i) V.i--;
+  V.i = Math.min(V.i, V.list.length - 1);
+  V.slots.forEach(clearSlot); fillAll();
+}
+async function trashItems(list, opts = {}) {
+  if (!list.length || !ensureWrite(() => trashItems(list, opts))) return 0;
+  const moved = [];
+  for (const it of list) {
+    try {
+      const r = await Native.call('trash', it.doc, it.parent || '');
+      const e = { doc: String(r.doc), name: String(r.name), orig: it.name, path: it.path, parent: it.parent || '', key: it.key, size: it.size, mtime: it.mtime, t: Date.now() };
+      Trash.add(e); moved.push(e); dropItem(it);
+    } catch (err) { /* stays where it was */ }
+  }
+  if (!moved.length) { toast('Couldn’t move that to the trash'); return 0; }
+  const what = opts.msg ? opts.msg(moved.length) : moved.length === 1 ? 'Moved to Trash' : `Moved ${moved.length} files to Trash`;
+  toast(moved.length < list.length ? `${what}. ${list.length - moved.length} couldn’t be moved.` : what, 'Undo', () => restoreTrash(moved));
+  rerenderSettings();
+  return moved.length;
+}
+async function restoreTrash(list) {
+  if (!list.length || !ensureWrite(() => restoreTrash(list))) return 0;
+  const back = [];
+  for (const e of list) { try { await Native.call('restore', e.doc, e.parent || '', e.orig || e.name); back.push(e.doc); } catch (err) { /* stays in the trash */ } }
+  Trash.drop(back);
+  if (back.length) { await rescanNative(false, true, true); toast(back.length === 1 ? 'Restored' : `Restored ${back.length} files`); }
+  else toast('Couldn’t restore that');
+  rerenderSettings();
+  return back.length;
+}
+async function deleteForever(list, quiet) {
+  if (!list.length || !ensureWrite(() => deleteForever(list, quiet))) return 0;
+  let gone = [];
+  try { gone = (await Native.call('deleteDocs', JSON.stringify(list.map(e => e.doc)))) || []; } catch (e) { gone = []; }
+  Trash.drop(gone);
+  for (const e of list) if (gone.includes(e.doc) && !items.some(x => x.key === e.key)) DB.del('thumb', e.key + '|' + e.mtime);
+  if (!quiet) toast(gone.length ? (gone.length === 1 ? 'Deleted for good' : `Deleted ${gone.length} files for good`) : 'Couldn’t delete that');
+  rerenderSettings();
+  return gone.length;
+}
+async function autoEmptyTrash() {
+  const d = S.v.trashDays;
+  if (!d || !canChange() || !appInfo().canWrite) return;
+  const old = Trash.list.filter(e => Date.now() - e.t > d * 864e5);
+  if (old.length) await deleteForever(old, true);
+}
+// The trash page shows what's really in .trash, even files put there some other way.
+async function syncTrash() {
+  let rows; try { rows = await Native.call('listTrash'); } catch (e) { return; }
+  if (!Array.isArray(rows)) return;
+  const there = new Map(rows.map(r => [String(r[0]), r])), kept = Trash.list.filter(e => there.has(e.doc)), known = new Set(kept.map(e => e.doc));
+  let changed = kept.length !== Trash.list.length;
+  for (const [doc, r] of there) if (!known.has(doc)) { kept.push({ doc, name: String(r[1]), orig: String(r[1]), path: '', parent: '', key: r[1] + '|' + r[2], size: +r[2] || 0, mtime: +r[3] || 0, t: +r[3] || Date.now() }); changed = true; }
+  if (changed) { Trash.list = kept; Trash.save(); if (sheetCtx && sheetCtx.page === 'trash') rerenderSettings(); }
+}
+
+/* ---------- duplicates: same contents (by MD5), or different files of the same Rule34 post ---------- */
+const Dups = {
+  busy: false, groups: null, done: 0, total: 0, keep: new Map(),
+  hash(it) { return it.md5 || it.calc || ''; },
+  async scan() {
+    if (this.busy) return;
+    this.busy = true; this.groups = null; this.keep.clear();
+    try {
+      const vis = items.filter(it => !it.hidden), need = vis.filter(it => !this.hash(it));
+      this.total = need.length; this.done = 0; this.progress();
+      for (const it of need) {
+        try { const h = it.doc ? await Native.call('md5', it.doc) : await md5Of(await fileOf(it)); if (/^[0-9a-f]{32}$/.test(h || '')) it.calc = h; } catch (e) { /* skipped */ }
+        this.done++; if (this.done % 4 === 0 || this.done === this.total) this.progress();
+      }
+      const up = new Map(vis.map(it => [it, it]));
+      const find = x => { while (up.get(x) !== x) { up.set(x, up.get(up.get(x))); x = up.get(x); } return x; };
+      const seen = new Map();
+      for (const it of vis) {
+        const h = this.hash(it), c = Post.get(it);
+        for (const k of [h ? 'h' + h : '', c && c.s === 'ok' ? 'p' + c.p.id : '']) {
+          if (!k) continue;
+          if (seen.has(k)) { const a = find(it), b = find(seen.get(k)); if (a !== b) up.set(a, b); } else seen.set(k, it);
+        }
+      }
+      const groups = new Map();
+      for (const it of vis) { const r = find(it); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(it); }
+      this.groups = [...groups.values()].filter(l => l.length > 1).map(list => {
+        list.sort((a, b) => b.size - a.size || points(b) - points(a) || a.name.length - b.name.length);
+        return { list, exact: list.every(it => this.hash(it) === this.hash(list[0]) && it.size === list[0].size) };
+      }).sort((a, b) => (b.exact - a.exact) || b.list.length - a.list.length);
+      this.groups.forEach((g, i) => this.keep.set(i, g.list[0].id));
+    } finally { this.busy = false; }
+    if (sheetCtx && sheetCtx.type === 'settings' && sheetCtx.page === 'dups') rerenderSettings();
+  },
+  progress() { const el = document.getElementById('dstat'); if (el) el.textContent = `Reading files: ${this.done} of ${this.total}…`; },
+  extras(i) { const g = this.groups && this.groups[i], k = this.keep.get(i); return g ? g.list.filter(it => it.id !== k && byId.get(it.id) === it) : []; },
+};
+// Likes, favorites and counts of the copies being removed carry over to the one that stays.
+function mergeInto(keep, extras) {
+  const out = { ...M(keep) };
+  let changed = false;
+  for (const it of extras) {
+    const x = M(it);
+    if (x.like || x.fav || x.fin || x.ast) changed = true;
+    if (x.like && !out.like) out.like = x.like;
+    if (x.fav && !out.fav) out.fav = x.fav;
+    out.fin += x.fin; out.ast += x.ast; out.finAt = Math.max(out.finAt, x.finAt); out.astAt = Math.max(out.astAt, x.astAt);
+  }
+  if (!changed) return;
+  setMeta(keep, out);
+  for (const it of extras) if (it.key !== keep.key && meta.has(it.key)) { meta.delete(it.key); DB.del('meta', it.key); }
+}
+async function trashDups(idx) {
+  if (!ensureWrite(() => trashDups(idx))) return;
+  const all = [];
+  for (const i of idx) { const ex = Dups.extras(i), keep = byId.get(Dups.keep.get(i)); if (!ex.length || !keep) continue; mergeInto(keep, ex); all.push(...ex); }
+  if (all.length) await trashItems(all, { msg: n => `Moved ${plural(n, 'duplicate', 'duplicates')} to Trash` });
+}
+
+/* ---------- adding files from anywhere, and sharing them out ---------- */
+async function importFlow() {
+  if (!ensureWrite(importFlow)) return;
+  let r = null;
+  try { r = await Native.call('importFiles', S.v.importMove); } catch (e) { toast('Couldn’t open the file picker'); return; }
+  if (r) afterImport(r, S.v.importMove);
+}
+async function importShared() {
+  if (!canChange()) { toast('Choose your folder first. The shared files get saved after that.'); return; }
+  if (!ensureWrite(importShared)) return;
+  let r = null;
+  try { r = await Native.call('importShared'); } catch (e) { toast('Couldn’t save the shared files'); return; }
+  if (r) afterImport(r, false);
+}
+function checkShared() { if (NATIVE && +Native.sync('pendingShared') > 0) setTimeout(importShared, 400); }
+async function afterImport(r, moved) {
+  const n = +r.added || 0, gone = +r.removed || 0, bad = +r.failed || 0;
+  if (n) { await rescanNative(false, true, true); if (view.tab === 'gallery' && (view.sort.gallery || 'new') === 'new') scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); }
+  let msg = n ? (n === 1 ? 'Added 1 file' : `Added ${n} files`) : 'Nothing was added';
+  if (moved && n) {
+    if (gone === n) msg += n === 1 ? ' and removed it from where it was' : ' and removed them from where they were';
+    else if (gone) msg += `. ${n - gone} couldn’t be removed from where ${n - gone === 1 ? 'it was' : 'they were'}, so copies stayed there`;
+    else msg += n === 1 ? '. The original couldn’t be removed, so a copy stayed where it was' : '. The originals couldn’t be removed, so copies stayed where they were';
+  }
+  if (bad) msg += `. ${plural(bad, 'file', 'files')} couldn’t be added`;
+  toast(msg + '.');
+}
+async function shareItem(it) {
+  if (NATIVE) { Native.fire('share', it.doc); return; }
+  try {
+    const f = await fileOf(it), file = f instanceof File ? f : new File([f], it.name, { type: f.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] });
+    else toast('This browser can’t share files');
+  } catch (e) { if (e && e.name !== 'AbortError') toast('Couldn’t share that'); }
+}
+
+/* ---------- hiding the folder from other gallery apps (.nomedia) ---------- */
+async function setHidden(on) {
+  if (!ensureWrite(() => setHidden(on))) return;
+  try {
+    await Native.call('setNoMedia', on);
+    toast(on ? 'Hidden from the phone’s gallery. It can take a minute to update.' : 'Back in the phone’s gallery. It can take a minute to update.');
+  } catch (e) { toast('Couldn’t change that'); }
+  rerenderSettings();
 }
 async function enableLock() {
   let ok = false;

@@ -20,3 +20,10 @@ repo should stay private.
 1. Choose the folder with your files.
 2. Settings > Post info: paste the line from rule34.xxx > My Account > Options > API Access Credentials.
 3. Optional: Settings > Find sources: paste a free SauceNAO API key to find where files not on Rule34 came from.
+
+## Getting files in and out
+
+- The + button at the top adds files from anywhere on the phone (moved by default, copied if you prefer).
+- Share > Night Gallery from any app saves the file into the folder without leaving that app.
+- The share button in the viewer sends a file to another app, since hidden folders don't show up in other apps' pickers.
+- Deleted files go to a hidden .trash folder and can be restored from Settings > Trash.

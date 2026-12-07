@@ -222,6 +222,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        event("pause", "{}");   // the page notes when you left (the week challenge's 10 minutes away)
         web.onPause();
     }
 

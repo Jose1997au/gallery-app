@@ -773,6 +773,51 @@ html.starry { background: var(--night); }
 .stash .stbar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ffcf4d, #ffe9a3); }
 .stash.t4 { border-color: rgba(255, 207, 77, .55); box-shadow: 0 0 22px rgba(255, 207, 77, .18); }
 .vnote { margin: 8px 6px 0; color: var(--mist); font-size: 12.5px; line-height: 1.4; }
+/* how hard */
+.seg.diffs { margin-top: 14px; }
+.seg.diffs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 54px; line-height: 1.15; }
+.seg.diffs small { color: var(--mist); font-size: 11.5px; font-weight: 500; }
+.seg.diffs button[aria-pressed="true"] small { color: inherit; opacity: .75; }
+.dnote { min-height: 2.9em; margin-top: 10px; }
+/* the bounty */
+.bounty { position: relative; display: flex; align-items: center; gap: 12px; margin: 0 0 8px; padding: 10px; overflow: hidden; border-radius: 16px; background: color-mix(in srgb, var(--rc) 12%, rgba(255, 255, 255, .04)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--rc) 60%, transparent); }
+.bounty .vblur { position: relative; flex: none; width: 46px; height: 46px; overflow: hidden; border-radius: 11px; background: var(--dusk2); }
+.bounty > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bounty b { font-size: 14.5px; } .bounty small { color: var(--mist); font-size: 12.5px; }
+/* Safe cracker */
+.sf { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--sc) 70%, #fff), var(--sc) 55%, color-mix(in srgb, var(--sc) 60%, #000)); color: #1a1430; font-size: 14px; font-weight: 800; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.sf.vac { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18); }
+.safel { display: flex; flex-direction: column; gap: 6px; max-height: 38vh; margin: 12px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.safel li { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 14px; background: rgba(255, 255, 255, .05); }
+.safel li .sf { width: 30px; height: 30px; font-size: 12.5px; }
+.pegs { display: grid; grid-template-columns: repeat(3, 10px); gap: 3px; margin-left: auto; }
+.pg { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.pg.gold { background: #ffcf4d; box-shadow: 0 0 6px rgba(255, 207, 77, .7); } .pg.silver { background: #dfe5f2; }
+.safecur { display: flex; justify-content: center; gap: 8px; margin: 14px 0 10px; }
+.safecur .sf { width: 42px; height: 42px; font-size: 16px; }
+.safek { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.safek .sf { width: 44px; height: 44px; font-size: 16px; }
+.safeend { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 16px 0 4px; text-align: center; }
+.safeend b { font-size: 19px; } .safeend.won b { color: #ffe08a; } .safeend small { color: var(--mist); font-size: 14px; }
+.safecode { display: flex; gap: 6px; margin-top: 6px; }
+/* Memory */
+.memg { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 7px; margin-top: 12px; perspective: 900px; }
+.mc { position: relative; aspect-ratio: 3 / 4; padding: 0; border-radius: 12px; transform-style: preserve-3d; transition: transform .35s cubic-bezier(.3, .1, .2, 1); }
+.mc.up, .mc.got { transform: rotateY(180deg); }
+.mb, .mf { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 12px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.mb { background: radial-gradient(circle at 50% 42%, #2b3474, #0b0e1e 72%); box-shadow: inset 0 0 0 2px #c9d1e6; color: rgba(255, 224, 138, .6); }
+.mb .i { width: 22px; height: 22px; }
+.mf { transform: rotateY(180deg); background: color-mix(in srgb, var(--mc) 16%, #10142c); box-shadow: inset 0 0 0 2px var(--mc); color: var(--mc); }
+.mf .i { width: 30px; height: 30px; }
+.mc.got .mf { box-shadow: inset 0 0 0 2px var(--mc), 0 0 14px color-mix(in srgb, var(--mc) 55%, transparent); }
+/* Puzzle */
+.puz { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; width: min(100%, 360px); aspect-ratio: 1; margin: 12px auto 0; padding: 3px; border-radius: 14px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rc) 70%, transparent); }
+.pz { aspect-ratio: 1; padding: 0; border-radius: 6px; background-size: calc(var(--n) * 100%) calc(var(--n) * 100%); background-repeat: no-repeat; transition: filter .8s; }
+.pz.hole { background: rgba(0, 0, 0, .25); }
+.puz.veiled .pz:not(.hole) { filter: blur(4px) saturate(1.15) brightness(.9); }
+.puz.solved { display: block; padding: 0; overflow: hidden; animation: pzwin .6s cubic-bezier(.2, 1.3, .4, 1); }
+.puz.solved img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@keyframes pzwin { from { transform: scale(.94); } }
 /* ⋯ for a file */
 .fmhead { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
 .fmhead > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -1133,6 +1178,8 @@ html[data-glass="on"] #nav, html:not([data-glass="off"]) #nav { width: min(calc(
   <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4.5 4"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M10.2 9.2v5.6l4.6-2.8z"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-safe" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="15" rx="2.5"/><circle cx="12" cy="11.5" r="3.6"/><path d="M12 7.9v1.4M15.6 11.5h-1.4M7 19v1.5M17 19v1.5"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M5 8.5h3.1a2.1 2.1 0 1 1 3.8 0H15v3.1a2.1 2.1 0 1 1 0 3.8V19h-3.1a2.1 2.1 0 1 0-3.8 0H5v-3.6a2.1 2.1 0 1 0 0-3.8z"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4.5V8h3.5"/></symbol>
   <symbol id="i-assist" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3.1 2.55"/><path d="M8.2 12.4l2.6 2.6 5-5.2"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
@@ -2026,7 +2073,7 @@ function refreshTile(it) {
 function emptyHTML() {
   if (!items.length) return `<div class="empty">${icon('folder', 'i glyph')}<h2>No images, GIFs or videos here</h2><p>${esc(folder ? folder.name : 'This folder')} doesn't have any files the gallery can show.</p><button class="btn primary" data-a="change-folder">Choose a different folder</button></div>`;
   if (view.q.trim()) return `<div class="empty">${icon('search', 'i glyph')}<h2>Nothing matches “${esc(view.q.trim())}”</h2><p>Search looks at file names, folder names and the post's tags.</p></div>`;
-  if (view.kind === 'irl') return `<div class="empty">${icon('video', 'i glyph')}<h2>Nothing in IRL ${view.tab === 'gallery' ? 'yet' : 'here'}</h2><p>Real-life photos and videos land here on their own, kept apart from everything else. If the app misses one, open it and use ${icon('more', 'i inl')} then Move to IRL. A folder named IRL works too.</p></div>`;
+  if (view.kind === 'irl') return `<div class="empty">${icon('video', 'i glyph')}<h2>Nothing in IRL ${view.tab === 'gallery' ? 'yet' : 'here'}</h2><p>Real-life videos land here on their own, kept apart from everything else. If the app misses one, open it and use ${icon('more', 'i inl')} then Move to IRL. A folder named IRL works too.</p></div>`;
   if (view.tab === 'likes') return `<div class="empty">${cIcon('like', false, 'i glyph')}<h2>${cName('like') === 'Likes' ? 'Nothing liked yet' : `Nothing in ${esc(cName('like'))} yet`}</h2><p>Open anything and tap ${S.v.likeEmoji || S.v.likeIcon !== 'heart' ? 'its button' : 'the heart'}. It shows up here.</p></div>`;
   if (view.tab === 'favs') return `<div class="empty">${cIcon('fav', false, 'i glyph')}<h2>${cName('fav') === 'Favorites' ? 'No favorites yet' : `Nothing in ${esc(cName('fav'))} yet`}</h2><p>Open anything and tap ${S.v.favEmoji || S.v.favIcon !== 'star' ? 'its button' : 'the star'} to keep it here.</p></div>`;
   return `<div class="empty">${icon('image', 'i glyph')}<h2>Nothing to show</h2><p>Try another filter.</p></div>`;
@@ -3340,7 +3387,7 @@ const Sauce = {
 };
 function refreshInfo(it) { if (sheetCtx && sheetCtx.type === 'info' && sheetCtx.it === it) sheet.innerHTML = moreLikeHTML(it) + infoHTML(it); }
 
-/* ---------- IRL: real-life photos and videos, kept apart from everything else ---------- */
+/* ---------- IRL: real-life videos, kept apart from everything else (never images or GIFs) ---------- */
 // How much a picture looks like a photo rather than a drawing or a 3D render: photos keep a little grain in their
 // smooth areas; drawings and renders are clean, with big flat patches. -2 (drawn) to 2 (a photo).
 function photoScore(d, W) {
@@ -3385,13 +3432,14 @@ const IRL = {
   score(F) { return F.name + F.dur + (F.frame || 0) + (F.notOn ? 1 : 0); },
   need: it => it.kind === 'video' ? 2.5 : 3.5,   // pictures need more to go on than videos
   auto(it) {
+    if (it.kind !== 'video') return false;   // IRL is videos only: never images or GIFs
     const F = this.facts(it);
     if (F.dir) return true;
     if (it.kind === 'gif' || F.posted || F.art) return false;
     if (F.frame == null && F.name < 2) return false;   // when the name says little, wait for a look at the picture
     return this.score(F) >= this.need(it);
   },
-  decide(it) { const o = (meta.get(it.key) || {}).irl; return o === true || o === false ? o : this.auto(it); },
+  decide(it) { if (it.kind !== 'video') return false; const o = (meta.get(it.key) || {}).irl; return o === true || o === false ? o : this.auto(it); },
   update(it, quiet) {
     const was = !!it.irl; it.irl = this.decide(it);
     if (!quiet && was !== it.irl) { Vault.rc = null; scheduleRender(); updateCounts(); }
@@ -3399,7 +3447,7 @@ const IRL = {
     return was !== it.irl;
   },
   want(it) {   // look at the picture only when it could change the answer
-    if (it.hidden || it.kind === 'gif' || this.scan.has(it.key) || this.qs.has(it.key)) return;
+    if (it.hidden || it.kind !== 'video' || this.scan.has(it.key) || this.qs.has(it.key)) return;
     const o = (meta.get(it.key) || {}).irl; if (o === true || o === false) return;
     const F = this.facts(it); if (F.dir || F.posted || F.art) return;
     const d = this.score(F) - this.need(it); if (d <= -2 || d > 2) return;
@@ -3437,6 +3485,7 @@ const IRL = {
     return photoScore(g.getImageData(0, 0, W, W).data, W);
   },
   why(it) {   // the reasons, in words
+    if (it.kind !== 'video') return 'Only videos go in IRL.';
     const o = (meta.get(it.key) || {}).irl;
     if (o === true) return 'You put it in IRL.';
     if (o === false) return 'You took it out of IRL.';
@@ -3445,7 +3494,7 @@ const IRL = {
     if (F.posted) return 'It’s on Rule34, so it stays with everything else.';
     if (F.art) return 'SauceNAO found it on an art site.';
     if (it.kind === 'gif') return 'GIFs stay with everything else.';
-    if (F.name >= 3) yes.push('a phone or camera name'); else if (F.name >= 1) yes.push('a name in words'); else if (F.name <= -2) no.push(F.name <= -4 ? 'a Rule34-style name' : 'a post-style name');
+    if (F.name >= 3) yes.push('a phone or camera name'); else if (F.name >= 1) yes.push('a name in words'); else if (F.name <= -2) no.push(F.name <= -2.5 ? 'a Rule34-style name' : 'a post number for a name');
     if (F.dur > 0) yes.push(`${fmtT(it.dur)} long`); else if (F.dur < 0) no.push('very short');
     if (F.frame != null) { if (F.frame >= .5) yes.push('looks like a photo'); else if (F.frame <= -.5) no.push('looks drawn or rendered'); }
     if (F.notOn) yes.push('not on Rule34');
@@ -3459,8 +3508,8 @@ function fileMenu(it) {
   const r = Vault.rarity(it), o = (meta.get(it.key) || {}).irl, mine = UTag.of(it), src = tileSrc(it);
   openSheet(`<div class="fmhead"><span class="fmpic r-${r}">${src ? `<img alt="" src="${esc(src)}">` : icon(it.kind === 'video' ? 'video' : 'image')}</span><div><b>${esc(cardTitle(it))}</b><small>${esc([RARITY[r].name, it.kind === 'video' ? `Video${it.dur ? `, ${fmtT(it.dur)}` : ''}` : it.kind === 'gif' ? 'GIF' : 'Image', it.irl ? 'In IRL' : ''].filter(Boolean).join('. '))}</small></div></div>
     <div class="grp">
-      <button class="cell" data-fm="irl"><span class="ci" style="--cc:#e07a5f">${icon('video')}</span><span class="lbl">${it.irl ? 'Move out of IRL' : 'Move to IRL'}${sub(IRL.why(it))}</span></button>
-      ${o === true || o === false ? `<button class="cell" data-fm="irl-auto"><span class="ci" style="--cc:#7a8bb5">${icon('reset')}</span><span class="lbl">Let the app decide${sub(IRL.auto(it) ? 'It would put this in IRL' : 'It would keep this with everything else')}</span></button>` : ''}
+      ${it.kind === 'video' ? `<button class="cell" data-fm="irl"><span class="ci" style="--cc:#e07a5f">${icon('video')}</span><span class="lbl">${it.irl ? 'Move out of IRL' : 'Move to IRL'}${sub(IRL.why(it))}</span></button>` : ''}
+      ${it.kind === 'video' && (o === true || o === false) ? `<button class="cell" data-fm="irl-auto"><span class="ci" style="--cc:#7a8bb5">${icon('reset')}</span><span class="lbl">Let the app decide${sub(IRL.auto(it) ? 'It would put this in IRL' : 'It would keep this with everything else')}</span></button>` : ''}
       <button class="cell" data-fm="tag"><span class="ci" style="--cc:#5b8def">${icon('tag')}</span><span class="lbl">Add a tag${sub(mine.length ? `Yours: ${mine.map(pretty).join(', ')}` : 'Pick one you have, or make a new one')}</span></button>
       <button class="cell" data-fm="info"><span class="ci" style="--cc:#3fa7d6">${icon('info')}</span><span class="lbl">Post info</span></button>
     </div>
@@ -3494,7 +3543,7 @@ sheet.addEventListener('click', e => {
   e.stopPropagation();
   const it = sheetCtx.it; if (!it) return;
   switch (b.dataset.fm) {
-    case 'irl': { const to = !it.irl; setMeta(it, { irl: to }); Sfx.play('pick'); toast(to ? 'Moved to IRL' : 'Moved out of IRL', 'Undo', () => { setMeta(it, { irl: null }); }); fileMenu(it); break; }
+    case 'irl': { if (it.kind !== 'video') return; const to = !it.irl; setMeta(it, { irl: to }); Sfx.play('pick'); toast(to ? 'Moved to IRL' : 'Moved out of IRL', 'Undo', () => { setMeta(it, { irl: null }); }); fileMenu(it); break; }
     case 'irl-auto': setMeta(it, { irl: null }); Sfx.play('tap'); toast(it.irl ? 'The app put it in IRL' : 'The app keeps it with everything else'); fileMenu(it); break;
     case 'tag': tagSheet(it); break;
     case 'back': fileMenu(it); break;
@@ -5200,13 +5249,17 @@ function renderHome() {
     near.splice(8);
     for (const e of near) if (e.cover) used.add(e.cover.id);
   }
-  const irlList = items.filter(it => it.irl && !it.hidden && !held(it) && !Vault.sealed(it)).sort((a, b) => b.mtime - a.mtime).slice(0, 20);
+  const vpos = LS.get('vpos', {}) || {}, posOf = it => +vpos[it.key] || 0;
+  const irlList = items.filter(it => it.irl && !it.hidden && !held(it) && !Vault.sealed(it)).sort((a, b) => (posOf(b) > 0) - (posOf(a) > 0) || b.mtime - a.mtime).slice(0, 20);
+  const vcont = items.filter(it => it.kind === 'video' && !it.irl && !it.hidden && !held(it) && !Vault.sealed(it) && posOf(it) > 0 && !Week.away(it)).sort((a, b) => Object.keys(vpos).indexOf(b.key) - Object.keys(vpos).indexOf(a.key)).slice(0, 12);
+  const left = it => { const t = posOf(it); return t ? (it.dur > t ? `${fmtT(it.dur - t)} left` : `At ${fmtT(t)}`) : ''; };
   main.innerHTML = `<div class="home">${hero}
     ${weekCard()}${vaultCard()}
     ${row('unl', 'Just unlocked', unl, { label: it => RARITY[Vault.rarity(it)].name, cls: it => `r-${Vault.rarity(it)}` })}
     ${near.length ? `<section class="hrow"><h3><span>Almost there<small>Finish a set for 3 keys</small></span></h3><div class="hscroll">${near.map(e => { const src = e.cover ? tileSrc(e.cover) : ''; return `<button class="setc" data-group="${esc(e.t)}"${e.cover ? ` data-hid="${e.cover.id}"` : ''}><span class="sp"><img alt=""${src ? ` src="${esc(src)}"` : ''}></span><b>${esc(pretty(e.t))}</b><small>${e.open} of ${e.n} unlocked</small><span class="qbar" aria-hidden="true"><i style="width:${(e.open / e.n * 100).toFixed(0)}%"></i></span></button>`; }).join('')}</div></section>` : ''}
+    ${row('vcont', 'Continue watching', vcont, { label: left })}
     ${row('cont', 'Pick up where you left off', cont)}
-    ${row('irl', 'IRL', irlList, { all: 'data-a="irl-tab"', sub: 'From your IRL folder' })}
+    ${row('irl', 'IRL', irlList, { all: 'data-a="irl-tab"', sub: 'Real-life videos', label: left })}
     ${row('today', 'Picked for today', today, { label: it => M(it).fav ? '★' : '' })}
     ${row('otd', 'On this day', otd, { label: ago })}
     ${more.map((e, k) => { view.home.tags['m' + k] = e.t; return row('m' + k, e.title, e.files, { sub: TY[e.ty], all: `data-group="${esc(e.t)}"` }); }).join('')}
@@ -5888,6 +5941,10 @@ const QUESTS = {   // five a day
   lock3: { text: 'Pick 3 locks in one go', goal: 3, max: true, keys: 3 },
   rain30: { text: 'Catch 30 keys in one Key rain', goal: 30, max: true, keys: 3 },
   hold40: { text: 'Save up 40 keys', goal: 40, max: true, keys: 3 },
+  safe1: { text: 'Crack a safe', goal: 1, keys: 2 },
+  mem1: { text: 'Finish a Memory game', goal: 1, keys: 2 },
+  puz1: { text: 'Solve a puzzle', goal: 1, keys: 3 },
+  hard1: { text: 'Win a game on Hard', goal: 1, keys: 3 },
 };
 const WQUESTS = {   // three a week, from Monday
   wunlock: { text: 'Unlock 40 files', goal: 40, keys: 8 },
@@ -5901,6 +5958,8 @@ const WQUESTS = {   // three a week, from Monday
   wrain: { text: 'Catch 200 keys in Key rain', goal: 200, keys: 6 },
   wscratch: { text: 'Scratch 8 cards', goal: 8, keys: 6 },
   whoard: { text: 'Reach Hoarder: 120 keys saved', goal: 120, max: true, keys: 10 },
+  whard: { text: 'Win 5 games on Hard', goal: 5, keys: 10 },
+  wpuz: { text: 'Solve 5 puzzles', goal: 5, keys: 8 },
 };
 const ACH = [   // once each
   ...[[10, 5], [50, 10], [100, 15], [250, 20], [500, 30], [1000, 50], [2500, 80]].map(([g, k]) => ({ id: 'u' + g, text: `Unlock ${g} files`, goal: g, keys: k, of: v => v.unlocked })),
@@ -5922,14 +5981,19 @@ const ACH = [   // once each
   { id: 'rain60', text: 'Catch 60 keys in one Key rain', goal: 60, keys: 10, of: v => v.stats.rainBest },
   { id: 'hoard60', text: 'Save up 60 keys', goal: 60, keys: 5, of: v => v.stats.maxKeys },
   { id: 'hoard250', text: 'Save up 250 keys: Dragon', goal: 250, keys: 25, of: v => v.stats.maxKeys },
+  { id: 'safe10', text: 'Crack 10 safes', goal: 10, keys: 10, of: v => v.stats.safes },
+  { id: 'puz10', text: 'Solve 10 puzzles', goal: 10, keys: 10, of: v => v.stats.puzzles },
+  { id: 'hard25', text: 'Win 25 games on Hard', goal: 25, keys: 20, of: v => v.stats.hard },
 ];
+const PITY = 25;   // cards without a Legendary before one is guaranteed
 const EARN = [
   'Every day: 4 keys, one more for each day in a row you visit (up to 8), bonuses at 7, 14 and 30 days, and interest on what you’ve saved',
   `Free every day: ${FREE_REVEALS} reveals, a 2-file pack, a spin of the lucky wheel and ${FREE_SCRATCH} scratch cards`,
   'While you browse, a sealed file unlocks itself now and then. The more keys you hold, the sooner',
   'A key for every 12 different files you look at, up to 8 a day',
   'Daily quests, 1 to 3 keys each and 4 more for all five. Weekly quests, 6 to 10 keys',
-  'Games: the full rate for your first 40 keys a day, then half, then a quarter, up to 120. Lock picking also opens a few files',
+  'Games, on Easy, Normal or Hard: Hard pays 2.5 times as much. The full rate for your first 40 keys a day, then half, then a quarter, up to 120. Lock picking, Hard safes and puzzles also open sealed files',
+  'Today’s bounty: finish all five daily quests and a sealed Epic or Legendary is yours',
   'Achievements, from 5 up to 80 keys, and finishing a set of a character, series or artist',
 ];
 const weekKey = () => { const d = new Date(Date.now() - 4 * 3600e3); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
@@ -5974,7 +6038,7 @@ const Vault = {
   blank() {
     return { on: false, startedAt: 0, scope: 'unmarked', keys: 0, day: '', got: {}, buys: 0, reveals: 0, packDay: '', drops: 0, dropT: 0, vseen: [], vcount: 0, freeBig: 0, spins: 0, scratch: 0, scrPend: '',
       quests: { day: '', list: [], bonus: false }, weekq: { wk: '', list: [], bonus: false }, sets: [], unlocked: 0, rest: '', ach: {}, recent: [],
-      login: { last: '', n: 0, best: 0 }, stats: { packs: 0, legend: 0, quests: 0, drops: 0, spins: 0, scratched: 0, locks: 0, lockBest: 0, rainBest: 0, maxKeys: 0 } };
+      login: { last: '', n: 0, best: 0 }, stats: { packs: 0, legend: 0, quests: 0, drops: 0, spins: 0, scratched: 0, locks: 0, lockBest: 0, rainBest: 0, maxKeys: 0, hard: 0, safes: 0, mems: 0, puzzles: 0 } };
   },
   async load() {
     const v = await DB.get('kv', 'vault'), b = this.blank();
@@ -6060,6 +6124,8 @@ const Vault = {
   newQuests() {
     const pool = Object.keys(QUESTS).filter(k => !QUESTS[k].need || QUESTS[k].need());
     this.st.quests = { day: WB.dayKey(), list: shuffled(pool).slice(0, 5).map(id => ({ id, n: 0, done: false })), bonus: false };
+    const rich = this.sealedList().filter(it => !held(it) && ['epic', 'legendary'].includes(this.rarity(it)));
+    this.st.bounty = rich.length ? pick(rich).key : '';   // finish all five today and this one is yours
   },
   earn(n, why, src) {
     if (!this.on() || n <= 0) return 0;
@@ -6090,7 +6156,10 @@ const Vault = {
       q.done = true; this.st.stats.quests++; Sfx.play('fav');
       setTimeout(() => this.earn(d.keys, `a quest: ${d.text.toLowerCase()}`, 'quests'), 700);
       this.wq('wquests');
-      if (this.st.quests.list.every(x => x.done) && !this.st.quests.bonus) { this.st.quests.bonus = true; this.st.spins = (this.st.spins || 0) + 1; setTimeout(() => { this.earn(4, 'every quest today', 'quests'); toast('And a bonus spin of the lucky wheel'); }, 2600); }
+      if (this.st.quests.list.every(x => x.done) && !this.st.quests.bonus) {
+        const b = this.st.bounty && byKeyMap().get(this.st.bounty); this.st.bounty = '';
+        if (b && this.sealed(b) && !b.hidden) setTimeout(() => { if (!this.sealed(b)) return; const lucky = this.unlock([b], 'bounty'); Drop.show(b, lucky, 'Today’s bounty'); }, 4200);
+        this.st.quests.bonus = true; this.st.spins = (this.st.spins || 0) + 1; setTimeout(() => { this.earn(4, 'every quest today', 'quests'); toast('And a bonus spin of the lucky wheel'); }, 2600); }
       this.ach();
     }
     this.save(); this.refresh();
@@ -6158,8 +6227,10 @@ const Vault = {
     };
     for (let i = 0; i < n; i++) {
       const last = g && i === n - 1 && !out.some(x => g.includes(this.rarity(x)));
-      const it = (last && take(g)) || take(TIERS);
+      const pity = (this.st.since || 0) >= PITY;
+      const it = (pity && take(['legendary'])) || (last && take(g)) || take(TIERS);
       if (!it) break; out.push(it);
+      this.st.since = this.rarity(it) === 'legendary' ? 0 : (this.st.since || 0) + 1;
     }
     return shuffled(out);
   },
@@ -6209,7 +6280,9 @@ const Vault = {
   questsHTML() {
     const row = (q, D, weekly) => { const d = D[q.id]; if (!d) return ''; const f = Math.min(1, q.n / d.goal); return `<li class="${q.done ? 'done' : ''}">${icon(q.done ? 'check' : weekly ? 'trophy' : 'sparkle')}<span>${esc(d.text)}</span><em>${q.done ? 'Done' : `+${d.keys}`}</em>${q.done ? '' : `<span class="qbar" aria-hidden="true"><i style="width:${(f * 100).toFixed(0)}%"></i></span>`}</li>`; };
     const dq = this.st.quests.list, wq = this.st.weekq.list;
-    return `<p class="sh">Today’s quests</p><ul class="qlist" aria-label="Today’s quests">${dq.map(q => row(q, QUESTS)).join('')}</ul><p class="qbonus">${this.st.quests.bonus ? 'All five done. Bonus collected.' : 'All five: 4 more keys and a wheel spin.'}</p>
+    const b = this.st.bounty && byKeyMap().get(this.st.bounty), br = b && this.sealed(b) ? this.rarity(b) : '';
+    const bounty = br ? `<div class="bounty r-${br}"><span class="vblur">${b.tiny ? `<img alt="" src="${esc(b.tiny)}">` : ''}</span><div><b>Today’s bounty: a sealed ${RARITY[br].name}</b><small>Finish all five quests today and it’s yours.</small></div></div>` : '';
+    return `<p class="sh">Today’s quests</p>${bounty}<ul class="qlist" aria-label="Today’s quests">${dq.map(q => row(q, QUESTS)).join('')}</ul><p class="qbonus">${this.st.quests.bonus ? 'All five done. Bonus collected.' : 'All five: 4 more keys and a wheel spin.'}</p>
       <p class="sh">This week</p><ul class="qlist" aria-label="This week’s quests">${wq.map(q => row(q, WQUESTS, true)).join('')}</ul><p class="qbonus">${this.st.weekq.bonus ? 'All three done. Your Big pack is in the Vault.' : 'All three: a free Big pack.'}</p>`;
   },
   freeHTML() {
@@ -6239,6 +6312,7 @@ const Vault = {
       ${this.stashHTML()}
       <p class="sh">Free today</p>${this.freeHTML()}
       <p class="sh">Packs</p><div class="vpacks">${['std', 'big'].map(k => { const P = PACKS[k], free = k === 'big' && v.freeBig > 0, pr = this.price(P.cost); return `<button class="vpack${k === 'big' ? ' big' : ''}" data-vault="${k}"${(free || v.keys >= pr) && c.sealed ? '' : ' disabled'}>${icon('pack')}<b>${P.name}</b><small>${P.sub}</small><em>${free ? 'Free' : `${pr} keys`}</em></button>`; }).join('')}</div>
+      ${this.sealedList().some(it => this.rarity(it) === 'legendary') ? `<p class="vnote">A Legendary is guaranteed within ${plural(Math.max(1, PITY - (v.since || 0)), 'card', 'cards')}.</p>` : ''}
       <p class="vnote">${v.buys ? `You’ve bought ${plural(v.buys, 'thing', 'things')} today, so prices are up ${Math.round(SURGE * v.buys * 100)}%. They reset at 4 AM.` : 'Each buy today raises prices 15% until 4 AM.'}</p>
       <p class="sh">Games that pay keys</p><div class="vfree">${GAMES.filter(g => g.id !== 'wheel' && g.id !== 'scratch').map(g => `<button class="vtile" data-vault="${g.id}" style="--tc:${g.tc || '#8fb8ff'}">${icon(g.icon)}<b>${esc(g.name)}</b><small>${esc(g.sub())}</small></button>`).join('')}</div>
       <p class="vnote">${(() => { const gg = v.got.games || 0; return gg < GAME_FULL ? `Games pay the full rate for ${GAME_FULL - gg} more keys today, then half, then a quarter, up to ${GAME_MAX}.` : gg < GAME_HALF ? `Games pay half rate now, then a quarter, up to ${GAME_MAX} keys today.` : gg < GAME_MAX ? `Games pay a quarter rate now, ${GAME_MAX - gg} more keys today.` : 'Games are done paying keys today. They pay again after 4 AM.'; })()}</p>
@@ -6651,10 +6725,11 @@ sheet.addEventListener('click', e => {
 const arcHUD = (id, label, left, right) => `<div class="ahud"><div>${left}</div><div class="lives" id="${id}L" aria-label="${esc(label)}"></div>${right}<button class="ib" id="${id}X" aria-label="Stop the game">${icon('x')}</button></div>`;
 const Locks = {   // tap when the dot passes the gold; five pins open a lock
   on: false, el: null, raf: 0, a: 0, spd: 0, dir: 1, zone: 0, wid: 0, pins: 0, picks: 3, opened: 0, clean: true, over: true, busy: false, last: 0, layer: null,
-  start() {
+  d: 'normal',
+  start(d) {
     if (this.on) return;
     if (sheetOpen) closeAll();
-    this.on = true;
+    this.on = true; this.d = DIFF[d] ? d : diffOf('locks');
     const el = document.createElement('div'); el.id = 'lko'; el.className = 'arc'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Lock picking');
     el.innerHTML = arcHUD('lk', 'Picks left', '<b id="lkN">0</b><small>locks picked</small>', '') + `<div class="afield"><div class="lockbox" id="lkBox"><svg viewBox="-150 -150 300 300" aria-hidden="true"><circle class="ring" r="112"/><path class="zone" id="lkZ"/><path class="shackle" d="M-34 -10V-46a34 34 0 0 1 68 0V-10"/><rect class="body" x="-60" y="-16" width="120" height="98" rx="18"/><g class="pins">${[0, 1, 2, 3, 4].map(i => `<circle cx="${-40 + i * 20}" cy="58" r="6.5"/>`).join('')}</g><path d="M0 10a10 10 0 0 1 5 18.7V40h-10V28.7A10 10 0 0 1 0 10z" fill="rgba(0,0,0,.45)"/><circle class="dot" id="lkD" r="11"/></svg></div><p class="lockhint">Tap anywhere when the white dot is in the gold</p></div>`;
     document.body.append(el); this.el = el;
@@ -6671,7 +6746,8 @@ const Locks = {   // tap when the dot passes the gold; five pins open a lock
   },
   newLock() {
     this.pins = 0; this.clean = true; this.dir = 1;
-    this.spd = (+LS.get('lockSpd', 0) || 120) + this.opened * 22; this.wid = Math.max(16, 46 - this.opened * 4);
+    const D = { easy: [95, 54, 22, 16], normal: [125, 44, 16, 22], hard: [165, 34, 12, 28] }[this.d];   // speed, gold width, narrowest gold, speed-up per lock
+    this.spd = (+LS.get('lockSpd', 0) || D[0]) + this.opened * D[3]; this.wid = Math.max(D[2], D[1] - this.opened * 4);
     this.el.querySelector('#lkBox').classList.remove('open');
     this.el.querySelectorAll('.pins circle').forEach(c => c.classList.remove('set'));
     this.place();
@@ -6710,13 +6786,14 @@ const Locks = {   // tap when the dot passes the gold; five pins open a lock
     if (Vault.on()) {
       const v = Vault.st; v.stats.locks = (v.stats.locks || 0) + 1; v.stats.lockBest = Math.max(v.stats.lockBest || 0, this.opened);
       Vault.q('lock3', this.opened); Vault.wq('wlocks'); Vault.ach();
-      Vault.earn(this.clean ? 2 : 1, this.clean ? 'a clean pick' : 'picking a lock', 'games');
+      Vault.earn(Math.max(1, Math.round((this.clean ? 2 : 1) * DIFF[this.d].pay)), this.clean ? 'a clean pick' : 'picking a lock', 'games');
       if (this.opened % 4 === 0 && (v.got.lockfiles || 0) < CAPS.lockfiles) { const [it] = Vault.draw(1); if (it) { v.got.lockfiles = (v.got.lockfiles || 0) + 1; const lucky = Vault.unlock([it], 'locks'); Drop.show(it, lucky, 'Behind the lock'); } }
     }
     setTimeout(() => { if (!this.on || this.over) return; this.busy = false; this.newLock(); }, 900);
   },
   end() {
     this.over = true; Vault.played();
+    if (this.d === 'hard' && this.opened >= 3 && Vault.on()) { Vault.st.stats.hard = (Vault.st.stats.hard || 0) + 1; Vault.q('hard1'); Vault.wq('whard'); Vault.ach(); Vault.save(); }
     const best = Math.max(+LS.get('lockBest', 0) || 0, this.opened); LS.set('lockBest', best);
     const box = document.createElement('div'); box.className = 'aend';
     box.innerHTML = `<h3>${plural(this.opened, 'lock', 'locks')} picked</h3><p>Best: ${best}. A lock pays a key, a clean one two. Every fourth lock in a run opens a sealed file, up to ${CAPS.lockfiles} a day.</p><button class="btn primary" type="button">Again</button><button class="btn ghost" type="button">Done</button>`;
@@ -6731,10 +6808,11 @@ const KEYP = new Path2D('M9 9a7 7 0 1 0 6.6 9.3H22v3h3v-3h2v4h3v-4h1v-4.6H15.6A7
 const THORNP = new Path2D('M20 2l3.6 9.4 9.1-4.4-4.4 9.1L38 20l-9.7 3.9 4.4 9.1-9.1-4.4L20 38l-3.6-9.4-9.1 4.4 4.4-9.1L2 20l9.7-3.9-4.4-9.1 9.1 4.4z');
 const Rain = {   // catch the falling keys, golden ones are worth five, dodge the spiky ones
   on: false, el: null, cv: null, g: null, raf: 0, list: [], fx: [], score: 0, caught: 0, lives: 3, t: 0, dur: 45, combo: 1, lastHit: 0, next: 0, over: true, layer: null, mode: 'play', W: 0, H: 0, last: 0, hudT: -1,
-  start(mode = 'play') {
+  d: 'normal',
+  start(mode = 'play', d) {
     if (this.on) return;
     if (sheetOpen) closeAll();
-    this.on = true; this.mode = mode;
+    this.on = true; this.mode = mode; this.d = mode === 'event' ? 'normal' : DIFF[d] ? d : diffOf('rain');
     const el = document.createElement('div'); el.id = 'rno'; el.className = 'arc'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Key rain');
     el.innerHTML = arcHUD('rn', 'Hearts', '<b id="rnS">0</b><small id="rnC">points</small>', '<div><b id="rnT">45</b><small>seconds</small></div>') + '<div class="afield"><canvas class="rainc"></canvas></div>';
     document.body.append(el); this.el = el; this.cv = el.querySelector('canvas');
@@ -6769,8 +6847,9 @@ const Rain = {   // catch the falling keys, golden ones are worth five, dodge th
   },
   spawn(kind) {
     const ramp = Math.min(1, this.t / this.dur), r = Math.random();
-    kind = kind || (r < .07 ? 'gold' : r < .17 + ramp * .12 ? 'thorn' : 'key');
-    const o = { kind, x: 26 + Math.random() * Math.max(1, this.W - 52), y: -30, vy: 120 + Math.random() * 90 + ramp * 140, rot: Math.random() * 6.28, vr: (Math.random() - .5) * 3, sz: kind === 'gold' ? 44 : 40, sway: Math.random() * 6.28 };
+    const D = { easy: [.7, .85], normal: [1, 1], hard: [1.5, 1.28] }[this.d] || [1, 1];   // more spikes and faster falls when it's harder
+    kind = kind || (r < .07 ? 'gold' : r < .07 + (.1 + ramp * .12) * D[0] ? 'thorn' : 'key');
+    const o = { kind, x: 26 + Math.random() * Math.max(1, this.W - 52), y: -30, vy: (120 + Math.random() * 90 + ramp * 140) * D[1], rot: Math.random() * 6.28, vr: (Math.random() - .5) * 3, sz: kind === 'gold' ? 44 : 40, sway: Math.random() * 6.28 };
     this.list.push(o); return o;
   },
   loop(now) {
@@ -6828,7 +6907,8 @@ const Rain = {   // catch the falling keys, golden ones are worth five, dodge th
     if (Vault.on()) {
       const v = Vault.st; v.stats.rainBest = Math.max(v.stats.rainBest || 0, this.caught);
       Vault.q('rain30', this.caught); Vault.wq('wrain', this.caught); Vault.ach();
-      keys = Vault.earn(Math.floor(this.score / 12), `catching ${this.caught} keys`, 'games');
+      keys = Vault.earn(Math.floor(this.score / 12 * DIFF[this.d].pay), `catching ${this.caught} keys`, 'games');
+      if (this.d === 'hard' && this.caught >= 30 && this.mode !== 'event') { v.stats.hard = (v.stats.hard || 0) + 1; Vault.q('hard1'); Vault.wq('whard'); Vault.ach(); Vault.save(); }
     }
     Vault.played(); this.hud();
     const box = document.createElement('div'); box.className = 'aend';
@@ -6874,11 +6954,191 @@ const Cols = {   // saved picks, shown in Groups
   del(id) { const a = this.all(), i = a.findIndex(c => c.id === id); if (i < 0) return null; const [c] = a.splice(i, 1); LS.set('cols', a); return { c, i }; },
   put(c, i) { const a = this.all(); a.splice(Math.min(i, a.length), 0, c); LS.set('cols', a); },
 };
+/* ---------- Safe cracker: work out the code ---------- */
+const SAFE = { easy: { n: 4, k: 5, tries: 10 }, normal: { n: 4, k: 6, tries: 8 }, hard: { n: 5, k: 7, tries: 8 } };
+const SYM = ['#ffcf4d', '#6ab7ff', '#ff7aa8', '#5fd6a8', '#b98cff', '#ff9d4d', '#e8edf7'];
+const Safe = {
+  g: null,
+  open(d) {
+    const C = SAFE[d] || SAFE.normal, fix = LS.get('safeCode', null);
+    this.g = { d, C, code: Array.isArray(fix) && fix.length === C.n ? fix : Array.from({ length: C.n }, () => Math.floor(Math.random() * C.k)), rows: [], cur: [], over: false, won: false, keys: 0 };
+    Sfx.play('deal'); this.render();
+  },
+  peg: s => `<span class="sf" style="--sc:${SYM[s]}">${s + 1}</span>`,
+  render() {
+    const g = this.g, C = g.C, left = C.tries - g.rows.length;
+    const rows = g.rows.map(r => `<li>${r.g.map(s => this.peg(s)).join('')}<span class="pegs" aria-label="${r.gold} in the right spot, ${r.silver} in the wrong spot">${'<i class="pg gold"></i>'.repeat(r.gold)}${'<i class="pg silver"></i>'.repeat(r.silver)}${'<i class="pg"></i>'.repeat(C.n - r.gold - r.silver)}</span></li>`).join('');
+    const end = g.over ? `<div class="safeend${g.won ? ' won' : ''}"><b>${g.won ? `Cracked in ${plural(g.rows.length, 'try', 'tries')}` : 'The safe stays shut'}</b><small>${g.won ? (g.keys ? `+${plural(g.keys, 'key', 'keys')}${g.file ? ', and a sealed file' : ''}` : 'No keys left to pay today') : 'The code was'}</small>${g.won ? '' : `<span class="safecode">${g.code.map(s => this.peg(s)).join('')}</span>`}</div>
+      <div class="btns"><button class="btn primary" data-sf="again">Again</button><button class="btn ghost" data-play="home">Done</button></div>` : '';
+    openSheet(`${Play.head('Safe cracker')}<p class="pnote">${g.over ? DIFF[g.d].name : `${DIFF[g.d].name}: ${plural(left, 'try', 'tries')} left. ${C.n} symbols from ${C.k}, repeats allowed.`}</p>
+      <ol class="safel" aria-label="Your tries">${rows}</ol>${end || `<div class="safecur" aria-label="Your guess">${Array.from({ length: C.n }, (_, i) => g.cur[i] != null ? this.peg(g.cur[i]) : '<span class="sf vac"></span>').join('')}</div>
+      <div class="safek">${Array.from({ length: C.k }, (_, s) => `<button class="sf" data-sf="put" data-s="${s}" style="--sc:${SYM[s]}" aria-label="Symbol ${s + 1}">${s + 1}</button>`).join('')}<button class="ib" data-sf="del" aria-label="Take back the last one">${icon('back')}</button></div>
+      <div class="btns"><button class="btn primary" data-sf="try"${g.cur.length === C.n ? '' : ' disabled'}>Try it</button></div>`}`, { type: 'safe' });
+    const l = sheet.querySelector('.safel'); if (l) l.scrollTop = l.scrollHeight;
+  },
+  put(s) { const g = this.g; if (!g.over && g.cur.length < g.C.n) { g.cur.push(s); Sfx.play('tap'); this.render(); } },
+  del() { this.g.cur.pop(); this.render(); },
+  guess() {
+    const g = this.g, C = g.C; if (g.over || g.cur.length !== C.n) return;
+    let gold = 0; const a = [], b = [];
+    g.cur.forEach((s, i) => { if (s === g.code[i]) gold++; else { a.push(s); b.push(g.code[i]); } });
+    let silver = 0; for (const s of a) { const j = b.indexOf(s); if (j > -1) { silver++; b.splice(j, 1); } }
+    g.rows.push({ g: g.cur, gold, silver }); g.cur = [];
+    if (gold === C.n) this.win();
+    else if (g.rows.length >= C.tries) { g.over = true; Sfx.play('unpick'); Vault.played(); }
+    else Sfx.play(gold ? 'pick' : 'tap', gold * 2);
+    this.render();
+  },
+  win() {
+    const g = this.g, v = Vault.st, left = g.C.tries - g.rows.length;
+    g.over = true; g.won = true; Sfx.play('win'); buzz('fin', false);
+    v.stats.safes = (v.stats.safes || 0) + 1; Vault.q('safe1');
+    g.keys = gameWin('safe', g.d, 3 + left, `cracking the safe in ${plural(g.rows.length, 'try', 'tries')}`);
+    if (g.d === 'hard' && (v.got.safefiles || 0) < 2) {
+      const [it] = Vault.draw(1);
+      if (it) { v.got.safefiles = (v.got.safefiles || 0) + 1; g.file = true; const lucky = Vault.unlock([it], 'safe'); setTimeout(() => Drop.show(it, lucky, 'Inside the safe'), 900); }
+    }
+    Vault.save();
+  },
+};
+sheet.addEventListener('click', e => {
+  const b = e.target.closest('[data-sf]'); if (!b || !sheetCtx || sheetCtx.type !== 'safe' || !Safe.g) return;
+  e.stopPropagation();
+  ({ put: () => Safe.put(+b.dataset.s), del: () => Safe.del(), try: () => Safe.guess(), again: () => Safe.open(Safe.g.d) })[b.dataset.sf]?.();
+}, true);
+
+/* ---------- Memory: find every pair ---------- */
+const MEM = { easy: { p: 6, cols: 4, lim: 0 }, normal: { p: 8, cols: 4, lim: 0 }, hard: { p: 10, cols: 5, lim: 26 } };
+const MEMI = [['key', '#ffcf4d'], ['star', '#ffe08a'], ['heart', '#ff7aa8'], ['moon', '#cfd8ff'], ['gift', '#5fd6a8'], ['wheel', '#ff9d4d'], ['pick', '#ffd666'], ['rain', '#8fb8ff'], ['ticket', '#c9d3e6'], ['crown', '#ffcf4d'], ['trophy', '#ffb347'], ['sparkle', '#b98cff']];
+const Mem = {
+  g: null,
+  open(d) {
+    const C = MEM[d] || MEM.normal, set = shuffled(MEMI).slice(0, C.p), deck = shuffled([...set, ...set].map(([n, c], i) => ({ n, c, i })));
+    this.g = { d, C, deck, up: [], done: new Set(), flips: 0, over: false, busy: false, keys: 0 };
+    openSheet(`${Play.head('Memory')}<p class="pnote" id="memnote"></p><div class="memg" style="--cols:${C.cols}">${deck.map((c, k) => `<button class="mc" data-mm="${k}" aria-label="Card ${k + 1}"><span class="mb">${icon('key')}</span><span class="mf" style="--mc:${c.c}">${icon(c.n)}</span></button>`).join('')}</div><div id="memend"></div>`, { type: 'mem' });
+    this.note(); Sfx.play('deal');
+  },
+  note() {
+    const g = this.g, el = $('#memnote'); if (!el) return;
+    el.textContent = `${DIFF[g.d].name}: ${g.done.size / 2} of ${g.C.p} pairs, ${plural(g.flips, 'flip', 'flips')}${g.C.lim ? ` of ${g.C.lim}` : ''}.`;
+  },
+  flip(k) {
+    const g = this.g; if (!g || g.over || g.busy || g.done.has(k) || g.up.includes(k)) return;
+    const el = sheet.querySelector(`[data-mm="${k}"]`); if (!el) return;
+    el.classList.add('up'); g.up.push(k); Sfx.play('flip');
+    if (g.up.length < 2) return;
+    g.flips++; const [a, b] = g.up;
+    if (g.deck[a].n === g.deck[b].n) {
+      g.done.add(a); g.done.add(b); g.up = []; Sfx.play('pick', g.done.size);
+      for (const x of [a, b]) sheet.querySelector(`[data-mm="${x}"]`).classList.add('got');
+      if (g.done.size === g.deck.length) this.end(true);
+    } else {
+      g.busy = true;
+      setTimeout(() => { for (const x of [a, b]) { const c = sheet.querySelector(`[data-mm="${x}"]`); if (c) c.classList.remove('up'); } g.up = []; g.busy = false; if (g.C.lim && g.flips >= g.C.lim && !g.over) this.end(false); }, +LS.get('memMs', 0) || 750);
+    }
+    this.note();
+  },
+  end(won) {
+    const g = this.g; g.over = true;
+    if (won) {
+      const v = Vault.st; v.stats.mems = (v.stats.mems || 0) + 1; Vault.q('mem1');
+      g.keys = gameWin('memory', g.d, g.C.p * .5 + Math.max(0, g.C.p * 2 - g.flips) * .5, `matching ${g.C.p} pairs in ${g.flips} flips`);
+      Sfx.play('win');
+    } else { Sfx.play('unpick'); Vault.played(); }
+    const box = $('#memend');
+    if (box) box.innerHTML = `<div class="safeend${won ? ' won' : ''}"><b>${won ? `All pairs in ${plural(g.flips, 'flip', 'flips')}` : 'Out of flips'}</b><small>${won ? (g.keys ? `+${plural(g.keys, 'key', 'keys')}` : 'No keys left to pay today') : `${g.done.size / 2} of ${g.C.p} pairs`}</small></div><div class="btns"><button class="btn primary" data-mm="again">Again</button><button class="btn ghost" data-play="home">Done</button></div>`;
+  },
+};
+sheet.addEventListener('click', e => {
+  const b = e.target.closest('[data-mm]'); if (!b || !sheetCtx || sheetCtx.type !== 'mem' || !Mem.g) return;
+  e.stopPropagation();
+  if (b.dataset.mm === 'again') Mem.open(Mem.g.d); else Mem.flip(+b.dataset.mm);
+}, true);
+
+/* ---------- Puzzle: slide a sealed file back together ---------- */
+const PUZ = { easy: 3, normal: 4, hard: 5 };
+const Puz = {
+  g: null,
+  async open(d) {
+    const n = PUZ[d] || 4, v = Vault.st, sealed = (v.got.puzfiles || 0) < 3;
+    let it = sealed ? Vault.draw(1)[0] : null; const own = !!it;
+    if (!it) it = pick(playPool().filter(x => x.kind === 'image'));
+    if (!it) { toast('There’s no picture to make a puzzle from'); return; }
+    const u = await peekThumb(it); if (!u) { toast('That picture couldn’t be loaded. Try again'); return; }
+    let src = u;
+    try {   // a square crop, so the pieces line up
+      const im = new Image(); im.src = u; await im.decode();
+      const S = 420, m = Math.min(im.naturalWidth, im.naturalHeight), cv = document.createElement('canvas'); cv.width = cv.height = S;
+      cv.getContext('2d').drawImage(im, (im.naturalWidth - m) / 2, (im.naturalHeight - m) / 2, m, m, 0, 0, S, S); src = cv.toDataURL('image/jpeg', .86);
+    } catch (e) { /* the thumbnail as it is */ }
+    const N = n * n, order = Array.from({ length: N }, (_, i) => i < N - 1 ? i : -1);
+    let e0 = N - 1, last = -1;   // shuffle with real moves, so it can always be solved
+    const moves = +LS.get('puzShuffle', 0) || 40 * N;
+    for (let k = 0; k < moves; k++) {
+      const r = Math.floor(e0 / n), c = e0 % n, nb = [];
+      if (r) nb.push(e0 - n); if (r < n - 1) nb.push(e0 + n); if (c) nb.push(e0 - 1); if (c < n - 1) nb.push(e0 + 1);
+      const opts = nb.filter(x => x !== last), to = opts[Math.floor(Math.random() * opts.length)];
+      order[e0] = order[to]; order[to] = -1; last = e0; e0 = to;
+    }
+    this.g = { d, n, it, own, src, order, moves: 0, over: false, keys: 0 };
+    this.render(); Sfx.play('deal');
+  },
+  render() {
+    const g = this.g, n = g.n;
+    openSheet(`${Play.head('Puzzle')}<p class="pnote" id="puznote">${g.over ? '' : `${DIFF[g.d].name}, ${n} by ${n}. ${g.own ? 'Solve it and this sealed file is yours.' : 'Today’s three sealed puzzles are done, so this one pays keys only.'}`}</p>
+      ${g.over ? `<div class="puz solved r-${Vault.rarity(g.it)}"><img alt="" src="${g.src}"></div>` : `<div class="puz${g.own ? ' veiled' : ''} r-${Vault.rarity(g.it)}" style="--n:${n}">${g.order.map((p, i) => p < 0 ? `<span class="pz hole"></span>` : `<button class="pz" data-pz="${i}" aria-label="Piece ${p + 1}" style="background-image:url(${g.src});background-position:${(p % n) / (n - 1) * 100}% ${Math.floor(p / n) / (n - 1) * 100}%"></button>`).join('')}</div>`}
+      <div id="puzend">${g.over ? this.endHTML() : `<p class="pnote">${plural(g.moves, 'move', 'moves')}</p>`}</div>`, { type: 'puz' });
+  },
+  endHTML() {
+    const g = this.g;
+    return `<div class="safeend won"><b>Solved in ${plural(g.moves, 'move', 'moves')}</b><small>${g.keys ? `+${plural(g.keys, 'key', 'keys')}` : 'No keys left to pay today'}${g.own ? '. The file is yours' : ''}</small></div><div class="btns">${g.own ? '<button class="btn primary" data-pz="view">Open it</button>' : ''}<button class="btn ${g.own ? 'ghost' : 'primary'}" data-pz="again">Another</button><button class="btn ghost" data-play="home">Done</button></div>`;
+  },
+  slide(i) {
+    const g = this.g; if (!g || g.over) return;
+    const n = g.n, e0 = g.order.indexOf(-1), r = Math.floor(i / n), c = i % n, er = Math.floor(e0 / n), ec = e0 % n;
+    if (Math.abs(r - er) + Math.abs(c - ec) !== 1) { Sfx.play('unpick'); return; }
+    g.order[e0] = g.order[i]; g.order[i] = -1; g.moves++; Sfx.play('tap');
+    if (g.order.every((p, k) => k === g.order.length - 1 ? p === -1 : p === k)) this.win(); else this.render();
+  },
+  win() {
+    const g = this.g, v = Vault.st; g.over = true;
+    v.stats.puzzles = (v.stats.puzzles || 0) + 1; Vault.q('puz1'); Vault.wq('wpuz');
+    if (g.own && Vault.sealed(g.it)) { v.got.puzfiles = (v.got.puzfiles || 0) + 1; Vault.unlock([g.it], 'puzzle'); }
+    g.keys = gameWin('puzzle', g.d, { 3: 2, 4: 4, 5: 7 }[g.n], `solving a ${g.n} by ${g.n} puzzle`);
+    Sfx.play('win'); buzz('fin', false); this.render();
+    const box = sheet.querySelector('.puz'); if (box) burst(box, Vault.rarity(g.it), 30);
+  },
+};
+sheet.addEventListener('click', e => {
+  const b = e.target.closest('[data-pz]'); if (!b || !sheetCtx || sheetCtx.type !== 'puz' || !Puz.g) return;
+  e.stopPropagation();
+  const a = b.dataset.pz;
+  if (a === 'again') Puz.open(Puz.g.d);
+  else if (a === 'view') { const it = Puz.g.it; closeAll(); setTimeout(() => openViewer([it], 0), 260); }
+  else Puz.slide(+a);
+}, true);
+
 /* ---------- Play: the games that pay keys ---------- */
 const best = (k, l = '') => { const b = +LS.get(k, 0) || 0; return b ? `Best: ${b}${l}. ` : ''; };
-const GAMES = [   // full: a whole-screen game, so sheets close first
-  { id: 'rain', icon: 'rain', name: 'Key rain', tc: '#8fb8ff', full: true, sub: () => `${best('rainBest')}Catch keys, dodge the spiky ones.`, run: () => Rain.start() },
-  { id: 'locks', icon: 'pick', name: 'Lock picking', tc: '#ffd666', full: true, sub: () => `${best('lockBest', ' locks')}Tap in the gold. Every fourth lock hides a file.`, run: () => Locks.start() },
+const DIFF = { easy: { name: 'Easy', pay: 1 }, normal: { name: 'Normal', pay: 1.6 }, hard: { name: 'Hard', pay: 2.5 } };   // harder pays more
+const diffOf = id => { const d = LS.get('diff-' + id, 'normal'); return DIFF[d] ? d : 'normal'; };
+function gameWin(id, d, base, why, hard = true) {   // keys by difficulty; a Hard win counts toward its own quests
+  const n = Vault.earn(Math.max(1, Math.round(base * DIFF[d].pay)), why, 'games');
+  if (d === 'hard' && hard && Vault.on()) { const v = Vault.st; v.stats.hard = (v.stats.hard || 0) + 1; Vault.q('hard1'); Vault.wq('whard'); Vault.ach(); }
+  Vault.played(); Vault.save();
+  return n;
+}
+const GAMES = [   // full: a whole-screen game, so sheets close first; diff: Easy, Normal or Hard
+  { id: 'rain', icon: 'rain', name: 'Key rain', tc: '#8fb8ff', full: true, diff: true, sub: () => `${best('rainBest')}Catch keys, dodge the spiky ones.`, run: d => Rain.start('play', d),
+    about: 'Catch the keys as they fall. Golden ones are worth five, spiky ones cost a heart.', dnote: d => ({ easy: 'Slower, fewer spikes.', normal: 'The usual.', hard: 'Fast, lots of spikes. Catch 30 for a Hard win.' })[d] },
+  { id: 'locks', icon: 'pick', name: 'Lock picking', tc: '#ffd666', full: true, diff: true, sub: () => `${best('lockBest', ' locks')}Tap in the gold. Every fourth lock hides a file.`, run: d => Locks.start(d),
+    about: 'Tap when the dot is in the gold. Five pins open a lock. Every fourth lock in a run hides a sealed file.', dnote: d => ({ easy: 'Slow dot, wide gold.', normal: 'The usual.', hard: 'Fast dot, thin gold. Pick 3 locks for a Hard win.' })[d] },
+  { id: 'safe', icon: 'safe', name: 'Safe cracker', tc: '#5fd6a8', diff: true, sub: () => 'Work out the code in as few tries as you can.', run: d => Safe.open(d),
+    about: 'Guess the code. A gold peg means a right symbol in the right spot, a silver one a right symbol in the wrong spot. Fewer tries pay more.', dnote: d => ({ easy: '4 symbols out of 5, 10 tries.', normal: '4 symbols out of 6, 8 tries.', hard: '5 symbols out of 7, 8 tries. A cracked Hard safe holds a sealed file too.' })[d] },
+  { id: 'memory', icon: 'copies', name: 'Memory', tc: '#ff9fc8', diff: true, sub: () => 'Match every pair. Fewer flips pay more.', run: d => Mem.open(d),
+    about: 'Flip two cards at a time and find every pair. The fewer flips it takes, the more it pays.', dnote: d => ({ easy: '6 pairs.', normal: '8 pairs.', hard: '10 pairs, and only 26 flips.' })[d] },
+  { id: 'puzzle', icon: 'puzzle', name: 'Puzzle', tc: '#b98cff', diff: true, sub: () => 'Slide a sealed file back together and it’s yours.', run: d => Puz.open(d),
+    about: 'Slide the pieces back into place. The picture is a sealed file, blurred until it’s whole. Solve it and it’s yours, up to three a day.', dnote: d => ({ easy: '3 by 3.', normal: '4 by 4.', hard: '5 by 5.' })[d] },
   { id: 'wheel', icon: 'wheel', name: 'Lucky wheel', sub: () => Vault.on() && Vault.st.spins ? `${plural(Vault.st.spins, 'spin', 'spins')} ready.` : 'Keys, unlocks and packs.', run: () => Wheel.open() },
   { id: 'scratch', icon: 'ticket', name: 'Scratch cards', sub: () => 'Scratch the foil off a sealed file.', run: () => Scratch.open() },
 ];
@@ -6894,11 +7154,20 @@ const Play = {
         <button class="game small" data-play="surprise">${icon('sparkle')}<b>Surprise me</b><small>Straight to a random file.</small></button>
       </div>`);
   },
-  start(id, closeFirst = true) {
+  start(id, closeFirst = true, go = false) {
     const g = GAMES.find(x => x.id === id); if (!g) return false;
     if (!Vault.on()) { toast('Turn on the Vault to play for keys'); openSettings('vault'); return true; }
-    if (g.full && closeFirst && (sheetOpen || V.open)) { closeAll(); setTimeout(() => g.run(), 260); } else g.run();
+    if (g.diff && !go) { this.setup(id); return true; }
+    const d = diffOf(id);
+    if (g.full && closeFirst && (sheetOpen || V.open)) { closeAll(); setTimeout(() => g.run(d), 260); } else if (g.full && sheetOpen) { closeAll(); setTimeout(() => g.run(d), 260); } else g.run(d);
     return true;
+  },
+  setup(id) {   // pick how hard: harder pays more
+    const g = GAMES.find(x => x.id === id), d = diffOf(id);
+    this.sheet(`${this.head(g.name)}<p class="pnote">${esc(g.about)}</p>
+      <div class="seg diffs" role="group" aria-label="How hard">${Object.entries(DIFF).map(([k, D]) => `<button data-play="diff" data-g="${id}" data-v="${k}" aria-pressed="${k === d}">${D.name}<small>${D.pay}× keys</small></button>`).join('')}</div>
+      <p class="pnote dnote">${esc(g.dnote(d))}</p>
+      <div class="btns"><button class="btn primary" data-play="go" data-g="${id}">Start</button></div>`);
   },
   open(it, list) {
     const l = list && list.includes(it) ? list : [it, ...shuffled(playPool().filter(x => x !== it))];
@@ -6916,11 +7185,13 @@ const Play = {
     switch (name) {
       case 'home': Sfx.play('tap'); this.home(); break;
       case 'game': this.start(el.dataset.g); break;
+      case 'diff': LS.set('diff-' + el.dataset.g, el.dataset.v); Sfx.play('tap'); this.setup(el.dataset.g); break;
+      case 'go': this.start(el.dataset.g, true, true); break;
       case 'surprise': this.surprise(); break;
     }
   },
 };
-sheet.addEventListener('click', e => { const p = e.target.closest('[data-play]'); if (p && sheetCtx && sheetCtx.type === 'play') { e.stopPropagation(); Play.on(p.dataset.play, p); } }, true);
+sheet.addEventListener('click', e => { const p = e.target.closest('[data-play]'); if (p && sheetCtx && ['play', 'safe', 'mem', 'puz'].includes(sheetCtx.type)) { e.stopPropagation(); Play.on(p.dataset.play, p); } }, true);
 $('#bplay').onclick = () => { Sfx.play('tap'); Play.home(); };
 
 /* ---------- the top bar's menu ---------- */

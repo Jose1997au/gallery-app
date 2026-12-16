@@ -1372,6 +1372,14 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> moveTaskToBack(true));
         }
 
+        // The video player's rotate button: "land" turns the screen sideways, anything else lets the phone decide again.
+        @JavascriptInterface
+        public void orient(String mode) {
+            runOnUiThread(() -> setRequestedOrientation("land".equals(mode)
+                ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED));
+        }
+
         // Android 12 and up: the colors One UI picks from the wallpaper, so the app can match.
         @JavascriptInterface
         public String palette() {

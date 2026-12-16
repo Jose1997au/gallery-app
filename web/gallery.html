@@ -91,6 +91,8 @@ a { color: var(--ink); }
 .marks .ast { color: var(--ast); }
 .marks .fin .i, .marks .ast .i { width: 14px; height: 14px; stroke-width: 2.4; }
 .tile.wait::before { content: ""; position: absolute; inset: 0; background: rgba(13, 18, 38, .3); }
+.tile.minor { box-shadow: inset 0 0 0 3px #ff1744, 0 0 0 1px #ff1744; }
+.tile.minor::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 3px #ff1744; pointer-events: none; }
 #checkbar { position: fixed; left: 0; right: 0; bottom: calc(64px + var(--bot)); z-index: 5; display: flex; align-items: center; gap: 10px; padding: 7px 16px; border-top: 1px solid var(--line); background: rgba(13, 18, 38, .98); color: var(--mist); font-size: 13px; font-variant-numeric: tabular-nums; }
 #checkbar .cbar { flex: 1; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(233, 236, 248, .12); }
 #checkbar .cbar i { display: block; width: 0; height: 100%; background: var(--acc); transition: width .4s; }
@@ -1660,7 +1662,7 @@ const DB = (() => {
   };
 })();
 
-/* ---------- posts tagged as involving minors are never shown ---------- */
+/* ---------- minor-tag detection (no longer hides; used for red border only) ---------- */
 const NOPE = new Set([2106350895122251,3014140802894049,1643228851083877,2439365673718330,360849825365749,3006904331481476,5533885616790425,2075791512364632,2945778160622647,3473234257775629,5415990594222709,3380849147528524,445407161102555,4328927580502337,7766192328262784,2358025694774581,8752017214992759,3568168868776400,1191081584359978,8673278483459034,4768269644033466,4119320025379132,5754693301917902,536151949780230,4264068144279883,8413884500878119,1398570081858383,7520393873042927,619185359096647,1020920325331939,435464201918304,4171448135049996,8309900314162124,3060056198441447,4069116327529403,5111664439238505,8885877939310389,625481022250522,6879433010607632,1567989638197129,3038264117494615,3971338271376531,7001558622059997,7128191511795728]);
 const h53 = str => {
   let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -1670,8 +1672,22 @@ const h53 = str => {
   return 4294967296 * (2097151 & h2) + (h1 >>> 0);
 };
 const hiddenTags = tags => {
-  
+  for (const t of tags) {
+    if (NOPE.has(h53(t))) return true;
+    const parts = t.split(/[_()\-:.]+/);
+    if (parts.length > 1) for (const p of parts) if (p && NOPE.has(h53(p))) return true;
+  }
   return false;
+};
+// True when post tags or user tags match the minor list. Files are shown with a red border instead of being hidden.
+const isMinor = it => {
+  const c = Post.map.get(it.key);
+  if (c && c.s === 'ok' && c.p && hiddenTags(c.p.tags)) return true;
+  const se = Sauce.map.get(it.key);
+  if (se && se.s === 'hidden') return true;
+  const ut = typeof UTag !== 'undefined' ? UTag.of(it) : [];
+  if (ut.length && hiddenTags(ut)) return true;
+  return !!it.minor;
 };
 
 /* ---------- state ---------- */
@@ -1907,7 +1923,7 @@ const UTag = {   // tags you add to a file: new ones you make up, or ones alread
     const p = tagData(it); if (p && p.tags.includes(t)) { toast('It already has that tag'); return false; }
     if (ty && !this.index().has(t)) { const m = this.types(); m[t] = ty; LS.set('utypes', m); }
     setMeta(it, { ut: [...this.of(it), t] }); this.ix = null;
-    if (hiddenTags([t])) { hide(it); return true; }
+    if (hiddenTags([t])) { it.minor = true; refreshTile(it); return true; }
     return true;
   },
   remove(it, t) { setMeta(it, { ut: this.of(it).filter(x => x !== t) }); this.ix = null; },
@@ -1945,7 +1961,7 @@ function groupsData() {
     if (it.hidden || !kindOK(it)) continue;
     const p = tagData(it);
     if (!p || !p.tags.length) { if (held(it)) waiting++; else untagged++; continue; }
-    if (hiddenTags(p.tags)) continue;
+    // Minor-tagged files are still listed (shown with red border in the grid)
     for (const t of p.tags) {
       const m = g[p.types[t] || 'general']; if (!m) continue;   // meta tags aren't groups
       if (terms.length && !terms.every(x => t.includes(x))) continue;
@@ -2057,8 +2073,10 @@ function tileHTML(it) {
   const cnt = m.fin || m.ast ? `<span class="cnt">${m.fin ? `<span class="fin">${cIcon('fin', true)}${m.fin}</span>` : ''}${m.ast ? `<span class="ast">${cIcon('ast', true)}${m.ast}</span>` : ''}</span>` : '';
   const marks = m.like || m.fav || cnt ? `<span class="marks">${m.like ? `<span class="heart">${cIcon('like', true)}</span>` : ''}${m.fav ? `<span class="star">${cIcon('fav', true)}</span>` : ''}${cnt}</span>` : '';
   const src = tileSrc(it);
-  if (Vault.sealed(it)) { const r = Vault.rarity(it); return `<button class="tile sealed r-${r}" data-id="${it.id}" aria-label="Sealed ${RARITY[r].name.toLowerCase()} file. Tap to unlock"><img alt=""${src ? ` src="${esc(src)}" class="on"` : ''} draggable="false"><span class="seal">${icon('lock')}<small>${RARITY[r].name}</small></span></button>`; }
-  return `<button class="tile${held(it, true) ? ' wait' : S.v.rring ? ` rr r-${Vault.rarity(it)}` : ''}" data-id="${it.id}" aria-label="${esc(tileLabel(it))}"><img alt=""${src ? ` src="${esc(src)}" class="on"` : ''} draggable="false">${it.thumbFail ? `<span class="ph">${icon(it.kind === 'video' ? 'video' : 'image')}</span>` : ''}${kind}${marks}</button>`;
+  const minorCls = isMinor(it) ? ' minor' : '';
+  if (Vault.sealed(it)) { const r = Vault.rarity(it); return `<button class="tile sealed r-${r}${minorCls}" data-id="${it.id}" aria-label="Sealed ${RARITY[r].name.toLowerCase()} file. Tap to unlock"><img alt=""${src ? ` src="${esc(src)}" class="on"` : ''} draggable="false"><span class="seal">${icon('lock')}<small>${RARITY[r].name}</small></span></button>`; }
+
+  return `<button class="tile${held(it, true) ? ' wait' : S.v.rring ? ` rr r-${Vault.rarity(it)}` : ''}${minorCls}" data-id="${it.id}" aria-label="${esc(tileLabel(it))}"><img alt=""${src ? ` src="${esc(src)}" class="on"` : ''} draggable="false">${it.thumbFail ? `<span class="ph">${icon(it.kind === 'video' ? 'video' : 'image')}</span>` : ''}${kind}${marks}</button>`;
 }
 function refreshTile(it) {
   const el = tileEl(it); if (!el) return;
@@ -3096,7 +3114,8 @@ const Post = {
   save(it, entry) { this.map.set(it.key, entry); DB.put('post', it.key, entry); },
   after(it) {
     const c = this.map.get(it.key);
-    if (c && c.s === 'ok' && hiddenTags(c.p.tags)) { hide(it); return; }
+    // No longer hide minor-tagged posts; mark for red border instead
+    if (c && c.s === 'ok' && hiddenTags(c.p.tags)) it.minor = true;
     IRL.update(it);
     refreshTile(it); if (V.open) V.unhold(it);
     if (V.open && V.cur === it) updateCaption();
@@ -3328,7 +3347,8 @@ const Sauce = {
   // Rule34 first: a direct Rule34 link, then the same file found on another booru and looked up by its MD5.
   async match(it, list) {
     const e = { s: list.length ? 'other' : 'none', t: Date.now(), list: list.slice(0, 6).map(({ site, sim, url, title, by, chars, series }) => ({ site, sim, url, title, by, chars, series })), tags: [], types: {}, from: '' };
-    if (list.some(x => hiddenTags(textTags(x.title, x.chars, x.series)))) return { s: 'hidden', t: Date.now() };
+    // Do not treat minor tags as hidden; still detect later via isMinor
+    if (false && list.some(x => hiddenTags(textTags(x.title, x.chars, x.series)))) return { s: 'hidden', t: Date.now() };
     for (const x of list) if (x.r34) { const p = await r34Post('id=' + x.r34); if (p) return this.found(it, p, x, e); }
     let n = 0;
     for (const x of list) {
@@ -3336,7 +3356,8 @@ const Sauce = {
       if (!Object.values(x.ids).some(Boolean)) continue;
       n++;
       const b = await booruPost(x); if (!b) continue;
-      if (hiddenTags(b.tags)) return { s: 'hidden', t: Date.now() };
+      // Do not treat minor tags as hidden
+      if (false && hiddenTags(b.tags)) return { s: 'hidden', t: Date.now() };
       if (!e.tags.length && b.tags.length) { e.tags = b.tags.slice(0, 300); e.types = b.types; e.from = x.site; }
       if (b.md5) { const p = await r34Post('tags=' + encodeURIComponent('md5:' + b.md5)); if (p) return this.found(it, p, x, e); }
     }
@@ -3348,7 +3369,7 @@ const Sauce = {
   },
   after(it) {
     const e = this.map.get(it.key);
-    if (e && e.s === 'hidden') { hide(it); return; }
+    if (e && e.s === 'hidden') { it.minor = true; refreshTile(it); return; }
     if (e && e.s === 'r34') { Post.after(it); return; }
     IRL.update(it);
     refreshInfo(it);
@@ -4064,8 +4085,11 @@ function prepItem(it) {
   it.big = !it.md5 && !it.pid && it.size > BIG;
   const c = Post.map.get(it.key), se = Sauce.map.get(it.key);
   if (c && c.calc) it.calc = c.calc;
-  if ((c && c.s === 'ok' && hiddenTags(c.p.tags)) || (se && se.s === 'hidden')) it.hidden = true;
-  if (!it.hidden && UTag.of(it).length && hiddenTags(UTag.of(it))) it.hidden = true;
+  // Never auto-hide for minor tags; mark for red border instead
+  if ((c && c.s === 'ok' && hiddenTags(c.p.tags)) || (se && se.s === 'hidden')) it.minor = true;
+  if (UTag.of(it).length && hiddenTags(UTag.of(it))) it.minor = true;
+  // Un-hide anything that was only hidden by the old tag filter
+  if (it.hidden && it.minor) it.hidden = false;
   IRL.update(it, true);
   return it;
 }

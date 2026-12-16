@@ -838,83 +838,24 @@ public class MainActivity extends Activity {
         if (afd == null) return text(404, "text/plain", "missing");
         long size = afd.getLength();
         if (size < 0) size = afd.getParcelFileDescriptor().getStatSize();
-        FileInputStream in = afd.createInputStream();
+        InputStream in = afd.createInputStream();
         String mime = MIME.getOrDefault(ext(doc), "application/octet-stream");
         Map<String, String> h = noStore();
         h.put("Accept-Ranges", "bytes");
-        String range = header(reqHeaders, "Range");
-        if (range != null && range.startsWith("bytes=") && size > 0) {
-            String spec = range.substring(6).split(",")[0].trim();
-            long start, end;
-            try {
-                int dash = spec.indexOf('-');
-                String a = spec.substring(0, dash).trim(), b = spec.substring(dash + 1).trim();
-                if (a.isEmpty()) {   // the last N bytes
-                    start = Math.max(0, size - Long.parseLong(b));
-                    end = size - 1;
-                } else {
-                    start = Long.parseLong(a);
-                    end = b.isEmpty() ? size - 1 : Math.min(Long.parseLong(b), size - 1);
-                }
-            } catch (Exception e) {
-                start = 0;
-                end = size - 1;
-            }
-            if (start >= size || start > end) {
-                in.close();
-                h.put("Content-Range", "bytes */" + size);
-                return new WebResourceResponse(mime, null, 416, reason(416), h, new ByteArrayInputStream(new byte[0]));
-            }
-            long skipped = 0;
-            while (skipped < start) {
-                long n = in.skip(start - skipped);
-                if (n <= 0) break;
-                skipped += n;
-            }
-            long len = end - start + 1;
-            h.put("Content-Range", "bytes " + start + "-" + end + "/" + size);
-            h.put("Content-Length", String.valueOf(len));
-            return new WebResourceResponse(mime, null, 206, reason(206), h, new Limited(in, len));
-        }
-        if (size >= 0) h.put("Content-Length", String.valueOf(size));
-        return new WebResourceResponse(mime, null, 200, "OK", h, in);
-    }
-
-    /** Reads at most len bytes of the stream (the part of the file a Range request asked for). */
-    static class Limited extends InputStream {
-        final InputStream in;
-        long left;
-
-        Limited(InputStream in, long len) {
-            this.in = in;
-            this.left = len;
-        }
-
-        @Override
-        public int read() throws IOException {
-            if (left <= 0) return -1;
-            int b = in.read();
-            if (b >= 0) left--;
-            return b;
-        }
-
-        @Override
-        public int read(byte[] buf, int off, int len) throws IOException {
-            if (left <= 0) return -1;
-            int n = in.read(buf, off, (int) Math.min(len, left));
-            if (n > 0) left -= n;
-            return n;
-        }
-
-        @Override
-        public int available() throws IOException {
-            return (int) Math.min(in.available(), left);
-        }
-
-        @Override
-        public void close() throws IOException {
+        long[] r = RangeStream.parse(header(reqHeaders, "Range"), size);
+        if (r != null && r[0] < 0) {
             in.close();
+            h.put("Content-Range", "bytes */" + size);
+            return new WebResourceResponse(mime, null, 416, reason(416), h, new ByteArrayInputStream(new byte[0]));
         }
+        if (r != null) {
+            // WebView skips to the start of the range and sets Content-Length itself (see RangeStream), so the
+            // stream starts at byte 0 and ends at the end of the range. Skipping here as well read the wrong
+            // bytes, which froze videos on every seek.
+            h.put("Content-Range", "bytes " + r[0] + "-" + r[1] + "/" + size);
+            return new WebResourceResponse(mime, null, 206, reason(206), h, new RangeStream(in, r[0], r[1] + 1));
+        }
+        return new WebResourceResponse(mime, null, 200, "OK", h, in);
     }
 
     WebResourceResponse thumb(String doc, boolean full) {

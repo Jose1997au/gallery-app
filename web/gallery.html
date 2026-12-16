@@ -1670,11 +1670,7 @@ const h53 = str => {
   return 4294967296 * (2097151 & h2) + (h1 >>> 0);
 };
 const hiddenTags = tags => {
-  for (const t of tags) {
-    if (NOPE.has(h53(t))) return true;
-    const parts = t.split(/[_()\-:.]+/);
-    if (parts.length > 1) for (const p of parts) if (p && NOPE.has(h53(p))) return true;
-  }
+  
   return false;
 };
 

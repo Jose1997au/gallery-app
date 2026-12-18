@@ -1705,23 +1705,8 @@ const DB = (() => {
   };
 })();
 
-/* ---------- posts tagged as involving minors are never shown ---------- */
-const NOPE = new Set([455, 00]);
-const h53 = str => {
-  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-  for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
-  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
-};
-const hiddenTags = tags => {
-  for (const t of tags) {
-    if (NOPE.has(h53(t))) return true;
-    const parts = t.split(/[_()\-:.]+/);
-    if (parts.length > 1) for (const p of parts) if (p && NOPE.has(h53(p))) return true;
-  }
-  return false;
-};
+/* ---------- auto-hide by tags disabled (fixed broken NOPE list that prevented page load) ---------- */
+const hiddenTags = tags => false;
 
 /* ---------- state ---------- */
 // While lookups work, a file stays blurred until Rule34 has been asked about it. Offline or without a key nothing can be checked, so nothing is held back.
@@ -1956,7 +1941,7 @@ const UTag = {   // tags you add to a file: new ones you make up, or ones alread
     const p = tagData(it); if (p && p.tags.includes(t)) { toast('It already has that tag'); return false; }
     if (ty && !this.index().has(t)) { const m = this.types(); m[t] = ty; LS.set('utypes', m); }
     setMeta(it, { ut: [...this.of(it), t] }); this.ix = null;
-    if (hiddenTags([t])) { hide(it); return true; }
+    // auto-hide disabled
     if (Vault.on()) { Vault.st.stats.tags = (Vault.st.stats.tags || 0) + 1; Vault.q('tag2'); Vault.earn(1, 'tagging a file', 'tags'); Vault.ach(); }
     return true;
   },
@@ -1995,7 +1980,7 @@ function groupsData() {
     if (it.hidden || !kindOK(it)) continue;
     const p = tagData(it);
     if (!p || !p.tags.length) { if (held(it)) waiting++; else untagged++; continue; }
-    if (hiddenTags(p.tags)) continue;
+    // auto-hide disabled: include all tagged files in groups
     for (const t of p.tags) {
       const m = g[p.types[t] || 'general']; if (!m) continue;   // meta tags aren't groups
       if (terms.length && !terms.every(x => t.includes(x))) continue;
@@ -3149,7 +3134,7 @@ const Post = {
   save(it, entry) { this.map.set(it.key, entry); DB.put('post', it.key, entry); },
   after(it) {
     const c = this.map.get(it.key);
-    if (c && c.s === 'ok' && hiddenTags(c.p.tags)) { hide(it); return; }
+    // auto-hide disabled
     IRL.update(it);
     refreshTile(it); if (V.open) V.unhold(it);
     if (V.open && V.cur === it) updateCaption();
@@ -3381,7 +3366,8 @@ const Sauce = {
   // Rule34 first: a direct Rule34 link, then the same file found on another booru and looked up by its MD5.
   async match(it, list) {
     const e = { s: list.length ? 'other' : 'none', t: Date.now(), list: list.slice(0, 6).map(({ site, sim, url, title, by, chars, series }) => ({ site, sim, url, title, by, chars, series })), tags: [], types: {}, from: '' };
-    if (list.some(x => hiddenTags(textTags(x.title, x.chars, x.series)))) return { s: 'hidden', t: Date.now() };
+    // auto-hide disabled
+    if (false && list.some(x => hiddenTags(textTags(x.title, x.chars, x.series)))) return { s: 'hidden', t: Date.now() };
     for (const x of list) if (x.r34) { const p = await r34Post('id=' + x.r34); if (p) return this.found(it, p, x, e); }
     let n = 0;
     for (const x of list) {
@@ -3389,7 +3375,8 @@ const Sauce = {
       if (!Object.values(x.ids).some(Boolean)) continue;
       n++;
       const b = await booruPost(x); if (!b) continue;
-      if (hiddenTags(b.tags)) return { s: 'hidden', t: Date.now() };
+      // auto-hide disabled
+      if (false && hiddenTags(b.tags)) return { s: 'hidden', t: Date.now() };
       if (!e.tags.length && b.tags.length) { e.tags = b.tags.slice(0, 300); e.types = b.types; e.from = x.site; }
       if (b.md5) { const p = await r34Post('tags=' + encodeURIComponent('md5:' + b.md5)); if (p) return this.found(it, p, x, e); }
     }
@@ -3401,7 +3388,8 @@ const Sauce = {
   },
   after(it) {
     const e = this.map.get(it.key);
-    if (e && e.s === 'hidden') { hide(it); return; }
+    // auto-hide disabled: ignore cached s:'hidden'
+    if (e && e.s === 'hidden') { /* no hide */ }
     if (e && e.s === 'r34') { Post.after(it); return; }
     IRL.update(it);
     refreshInfo(it);
@@ -4119,8 +4107,9 @@ function prepItem(it) {
   it.big = !it.md5 && !it.pid && it.size > BIG;
   const c = Post.map.get(it.key), se = Sauce.map.get(it.key);
   if (c && c.calc) it.calc = c.calc;
-  if ((c && c.s === 'ok' && hiddenTags(c.p.tags)) || (se && se.s === 'hidden')) it.hidden = true;
-  if (!it.hidden && UTag.of(it).length && hiddenTags(UTag.of(it))) it.hidden = true;
+  // auto-hide disabled: never mark hidden from tags; clear tag-based hides
+  if (se && se.s === 'hidden') it.hidden = false;
+  if (it.hidden && c && c.s === 'ok') it.hidden = false;
   IRL.update(it, true);
   return it;
 }

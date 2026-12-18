@@ -1912,6 +1912,7 @@ const UTag = {   // tags you add to a file: new ones you make up, or ones alread
     if (ty && !this.index().has(t)) { const m = this.types(); m[t] = ty; LS.set('utypes', m); }
     setMeta(it, { ut: [...this.of(it), t] }); this.ix = null;
     if (hiddenTags([t])) { hide(it); return true; }
+    if (Vault.on()) { Vault.st.stats.tags = (Vault.st.stats.tags || 0) + 1; Vault.q('tag2'); Vault.earn(1, 'tagging a file', 'tags'); Vault.ach(); }
     return true;
   },
   remove(it, t) { setMeta(it, { ut: this.of(it).filter(x => x !== t) }); this.ix = null; },
@@ -5916,7 +5917,7 @@ const PACKS = {
 const FREE_REVEALS = 2, FREE_SCRATCH = 2;
 const SURGE = .15;   // each thing bought costs 15% more than the last; prices reset twice a day, at 4 AM and 4 PM
 const SPIN_COST = 5, SCRATCH_COST = 4;
-const CAPS = { events: 6, views: 8, lucky: 4, gift: 2 };
+const CAPS = { events: 6, views: 8, lucky: 4, gift: 2, tags: 5 };
 const GAME_FULL = 40, GAME_HALF = 80, GAME_SLOW = 120;   // keys a day from games: full rate, then half, then a quarter, then slower and slower, but never nothing
 const gameRate = got => got < GAME_FULL ? 1 : got < GAME_HALF ? .5 : got < GAME_SLOW ? .25 : 30 / got;
 const halfKey = () => { const h = new Date().getHours(); return WB.dayKey() + (h >= 4 && h < 16 ? 'a' : 'b'); };   // 4 AM to 4 PM, then 4 PM to 4 AM
@@ -5948,6 +5949,8 @@ const QUESTS = {   // five a day
   mem1: { text: 'Finish a Memory game', goal: 1, keys: 2 },
   puz1: { text: 'Solve a puzzle', goal: 1, keys: 3 },
   hard1: { text: 'Win a game on Hard', goal: 1, keys: 3 },
+  variety3: { text: 'Win 3 different games', goal: 3, max: true, keys: 3 },
+  tag2: { text: 'Add 2 of your own tags', goal: 2, keys: 2 },
 };
 const WQUESTS = {   // three a week, from Monday
   wunlock: { text: 'Unlock 40 files', goal: 40, keys: 8 },
@@ -5987,6 +5990,18 @@ const ACH = [   // once each
   { id: 'safe10', text: 'Crack 10 safes', goal: 10, keys: 10, of: v => v.stats.safes },
   { id: 'puz10', text: 'Solve 10 puzzles', goal: 10, keys: 10, of: v => v.stats.puzzles },
   { id: 'hard25', text: 'Win 25 games on Hard', goal: 25, keys: 20, of: v => v.stats.hard },
+  { id: 'hard100', text: 'Win 100 games on Hard', goal: 100, keys: 40, of: v => v.stats.hard || 0 },
+  { id: 'mem10', text: 'Finish 10 Memory games', goal: 10, keys: 10, of: v => v.stats.mems || 0 },
+  { id: 'memperf', text: 'A perfect Memory game: no wrong flips', goal: 1, keys: 15, of: v => v.stats.memPerfect || 0 },
+  { id: 'safe3', text: 'Crack a safe in 3 tries or fewer', goal: 1, keys: 10, of: v => v.stats.safeQuick || 0 },
+  { id: 'puz6', text: 'Solve a 6 by 6 puzzle', goal: 6, keys: 20, of: v => v.stats.puzBig || 0 },
+  { id: 'lock10', text: 'Pick 10 locks in one go', goal: 10, keys: 20, of: v => v.stats.lockBest || 0 },
+  { id: 'rain120', text: 'Catch 120 keys in one Key rain', goal: 120, keys: 20, of: v => v.stats.rainBest || 0 },
+  { id: 'all5', text: 'Win all five skill games in one day', goal: 1, keys: 15, of: v => v.stats.allDay || 0 },
+  { id: 'tag10', text: 'Add 10 of your own tags', goal: 10, keys: 5, of: v => v.stats.tags || 0 },
+  { id: 'spin50', text: 'Spin the wheel 50 times', goal: 50, keys: 10, of: v => v.stats.spins || 0 },
+  { id: 'u5000', text: 'Unlock 5000 files', goal: 5000, keys: 120, of: v => v.unlocked },
+  { id: 'log100', text: 'Visit 100 days in a row', goal: 100, keys: 80, of: v => v.login.best },
 ];
 const PITY = 25;   // cards without a Legendary before one is guaranteed
 const EARN = [
@@ -5997,6 +6012,8 @@ const EARN = [
   'Daily quests, 1 to 3 keys each and 4 more for all five. Weekly quests, 6 to 10 keys',
   'Games, on Easy, Normal or Hard: Hard pays 2.5 times as much. The full rate for your first 40 keys a day, then less and less, but they never stop paying. Lock picking, Hard safes and puzzles open sealed files with no daily limit; each one gets harder',
   'Today’s bounty: finish all five daily quests and a sealed Epic or Legendary is yours',
+  'Your first win at each game every day: 2 more keys. Perfect plays pay extra: a Memory game with no wrong flips, a safe cracked in 3 tries',
+  'A key for each tag you add to a file, up to 5 a day',
   'Achievements, from 5 up to 80 keys, and finishing a set of a character, series or artist',
 ];
 const weekKey = () => { const d = new Date(Date.now() - 4 * 3600e3); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
@@ -6041,7 +6058,7 @@ const Vault = {
   blank() {
     return { on: false, startedAt: 0, scope: 'unmarked', keys: 0, day: '', got: {}, buys: 0, reveals: 0, packDay: '', drops: 0, dropT: 0, vseen: [], vcount: 0, freeBig: 0, spins: 0, scratch: 0, scrPend: '',
       quests: { day: '', list: [], bonus: false }, weekq: { wk: '', list: [], bonus: false }, sets: [], unlocked: 0, rest: '', ach: {}, recent: [],
-      login: { last: '', n: 0, best: 0 }, stats: { packs: 0, legend: 0, quests: 0, drops: 0, spins: 0, scratched: 0, locks: 0, lockBest: 0, rainBest: 0, maxKeys: 0, hard: 0, safes: 0, mems: 0, puzzles: 0 } };
+      login: { last: '', n: 0, best: 0 }, stats: { packs: 0, legend: 0, quests: 0, drops: 0, spins: 0, scratched: 0, locks: 0, lockBest: 0, rainBest: 0, maxKeys: 0, hard: 0, safes: 0, mems: 0, puzzles: 0, memPerfect: 0, safeQuick: 0, puzBig: 0, tags: 0, allDay: 0 } };
   },
   async load() {
     const v = await DB.get('kv', 'vault'), b = this.blank();
@@ -6798,6 +6815,7 @@ const Locks = {   // tap when the dot passes the gold; five pins open a lock
   },
   end() {
     this.over = true; Vault.played();
+    if (this.opened >= 1) firstWin('locks');
     if (this.d === 'hard' && this.opened >= 3 && Vault.on()) { Vault.st.stats.hard = (Vault.st.stats.hard || 0) + 1; Vault.q('hard1'); Vault.wq('whard'); Vault.ach(); Vault.save(); }
     const best = Math.max(+LS.get('lockBest', 0) || 0, this.opened); LS.set('lockBest', best);
     const box = document.createElement('div'); box.className = 'aend';
@@ -6913,6 +6931,7 @@ const Rain = {   // catch the falling keys, golden ones are worth five, dodge th
       const v = Vault.st; v.stats.rainBest = Math.max(v.stats.rainBest || 0, this.caught);
       Vault.q('rain30', this.caught); Vault.wq('wrain', this.caught); Vault.ach();
       keys = Vault.earn(Math.floor(this.score / 12 * DIFF[this.d].pay), `catching ${this.caught} keys`, 'games');
+      if (this.caught >= 10 && this.mode !== 'event') firstWin('rain');
       if (this.d === 'hard' && this.caught >= 30 && this.mode !== 'event') { v.stats.hard = (v.stats.hard || 0) + 1; Vault.q('hard1'); Vault.wq('whard'); Vault.ach(); Vault.save(); }
     }
     Vault.played(); this.hud();
@@ -6999,6 +7018,7 @@ const Safe = {
     const g = this.g, v = Vault.st, left = g.C.tries - g.rows.length;
     g.over = true; g.won = true; Sfx.play('win'); buzz('fin', false);
     v.stats.safes = (v.stats.safes || 0) + 1; Vault.q('safe1');
+    if (g.rows.length <= 3) { v.stats.safeQuick = (v.stats.safeQuick || 0) + 1; setTimeout(() => Vault.earn(3, 'a quick crack', 'firsts'), 1600); }
     g.keys = gameWin('safe', g.d, 3 + left, `cracking the safe in ${plural(g.rows.length, 'try', 'tries')}`);
     if (g.d === 'hard' && g.rows.length <= this.fileTries()) {   // each file today needs a quicker crack than the last
       const [it] = Vault.draw(1);
@@ -7048,6 +7068,7 @@ const Mem = {
     const g = this.g; g.over = true;
     if (won) {
       const v = Vault.st; v.stats.mems = (v.stats.mems || 0) + 1; Vault.q('mem1');
+      if (g.flips === g.C.p) { v.stats.memPerfect = (v.stats.memPerfect || 0) + 1; setTimeout(() => Vault.earn(3, 'a perfect game', 'firsts'), 1600); }
       g.keys = gameWin('memory', g.d, g.C.p * .5 + Math.max(0, g.C.p * 2 - g.flips) * .5, `matching ${g.C.p} pairs in ${g.flips} flips`);
       Sfx.play('win');
     } else { Sfx.play('unpick'); Vault.played(); }
@@ -7111,6 +7132,7 @@ const Puz = {
     const g = this.g, v = Vault.st; g.over = true;
     v.stats.puzzles = (v.stats.puzzles || 0) + 1; Vault.q('puz1'); Vault.wq('wpuz');
     if (g.own && Vault.sealed(g.it)) { v.got.puzfiles = (v.got.puzfiles || 0) + 1; Vault.unlock([g.it], 'puzzle'); }
+    v.stats.puzBig = Math.max(v.stats.puzBig || 0, g.n);
     g.keys = gameWin('puzzle', g.d, { 3: 2, 4: 4, 5: 7, 6: 10, 7: 14 }[g.n] || 4, `solving a ${g.n} by ${g.n} puzzle`);
     Sfx.play('win'); buzz('fin', false); this.render();
     const box = sheet.querySelector('.puz'); if (box) burst(box, Vault.rarity(g.it), 30);
@@ -7129,7 +7151,15 @@ sheet.addEventListener('click', e => {
 const best = (k, l = '') => { const b = +LS.get(k, 0) || 0; return b ? `Best: ${b}${l}. ` : ''; };
 const DIFF = { easy: { name: 'Easy', pay: 1 }, normal: { name: 'Normal', pay: 1.6 }, hard: { name: 'Hard', pay: 2.5 } };   // harder pays more
 const diffOf = id => { const d = LS.get('diff-' + id, 'normal'); return DIFF[d] ? d : 'normal'; };
+function firstWin(id) {   // the first win at each game every day pays a little more, and trying them all counts
+  if (!Vault.on() || LS.get('noFirsts', false)) return;
+  const v = Vault.st, fw = v.got.fw || (v.got.fw = {}); if (fw[id]) return;
+  fw[id] = 1; const n = Object.keys(fw).length, g = GAMES.find(x => x.id === id);
+  Vault.q('variety3', n); if (n >= 5) { v.stats.allDay = 1; Vault.ach(); }
+  setTimeout(() => Vault.earn(2, `your first ${g ? g.name : 'game'} win today`, 'firsts'), 1100);
+}
 function gameWin(id, d, base, why, hard = true) {   // keys by difficulty; a Hard win counts toward its own quests
+  firstWin(id);
   const n = Vault.earn(Math.max(1, Math.round(base * DIFF[d].pay)), why, 'games');
   if (d === 'hard' && hard && Vault.on()) { const v = Vault.st; v.stats.hard = (v.stats.hard || 0) + 1; Vault.q('hard1'); Vault.wq('whard'); Vault.ach(); }
   Vault.played(); Vault.save();

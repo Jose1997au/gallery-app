@@ -5914,10 +5914,13 @@ const PACKS = {
   big: { name: 'Big pack', n: 5, cost: 14, guar: ['epic', 'legendary'], sub: '5 files, at least one Epic' },
 };
 const FREE_REVEALS = 2, FREE_SCRATCH = 2;
-const SURGE = .15;   // each thing bought today costs 15% more than the last; prices reset at 4 AM
+const SURGE = .15;   // each thing bought costs 15% more than the last; prices reset twice a day, at 4 AM and 4 PM
 const SPIN_COST = 5, SCRATCH_COST = 4;
-const CAPS = { events: 6, views: 8, lucky: 4, gift: 2, lockfiles: 3 };
-const GAME_FULL = 40, GAME_HALF = 80, GAME_MAX = 120;   // keys a day from games: full rate, then half, then a quarter, then none until 4 AM
+const CAPS = { events: 6, views: 8, lucky: 4, gift: 2 };
+const GAME_FULL = 40, GAME_HALF = 80, GAME_SLOW = 120;   // keys a day from games: full rate, then half, then a quarter, then slower and slower, but never nothing
+const gameRate = got => got < GAME_FULL ? 1 : got < GAME_HALF ? .5 : got < GAME_SLOW ? .25 : 30 / got;
+const halfKey = () => { const h = new Date().getHours(); return WB.dayKey() + (h >= 4 && h < 16 ? 'a' : 'b'); };   // 4 AM to 4 PM, then 4 PM to 4 AM
+const nextReset = () => { const h = new Date().getHours(); return h >= 4 && h < 16 ? '4 PM' : '4 AM'; };
 const GAME_SRC = new Set(['games', 'rain', 'locks']);
 const STASH = [   // holding keys pays: better odds in every draw, files found sooner while browsing, interest each morning
   { at: 0, name: 'No bonus yet', luck: { common: 60, rare: 27, epic: 10, legendary: 3 }, every: 600, max: 10, interest: 0 },
@@ -5992,7 +5995,7 @@ const EARN = [
   'While you browse, a sealed file unlocks itself now and then. The more keys you hold, the sooner',
   'A key for every 12 different files you look at, up to 8 a day',
   'Daily quests, 1 to 3 keys each and 4 more for all five. Weekly quests, 6 to 10 keys',
-  'Games, on Easy, Normal or Hard: Hard pays 2.5 times as much. The full rate for your first 40 keys a day, then half, then a quarter, up to 120. Lock picking, Hard safes and puzzles also open sealed files',
+  'Games, on Easy, Normal or Hard: Hard pays 2.5 times as much. The full rate for your first 40 keys a day, then less and less, but they never stop paying. Lock picking, Hard safes and puzzles open sealed files with no daily limit; each one gets harder',
   'Today’s bounty: finish all five daily quests and a sealed Epic or Legendary is yours',
   'Achievements, from 5 up to 80 keys, and finishing a set of a character, series or artist',
 ];
@@ -6058,8 +6061,9 @@ const Vault = {
   on() { return !!(this.st && this.st.on); },
   tier(k) { const n = k == null ? (this.st ? this.st.keys : 0) : k; let t = 0; STASH.forEach((x, i) => { if (n >= x.at) t = i; }); return t; },
   stash(k) { return STASH[this.tier(k)]; },
-  price(base) { return Math.ceil(+(base * (1 + SURGE * ((this.st && this.st.buys) || 0))).toFixed(6)); },
-  pay(n) { if (!this.st || this.st.keys < n) return false; this.st.keys -= n; this.st.buys = (this.st.buys || 0) + 1; return true; },
+  fresh() { const k = halfKey(); if (this.st && this.st.buyHalf !== k) { this.st.buyHalf = k; this.st.buys = 0; } },   // prices drop back twice a day
+  price(base) { this.fresh(); return Math.ceil(+(base * (1 + SURGE * ((this.st && this.st.buys) || 0))).toFixed(6)); },
+  pay(n) { if (!this.st || this.st.keys < n) return false; this.fresh(); this.st.keys -= n; this.st.buys = (this.st.buys || 0) + 1; return true; },
   sealed(it) {
     const st = this.st; if (!st || !st.on || !it) return false;
     if (Week.away(it)) return true;   // videos and GIFs, put away for the week
@@ -6134,10 +6138,10 @@ const Vault = {
     if (CAPS[src] != null) { const got = this.st.got[src] || 0; n = Math.min(n, CAPS[src] - got); if (n <= 0) return 0; this.st.got[src] = got + n; }
     if (GAME_SRC.has(src)) {   // games pay the full rate for the first 40 keys a day, then half, then a quarter
       const want = n; let got = this.st.got.games || 0, fr = this.st.got.gfrac || 0; n = 0;
-      for (let i = 0; i < want && got < GAME_MAX; i++) { fr += got < GAME_FULL ? 1 : got < GAME_HALF ? .5 : .25; if (fr >= 1 - 1e-9) { fr -= 1; n++; got++; } }
+      for (let i = 0; i < want; i++) { fr += gameRate(got); if (fr >= 1 - 1e-9) { fr -= 1; n++; got++; } }
       this.st.got.games = got; this.st.got.gfrac = fr;
-      if (n < want) why += got >= GAME_MAX ? ' (games are done paying today)' : got <= GAME_HALF ? ' (half rate today)' : ' (quarter rate today)';
-      if (n <= 0) { this.save(); if (want > 0 && got >= GAME_MAX) toast('Games are done paying keys for today. They pay again after 4 AM'); return 0; }
+      if (n < want) why += got <= GAME_HALF ? ' (half rate today)' : got <= GAME_SLOW ? ' (quarter rate today)' : ' (slow rate today)';
+      if (n <= 0) { this.save(); return 0; }
     }
     this.st.keys += n; this.saw(); this.save(); this.refresh();
     KeyPop.show(n, why);
@@ -6273,7 +6277,7 @@ const Vault = {
     const r = this.rarity(it), R = RARITY[r], k = this.st.keys, cost = this.price(R.cost), pc = this.price(PACKS.std.cost);
     Sfx.play('tap');
     openSheet(`<div class="vprompt"><div class="vseal r-${r}"><span class="vblur">${it.tiny ? `<img alt="" src="${esc(it.tiny)}">` : ''}</span>${icon('lock')}<i class="rtag">${R.name}</i></div>
-      <h3>${R.name} file, sealed</h3><p class="pnote">It takes ${plural(cost, 'key', 'keys')} to unlock${cost > R.cost ? ' today' : ''}. You have ${k}.${this.st.buys ? ' Prices go up a little with each buy today.' : ''}</p>
+      <h3>${R.name} file, sealed</h3><p class="pnote">It takes ${plural(cost, 'key', 'keys')} to unlock${cost > R.cost ? ' today' : ''}. You have ${k}.${this.st.buys ? ` Prices go up with each buy and drop back at ${nextReset()}.` : ''}</p>
       <div class="btns"><button class="btn primary" data-vault="buy"${k < cost ? ' disabled' : ''}>${icon('key')}Unlock it (${cost})</button><button class="btn ghost" data-vault="pack"${k < pc ? ' disabled' : ''}>A 2-file pack instead (${pc})</button><button class="btn ghost" data-vault="hub">Ways to get keys</button></div></div>`, { type: 'vault', it });
   },
   reveal(list, title) { Pack.show(list, { title }); },
@@ -6313,9 +6317,9 @@ const Vault = {
       <p class="sh">Free today</p>${this.freeHTML()}
       <p class="sh">Packs</p><div class="vpacks">${['std', 'big'].map(k => { const P = PACKS[k], free = k === 'big' && v.freeBig > 0, pr = this.price(P.cost); return `<button class="vpack${k === 'big' ? ' big' : ''}" data-vault="${k}"${(free || v.keys >= pr) && c.sealed ? '' : ' disabled'}>${icon('pack')}<b>${P.name}</b><small>${P.sub}</small><em>${free ? 'Free' : `${pr} keys`}</em></button>`; }).join('')}</div>
       ${this.sealedList().some(it => this.rarity(it) === 'legendary') ? `<p class="vnote">A Legendary is guaranteed within ${plural(Math.max(1, PITY - (v.since || 0)), 'card', 'cards')}.</p>` : ''}
-      <p class="vnote">${v.buys ? `You’ve bought ${plural(v.buys, 'thing', 'things')} today, so prices are up ${Math.round(SURGE * v.buys * 100)}%. They reset at 4 AM.` : 'Each buy today raises prices 15% until 4 AM.'}</p>
+      <p class="vnote">${v.buys ? `You’ve bought ${plural(v.buys, 'thing', 'things')} since prices last dropped, so they’re up ${Math.round(SURGE * v.buys * 100)}%. They drop back at ${nextReset()}.` : `Each buy raises prices 15%. They drop back twice a day, next at ${nextReset()}.`}</p>
       <p class="sh">Games that pay keys</p><div class="vfree">${GAMES.filter(g => g.id !== 'wheel' && g.id !== 'scratch').map(g => `<button class="vtile" data-vault="${g.id}" style="--tc:${g.tc || '#8fb8ff'}">${icon(g.icon)}<b>${esc(g.name)}</b><small>${esc(g.sub())}</small></button>`).join('')}</div>
-      <p class="vnote">${(() => { const gg = v.got.games || 0; return gg < GAME_FULL ? `Games pay the full rate for ${GAME_FULL - gg} more keys today, then half, then a quarter, up to ${GAME_MAX}.` : gg < GAME_HALF ? `Games pay half rate now, then a quarter, up to ${GAME_MAX} keys today.` : gg < GAME_MAX ? `Games pay a quarter rate now, ${GAME_MAX - gg} more keys today.` : 'Games are done paying keys today. They pay again after 4 AM.'; })()}</p>
+      <p class="vnote">${(() => { const gg = v.got.games || 0; const r = gameRate(gg); return gg < GAME_FULL ? `Games pay the full rate for ${GAME_FULL - gg} more keys today, then less and less. They never stop paying.` : `Games pay ${r >= .5 ? 'half' : r >= .25 ? 'a quarter of' : `${Math.round(r * 100)}% of`} the full rate now, and less the more you earn today. Back to full at 4 AM.`; })()}</p>
       ${this.questsHTML()}
       <p class="sh">How keys come</p><ul class="vlist">${EARN.map(x => `<li>${icon('key')}<span>${esc(x)}</span></li>`).join('')}</ul>
       <div class="btns"><button class="btn ghost" data-vault="settings">Achievements and settings</button></div>`, { type: 'vault', hub: true });
@@ -6541,7 +6545,7 @@ function setVault() {
   return pageHead('Vault') + `<div class="stats">${statTile(v.keys, 'Keys')}${statTile(c.open, 'Unlocked')}${statTile(c.sealed, 'Still sealed')}</div>
     <div class="grp">${togCell('vaultNew', 'Seal new files', 'Files you add start out sealed')}${togCell('irlVault', 'Seal IRL files too', 'Off: IRL files stay open')}${togCell('rring', 'Rarity borders', 'Color the edge of each file by its rarity')}</div>
     <p class="sh">Achievements, ${got} of ${ACH.length}</p><ul class="qlist" aria-label="Achievements">${ACH.map(a => { const n = Math.min(a.goal, a.of(v) || 0), d = !!v.ach[a.id]; return `<li class="${d ? 'done' : ''}">${icon(d ? 'check' : 'trophy')}<span>${esc(a.text)}</span><em>${d ? 'Done' : `+${a.keys}`}</em>${d ? '' : `<span class="qbar" aria-hidden="true"><i style="width:${(n / a.goal * 100).toFixed(0)}%"></i></span>`}</li>`; }).join('')}</ul>
-    <p class="sh">Costs</p><div class="grp"><div class="cell stack"><span class="lbl">${Object.values(RARITY).map(R => `${R.name}: ${plural(R.cost, 'key', 'keys')}`).join('. ')}. ${['std', 'big'].map(k => `${PACKS[k].name}: ${PACKS[k].sub}, ${PACKS[k].cost} keys`).join('. ')}. Extra wheel spins ${SPIN_COST} keys, scratch cards ${SCRATCH_COST}. Each buy raises prices 15% for the rest of the day.</span></div></div>
+    <p class="sh">Costs</p><div class="grp"><div class="cell stack"><span class="lbl">${Object.values(RARITY).map(R => `${R.name}: ${plural(R.cost, 'key', 'keys')}`).join('. ')}. ${['std', 'big'].map(k => `${PACKS[k].name}: ${PACKS[k].sub}, ${PACKS[k].cost} keys`).join('. ')}. Extra wheel spins ${SPIN_COST} keys, scratch cards ${SCRATCH_COST}. Each buy raises prices 15%; they drop back at 4 AM and 4 PM.</span></div></div>
     <p class="sh">Your stash</p><div class="grp"><div class="cell stack"><span class="lbl">${STASH.slice(1).map(x => `${x.name}, ${x.at}+ keys: ${x.interest} interest a morning, a find every ${Math.round(x.every / 60)} min, ${(Math.round((x.luck.epic + x.luck.legendary) / 13 * 10) / 10).toFixed(1)}× the Epic and Legendary odds`).join('. ')}.</span></div></div>
     <p class="sh">How keys come</p><ul class="vlist">${EARN.map(x => `<li>${icon('key')}<span>${esc(x)}</span></li>`).join('')}</ul>
     ${Week.on() ? '<p class="foot">The Vault stays on while your week challenge runs.</p>' : `<div class="btns" style="margin-top:14px"><button class="btn ghost" data-vault="end">${Date.now() - (Vault.endSure || 0) < 4000 ? 'Tap again to unlock everything' : 'Unlock everything and end the Vault'}</button></div>`}`;
@@ -6739,7 +6743,7 @@ const Locks = {   // tap when the dot passes the gold; five pins open a lock
     this.reset();
   },
   reset() {
-    this.opened = 0; this.picks = 3; this.over = false; this.busy = false;
+    this.opened = 0; this.since = 0; this.picks = 3; this.over = false; this.busy = false;
     const old = this.el.querySelector('.aend'); if (old) old.remove();
     this.newLock(); this.hud();
     cancelAnimationFrame(this.raf); this.last = performance.now(); this.raf = requestAnimationFrame(t => this.loop(t));
@@ -6787,7 +6791,8 @@ const Locks = {   // tap when the dot passes the gold; five pins open a lock
       const v = Vault.st; v.stats.locks = (v.stats.locks || 0) + 1; v.stats.lockBest = Math.max(v.stats.lockBest || 0, this.opened);
       Vault.q('lock3', this.opened); Vault.wq('wlocks'); Vault.ach();
       Vault.earn(Math.max(1, Math.round((this.clean ? 2 : 1) * DIFF[this.d].pay)), this.clean ? 'a clean pick' : 'picking a lock', 'games');
-      if (this.opened % 4 === 0 && (v.got.lockfiles || 0) < CAPS.lockfiles) { const [it] = Vault.draw(1); if (it) { v.got.lockfiles = (v.got.lockfiles || 0) + 1; const lucky = Vault.unlock([it], 'locks'); Drop.show(it, lucky, 'Behind the lock'); } }
+      this.since = (this.since || 0) + 1;
+      if (this.since >= 4 + (v.got.lockfiles || 0)) { const [it] = Vault.draw(1); if (it) { this.since = 0; v.got.lockfiles = (v.got.lockfiles || 0) + 1; const lucky = Vault.unlock([it], 'locks'); Drop.show(it, lucky, 'Behind the lock'); } }
     }
     setTimeout(() => { if (!this.on || this.over) return; this.busy = false; this.newLock(); }, 900);
   },
@@ -6796,7 +6801,7 @@ const Locks = {   // tap when the dot passes the gold; five pins open a lock
     if (this.d === 'hard' && this.opened >= 3 && Vault.on()) { Vault.st.stats.hard = (Vault.st.stats.hard || 0) + 1; Vault.q('hard1'); Vault.wq('whard'); Vault.ach(); Vault.save(); }
     const best = Math.max(+LS.get('lockBest', 0) || 0, this.opened); LS.set('lockBest', best);
     const box = document.createElement('div'); box.className = 'aend';
-    box.innerHTML = `<h3>${plural(this.opened, 'lock', 'locks')} picked</h3><p>Best: ${best}. A lock pays a key, a clean one two. Every fourth lock in a run opens a sealed file, up to ${CAPS.lockfiles} a day.</p><button class="btn primary" type="button">Again</button><button class="btn ghost" type="button">Done</button>`;
+    box.innerHTML = `<h3>${plural(this.opened, 'lock', 'locks')} picked</h3><p>Best: ${best}. A lock pays a key, a clean one two. Picking ${4 + (Vault.st.got.lockfiles || 0)} locks in a row opens your next sealed file. Each file today takes one more.</p><button class="btn primary" type="button">Again</button><button class="btn ghost" type="button">Done</button>`;
     this.el.querySelector('.afield').append(box);
     const [again, done] = box.querySelectorAll('button'); again.onclick = () => this.reset(); done.onclick = () => this.close();
   },
@@ -6968,7 +6973,7 @@ const Safe = {
   render() {
     const g = this.g, C = g.C, left = C.tries - g.rows.length;
     const rows = g.rows.map(r => `<li>${r.g.map(s => this.peg(s)).join('')}<span class="pegs" aria-label="${r.gold} in the right spot, ${r.silver} in the wrong spot">${'<i class="pg gold"></i>'.repeat(r.gold)}${'<i class="pg silver"></i>'.repeat(r.silver)}${'<i class="pg"></i>'.repeat(C.n - r.gold - r.silver)}</span></li>`).join('');
-    const end = g.over ? `<div class="safeend${g.won ? ' won' : ''}"><b>${g.won ? `Cracked in ${plural(g.rows.length, 'try', 'tries')}` : 'The safe stays shut'}</b><small>${g.won ? (g.keys ? `+${plural(g.keys, 'key', 'keys')}${g.file ? ', and a sealed file' : ''}` : 'No keys left to pay today') : 'The code was'}</small>${g.won ? '' : `<span class="safecode">${g.code.map(s => this.peg(s)).join('')}</span>`}</div>
+    const end = g.over ? `<div class="safeend${g.won ? ' won' : ''}"><b>${g.won ? `Cracked in ${plural(g.rows.length, 'try', 'tries')}` : 'The safe stays shut'}</b><small>${g.won ? (g.keys ? `+${plural(g.keys, 'key', 'keys')}${g.file ? ', and a sealed file' : g.d === 'hard' ? `. The next file needs ${plural(this.fileTries(), 'try', 'tries')} or fewer` : ''}` : 'No keys this time') : 'The code was'}</small>${g.won ? '' : `<span class="safecode">${g.code.map(s => this.peg(s)).join('')}</span>`}</div>
       <div class="btns"><button class="btn primary" data-sf="again">Again</button><button class="btn ghost" data-play="home">Done</button></div>` : '';
     openSheet(`${Play.head('Safe cracker')}<p class="pnote">${g.over ? DIFF[g.d].name : `${DIFF[g.d].name}: ${plural(left, 'try', 'tries')} left. ${C.n} symbols from ${C.k}, repeats allowed.`}</p>
       <ol class="safel" aria-label="Your tries">${rows}</ol>${end || `<div class="safecur" aria-label="Your guess">${Array.from({ length: C.n }, (_, i) => g.cur[i] != null ? this.peg(g.cur[i]) : '<span class="sf vac"></span>').join('')}</div>
@@ -6976,6 +6981,7 @@ const Safe = {
       <div class="btns"><button class="btn primary" data-sf="try"${g.cur.length === C.n ? '' : ' disabled'}>Try it</button></div>`}`, { type: 'safe' });
     const l = sheet.querySelector('.safel'); if (l) l.scrollTop = l.scrollHeight;
   },
+  fileTries() { return Math.max(2, SAFE.hard.tries - (Vault.st.got.safefiles || 0)); },
   put(s) { const g = this.g; if (!g.over && g.cur.length < g.C.n) { g.cur.push(s); Sfx.play('tap'); this.render(); } },
   del() { this.g.cur.pop(); this.render(); },
   guess() {
@@ -6994,7 +7000,7 @@ const Safe = {
     g.over = true; g.won = true; Sfx.play('win'); buzz('fin', false);
     v.stats.safes = (v.stats.safes || 0) + 1; Vault.q('safe1');
     g.keys = gameWin('safe', g.d, 3 + left, `cracking the safe in ${plural(g.rows.length, 'try', 'tries')}`);
-    if (g.d === 'hard' && (v.got.safefiles || 0) < 2) {
+    if (g.d === 'hard' && g.rows.length <= this.fileTries()) {   // each file today needs a quicker crack than the last
       const [it] = Vault.draw(1);
       if (it) { v.got.safefiles = (v.got.safefiles || 0) + 1; g.file = true; const lucky = Vault.unlock([it], 'safe'); setTimeout(() => Drop.show(it, lucky, 'Inside the safe'), 900); }
     }
@@ -7046,7 +7052,7 @@ const Mem = {
       Sfx.play('win');
     } else { Sfx.play('unpick'); Vault.played(); }
     const box = $('#memend');
-    if (box) box.innerHTML = `<div class="safeend${won ? ' won' : ''}"><b>${won ? `All pairs in ${plural(g.flips, 'flip', 'flips')}` : 'Out of flips'}</b><small>${won ? (g.keys ? `+${plural(g.keys, 'key', 'keys')}` : 'No keys left to pay today') : `${g.done.size / 2} of ${g.C.p} pairs`}</small></div><div class="btns"><button class="btn primary" data-mm="again">Again</button><button class="btn ghost" data-play="home">Done</button></div>`;
+    if (box) box.innerHTML = `<div class="safeend${won ? ' won' : ''}"><b>${won ? `All pairs in ${plural(g.flips, 'flip', 'flips')}` : 'Out of flips'}</b><small>${won ? (g.keys ? `+${plural(g.keys, 'key', 'keys')}` : 'No keys this time') : `${g.done.size / 2} of ${g.C.p} pairs`}</small></div><div class="btns"><button class="btn primary" data-mm="again">Again</button><button class="btn ghost" data-play="home">Done</button></div>`;
   },
 };
 sheet.addEventListener('click', e => {
@@ -7059,9 +7065,10 @@ sheet.addEventListener('click', e => {
 const PUZ = { easy: 3, normal: 4, hard: 5 };
 const Puz = {
   g: null,
+  min: () => Math.min(7, 3 + Math.floor((Vault.st.got.puzfiles || 0) / 3)),   // every third sealed puzzle today is a size bigger
   async open(d) {
-    const n = PUZ[d] || 4, v = Vault.st, sealed = (v.got.puzfiles || 0) < 3;
-    let it = sealed ? Vault.draw(1)[0] : null; const own = !!it;
+    const v = Vault.st, n = Math.max(PUZ[d] || 4, Puz.min()), bigger = n > (PUZ[d] || 4);
+    let it = Vault.draw(1)[0]; const own = !!it;
     if (!it) it = pick(playPool().filter(x => x.kind === 'image'));
     if (!it) { toast('There’s no picture to make a puzzle from'); return; }
     const u = await peekThumb(it); if (!u) { toast('That picture couldn’t be loaded. Try again'); return; }
@@ -7080,18 +7087,18 @@ const Puz = {
       const opts = nb.filter(x => x !== last), to = opts[Math.floor(Math.random() * opts.length)];
       order[e0] = order[to]; order[to] = -1; last = e0; e0 = to;
     }
-    this.g = { d, n, it, own, src, order, moves: 0, over: false, keys: 0 };
+    this.g = { d, n, it, own, src, order, moves: 0, over: false, keys: 0, bigger };
     this.render(); Sfx.play('deal');
   },
   render() {
     const g = this.g, n = g.n;
-    openSheet(`${Play.head('Puzzle')}<p class="pnote" id="puznote">${g.over ? '' : `${DIFF[g.d].name}, ${n} by ${n}. ${g.own ? 'Solve it and this sealed file is yours.' : 'Today’s three sealed puzzles are done, so this one pays keys only.'}`}</p>
+    openSheet(`${Play.head('Puzzle')}<p class="pnote" id="puznote">${g.over ? '' : `${DIFF[g.d].name}, ${n} by ${n}${g.bigger ? ', bigger since you’ve solved a few today' : ''}. ${g.own ? 'Solve it and this sealed file is yours.' : 'Everything is unlocked, so this one pays keys only.'}`}</p>
       ${g.over ? `<div class="puz solved r-${Vault.rarity(g.it)}"><img alt="" src="${g.src}"></div>` : `<div class="puz${g.own ? ' veiled' : ''} r-${Vault.rarity(g.it)}" style="--n:${n}">${g.order.map((p, i) => p < 0 ? `<span class="pz hole"></span>` : `<button class="pz" data-pz="${i}" aria-label="Piece ${p + 1}" style="background-image:url(${g.src});background-position:${(p % n) / (n - 1) * 100}% ${Math.floor(p / n) / (n - 1) * 100}%"></button>`).join('')}</div>`}
       <div id="puzend">${g.over ? this.endHTML() : `<p class="pnote">${plural(g.moves, 'move', 'moves')}</p>`}</div>`, { type: 'puz' });
   },
   endHTML() {
     const g = this.g;
-    return `<div class="safeend won"><b>Solved in ${plural(g.moves, 'move', 'moves')}</b><small>${g.keys ? `+${plural(g.keys, 'key', 'keys')}` : 'No keys left to pay today'}${g.own ? '. The file is yours' : ''}</small></div><div class="btns">${g.own ? '<button class="btn primary" data-pz="view">Open it</button>' : ''}<button class="btn ${g.own ? 'ghost' : 'primary'}" data-pz="again">Another</button><button class="btn ghost" data-play="home">Done</button></div>`;
+    return `<div class="safeend won"><b>Solved in ${plural(g.moves, 'move', 'moves')}</b><small>${g.keys ? `+${plural(g.keys, 'key', 'keys')}` : 'No keys this time'}${g.own ? '. The file is yours' : ''}</small></div><div class="btns">${g.own ? '<button class="btn primary" data-pz="view">Open it</button>' : ''}<button class="btn ${g.own ? 'ghost' : 'primary'}" data-pz="again">Another</button><button class="btn ghost" data-play="home">Done</button></div>`;
   },
   slide(i) {
     const g = this.g; if (!g || g.over) return;
@@ -7104,7 +7111,7 @@ const Puz = {
     const g = this.g, v = Vault.st; g.over = true;
     v.stats.puzzles = (v.stats.puzzles || 0) + 1; Vault.q('puz1'); Vault.wq('wpuz');
     if (g.own && Vault.sealed(g.it)) { v.got.puzfiles = (v.got.puzfiles || 0) + 1; Vault.unlock([g.it], 'puzzle'); }
-    g.keys = gameWin('puzzle', g.d, { 3: 2, 4: 4, 5: 7 }[g.n], `solving a ${g.n} by ${g.n} puzzle`);
+    g.keys = gameWin('puzzle', g.d, { 3: 2, 4: 4, 5: 7, 6: 10, 7: 14 }[g.n] || 4, `solving a ${g.n} by ${g.n} puzzle`);
     Sfx.play('win'); buzz('fin', false); this.render();
     const box = sheet.querySelector('.puz'); if (box) burst(box, Vault.rarity(g.it), 30);
   },
@@ -7131,14 +7138,14 @@ function gameWin(id, d, base, why, hard = true) {   // keys by difficulty; a Har
 const GAMES = [   // full: a whole-screen game, so sheets close first; diff: Easy, Normal or Hard
   { id: 'rain', icon: 'rain', name: 'Key rain', tc: '#8fb8ff', full: true, diff: true, sub: () => `${best('rainBest')}Catch keys, dodge the spiky ones.`, run: d => Rain.start('play', d),
     about: 'Catch the keys as they fall. Golden ones are worth five, spiky ones cost a heart.', dnote: d => ({ easy: 'Slower, fewer spikes.', normal: 'The usual.', hard: 'Fast, lots of spikes. Catch 30 for a Hard win.' })[d] },
-  { id: 'locks', icon: 'pick', name: 'Lock picking', tc: '#ffd666', full: true, diff: true, sub: () => `${best('lockBest', ' locks')}Tap in the gold. Every fourth lock hides a file.`, run: d => Locks.start(d),
-    about: 'Tap when the dot is in the gold. Five pins open a lock. Every fourth lock in a run hides a sealed file.', dnote: d => ({ easy: 'Slow dot, wide gold.', normal: 'The usual.', hard: 'Fast dot, thin gold. Pick 3 locks for a Hard win.' })[d] },
+  { id: 'locks', icon: 'pick', name: 'Lock picking', tc: '#ffd666', full: true, diff: true, sub: () => `${best('lockBest', ' locks')}Tap in the gold. A run of locks opens a file.`, run: d => Locks.start(d),
+    about: 'Tap when the dot is in the gold. Five pins open a lock. Pick enough in a row and a sealed file opens: four for the first today, then one more each time.', dnote: d => ({ easy: 'Slow dot, wide gold.', normal: 'The usual.', hard: 'Fast dot, thin gold. Pick 3 locks for a Hard win.' })[d] },
   { id: 'safe', icon: 'safe', name: 'Safe cracker', tc: '#5fd6a8', diff: true, sub: () => 'Work out the code in as few tries as you can.', run: d => Safe.open(d),
-    about: 'Guess the code. A gold peg means a right symbol in the right spot, a silver one a right symbol in the wrong spot. Fewer tries pay more.', dnote: d => ({ easy: '4 symbols out of 5, 10 tries.', normal: '4 symbols out of 6, 8 tries.', hard: '5 symbols out of 7, 8 tries. A cracked Hard safe holds a sealed file too.' })[d] },
+    about: 'Guess the code. A gold peg means a right symbol in the right spot, a silver one a right symbol in the wrong spot. Fewer tries pay more.', dnote: d => ({ easy: '4 symbols out of 5, 10 tries.', normal: '4 symbols out of 6, 8 tries.', hard: `5 symbols out of 7, 8 tries. A Hard safe holds a sealed file if you crack it in ${plural(Safe.fileTries(), 'try', 'tries')} or fewer. Each file today needs one fewer.` })[d] },
   { id: 'memory', icon: 'copies', name: 'Memory', tc: '#ff9fc8', diff: true, sub: () => 'Match every pair. Fewer flips pay more.', run: d => Mem.open(d),
     about: 'Flip two cards at a time and find every pair. The fewer flips it takes, the more it pays.', dnote: d => ({ easy: '6 pairs.', normal: '8 pairs.', hard: '10 pairs, and only 26 flips.' })[d] },
   { id: 'puzzle', icon: 'puzzle', name: 'Puzzle', tc: '#b98cff', diff: true, sub: () => 'Slide a sealed file back together and it’s yours.', run: d => Puz.open(d),
-    about: 'Slide the pieces back into place. The picture is a sealed file, blurred until it’s whole. Solve it and it’s yours, up to three a day.', dnote: d => ({ easy: '3 by 3.', normal: '4 by 4.', hard: '5 by 5.' })[d] },
+    about: 'Slide the pieces back into place. The picture is a sealed file, blurred until it’s whole. Solve it and it’s yours. Every third one today is a size bigger.', dnote: d => { const n = Math.max(PUZ[d], Puz.min()); return `${n} by ${n}${n > PUZ[d] ? ', bigger since you’ve solved a few today' : ''}.`; } },
   { id: 'wheel', icon: 'wheel', name: 'Lucky wheel', sub: () => Vault.on() && Vault.st.spins ? `${plural(Vault.st.spins, 'spin', 'spins')} ready.` : 'Keys, unlocks and packs.', run: () => Wheel.open() },
   { id: 'scratch', icon: 'ticket', name: 'Scratch cards', sub: () => 'Scratch the foil off a sealed file.', run: () => Scratch.open() },
 ];

@@ -773,6 +773,36 @@ html.starry { background: var(--night); }
 .stash .stbar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ffcf4d, #ffe9a3); }
 .stash.t4 { border-color: rgba(255, 207, 77, .55); box-shadow: 0 0 22px rgba(255, 207, 77, .18); }
 .vnote { margin: 8px 6px 0; color: var(--mist); font-size: 12.5px; line-height: 1.4; }
+/* picking several */
+.tile.picked::after { content: ''; position: absolute; inset: 0; z-index: 4; border-radius: inherit; background: rgba(var(--acc-rgb, 120, 160, 255), .22); box-shadow: inset 0 0 0 3px var(--acc); pointer-events: none; }
+.tile.picked { transform: scale(.94); transition: transform .15s; }
+body.selecting .tile:not(.picked) { transition: transform .15s; }
+#selbar { position: fixed; left: 50%; bottom: calc(var(--bot) + 84px); z-index: 25; display: flex; align-items: center; gap: 6px; width: min(calc(100% - 20px), 520px); padding: 7px 8px; transform: translateX(-50%); border: 1px solid var(--gl-brd); border-radius: 24px; background: color-mix(in srgb, var(--dusk) 88%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+#selbar b { flex: 1; min-width: 0; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+#selbar .btn { flex: none; width: auto; height: 40px; margin: 0; padding: 0 12px; font-size: 14px; }
+@media (max-width: 400px) { #selbar .btn { padding: 0 9px; font-size: 13px; } #selbar .btn[data-sel="all"] { display: none; } }
+/* the feed */
+#feed { position: fixed; inset: 0; z-index: 22; background: #000; color: #fff; }
+#feed .fdsc { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
+#feed .fdsc::-webkit-scrollbar { display: none; }
+.fds { position: relative; display: grid; place-items: center; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.fds img, .fds video { width: 100%; height: 100%; object-fit: contain; }
+.fdtop { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--top) + 6px) 8px 18px; background: linear-gradient(rgba(0, 0, 0, .55), transparent); color: #fff; pointer-events: none; }
+.fdtop > * { pointer-events: auto; } .fdtop .ib { color: #fff; } .fdtop b { font-size: 16px; }
+.fdrail { position: absolute; right: 10px; bottom: calc(var(--bot) + 96px); z-index: 2; display: flex; flex-direction: column; gap: 14px; }
+.fdb { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border-radius: 50%; background: rgba(0, 0, 0, .38); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.fdb .i { width: 26px; height: 26px; } .fdb.on { color: #ff5f8f; } .fdb.fav.on { color: #ffd666; }
+.fdcap { position: absolute; left: 14px; right: 84px; bottom: calc(var(--bot) + 26px); z-index: 2; display: flex; flex-direction: column; gap: 3px; text-shadow: 0 1px 5px rgba(0, 0, 0, .85); }
+.fdcap b { overflow: hidden; font-size: 17px; text-overflow: ellipsis; white-space: nowrap; } .fdcap small { color: var(--rc); font-size: 13px; font-weight: 600; }
+.fdbar { position: absolute; left: 0; right: 0; bottom: var(--bot); z-index: 2; height: 3px; background: rgba(255, 255, 255, .22); }
+.fdbar i { display: block; width: 0; height: 100%; background: #fff; }
+.fdpause { position: absolute; z-index: 2; display: none; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: rgba(0, 0, 0, .45); pointer-events: none; }
+.fdpause .i { width: 34px; height: 34px; color: #fff; }
+.fds.paused .fdpause { display: grid; }
+.fdheart { position: absolute; z-index: 4; width: 104px; height: 104px; margin: -52px 0 0 -52px; color: #ff5f8f; pointer-events: none; animation: fdheart .85s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.fdheart .i { width: 100%; height: 100%; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .5)); }
+@keyframes fdheart { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 25% { transform: scale(1.1) rotate(4deg); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(1) translateY(-60px); opacity: 0; } }
+.game.feedc { width: 100%; margin: 14px 0 0; --tc: #ff7aa8; }
 /* how hard */
 .seg.diffs { margin-top: 14px; }
 .seg.diffs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 54px; line-height: 1.15; }
@@ -1350,6 +1380,8 @@ html[data-glass="on"] #nav, html:not([data-glass="off"]) #nav { width: min(calc(
 <div id="care" hidden role="status"><p id="careText"></p><div class="btns"><button class="btn primary" id="careYes" type="button"></button><button class="btn ghost" id="careNo" type="button"></button></div></div>
 <div id="more" role="menu" aria-label="More" hidden>
   <button role="menuitem" id="badd" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add files</button>
+  <button role="menuitem" id="bfeed"><svg class="i" aria-hidden="true"><use href="#i-video"/></svg>Feed</button>
+  <button role="menuitem" id="bselect"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Select</button>
   <button role="menuitem" id="bslides"><svg class="i" aria-hidden="true"><use href="#i-slides"/></svg>Slideshow</button>
   <button role="menuitem" id="bshuffle"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg>Shuffle</button>
   <button role="menuitem" id="bsort"><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg>Sort</button>
@@ -2062,8 +2094,9 @@ function tileHTML(it) {
   const cnt = m.fin || m.ast ? `<span class="cnt">${m.fin ? `<span class="fin">${cIcon('fin', true)}${m.fin}</span>` : ''}${m.ast ? `<span class="ast">${cIcon('ast', true)}${m.ast}</span>` : ''}</span>` : '';
   const marks = m.like || m.fav || cnt ? `<span class="marks">${m.like ? `<span class="heart">${cIcon('like', true)}</span>` : ''}${m.fav ? `<span class="star">${cIcon('fav', true)}</span>` : ''}${cnt}</span>` : '';
   const src = tileSrc(it);
-  if (Vault.sealed(it)) { const r = Vault.rarity(it); return `<button class="tile sealed r-${r}" data-id="${it.id}" aria-label="Sealed ${RARITY[r].name.toLowerCase()} file. Tap to unlock"><img alt=""${src ? ` src="${esc(src)}" class="on"` : ''} draggable="false"><span class="seal">${icon('lock')}<small>${RARITY[r].name}</small></span></button>`; }
-  return `<button class="tile${held(it, true) ? ' wait' : S.v.rring ? ` rr r-${Vault.rarity(it)}` : ''}" data-id="${it.id}" aria-label="${esc(tileLabel(it))}"><img alt=""${src ? ` src="${esc(src)}" class="on"` : ''} draggable="false">${it.thumbFail ? `<span class="ph">${icon(it.kind === 'video' ? 'video' : 'image')}</span>` : ''}${kind}${marks}</button>`;
+  const pk = Sel.on && Sel.ids.has(it.id) ? ' picked' : '';
+  if (Vault.sealed(it)) { const r = Vault.rarity(it); return `<button class="tile sealed r-${r}${pk}" data-id="${it.id}" aria-label="Sealed ${RARITY[r].name.toLowerCase()} file. Tap to unlock"><img alt=""${src ? ` src="${esc(src)}" class="on"` : ''} draggable="false"><span class="seal">${icon('lock')}<small>${RARITY[r].name}</small></span></button>`; }
+  return `<button class="tile${held(it, true) ? ' wait' : S.v.rring ? ` rr r-${Vault.rarity(it)}` : ''}${pk}" data-id="${it.id}" aria-label="${esc(tileLabel(it))}"><img alt=""${src ? ` src="${esc(src)}" class="on"` : ''} draggable="false">${it.thumbFail ? `<span class="ph">${icon(it.kind === 'video' ? 'video' : 'image')}</span>` : ''}${kind}${marks}</button>`;
 }
 function refreshTile(it) {
   const el = tileEl(it); if (!el) return;
@@ -2932,6 +2965,8 @@ function ssStop() {
 }
 function wake(on) { Awake.set('ss', on); }   // keep the screen on while a slideshow plays
 $('#bslides').onclick = () => ssSheet(false);
+$('#bfeed').onclick = () => { closeMenuNow(); Feed.sheet(); };
+$('#bselect').onclick = () => { closeMenuNow(); if (view.tab === 'home') setTab('gallery'); Sel.start(); toast('Tap files to pick them'); };
 $('#vss').onclick = () => { if (SS.on) ssPause(!SS.paused); else ssSheet(true); };
 $('#vstop').onclick = () => ssStop();
 
@@ -3512,6 +3547,7 @@ function fileMenu(it) {
       ${it.kind === 'video' ? `<button class="cell" data-fm="irl"><span class="ci" style="--cc:#e07a5f">${icon('video')}</span><span class="lbl">${it.irl ? 'Move out of IRL' : 'Move to IRL'}${sub(IRL.why(it))}</span></button>` : ''}
       ${it.kind === 'video' && (o === true || o === false) ? `<button class="cell" data-fm="irl-auto"><span class="ci" style="--cc:#7a8bb5">${icon('reset')}</span><span class="lbl">Let the app decide${sub(IRL.auto(it) ? 'It would put this in IRL' : 'It would keep this with everything else')}</span></button>` : ''}
       <button class="cell" data-fm="tag"><span class="ci" style="--cc:#5b8def">${icon('tag')}</span><span class="lbl">Add a tag${sub(mine.length ? `Yours: ${mine.map(pretty).join(', ')}` : 'Pick one you have, or make a new one')}</span></button>
+      <button class="cell" data-fm="select"><span class="ci" style="--cc:#5fb98a">${icon('check')}</span><span class="lbl">Select${sub('Pick more files and move them together')}</span></button>
       <button class="cell" data-fm="info"><span class="ci" style="--cc:#3fa7d6">${icon('info')}</span><span class="lbl">Post info</span></button>
     </div>
     ${mine.length ? `<p class="sh">Your tags</p><div class="tags fmtags">${mine.map(t => `<button class="tg mine ${UTag.type(t)}" data-fm="untag" data-t="${esc(t)}" aria-label="Remove ${esc(pretty(t))}">${esc(pretty(t))}${icon('x', 'i')}</button>`).join('')}</div>` : ''}`, { type: 'file', it });
@@ -3549,6 +3585,7 @@ sheet.addEventListener('click', e => {
     case 'tag': tagSheet(it); break;
     case 'back': fileMenu(it); break;
     case 'info': openInfo(it); break;
+    case 'select': closeAll(); if (Feed.on) Feed.stop(); setTimeout(() => Sel.start(it), 280); break;
     case 'untag': UTag.remove(it, b.dataset.t); Sfx.play('unpick'); toast(`Removed ${pretty(b.dataset.t)}`); fileMenu(it); break;
     case 'pick': if (UTag.add(it, b.dataset.t)) { Sfx.play('pick'); toast(`Tagged ${pretty(b.dataset.t)}`); if (it.hidden) { closeAll(); return; } fileMenu(it); } break;
     case 'new': { const v = ($('#tagq') || {}).value || ''; if (UTag.add(it, v, b.dataset.ty)) { Sfx.play('save'); toast(`Made ${pretty(UTag.norm(v))}. It’s in Groups now`); if (it.hidden) { closeAll(); return; } fileMenu(it); } break; }
@@ -4248,7 +4285,7 @@ $('#bshuffle').onclick = () => {
   main.addEventListener('pointerdown', e => {
     const el = e.target.closest('.tile, .hcard[data-hid]'); if (!el || e.button > 0) return;
     x = e.clientX; y = e.clientY; stop();
-    t = setTimeout(() => { const it = byId.get(+(el.dataset.id || el.dataset.hid)); if (!it) return; main.dataset.lp = Date.now(); buzz('hold'); fileMenu(it); }, 520);
+    t = setTimeout(() => { const it = byId.get(+(el.dataset.id || el.dataset.hid)); if (!it) return; main.dataset.lp = Date.now(); buzz('hold'); if (Sel.on) Sel.toggle(it); else fileMenu(it); }, 520);
   });
   main.addEventListener('pointermove', e => { if (Math.abs(e.clientX - x) > 10 || Math.abs(e.clientY - y) > 10) stop(); });
   for (const ev of ['pointerup', 'pointercancel', 'scroll']) main.addEventListener(ev, stop, { passive: true });
@@ -4257,6 +4294,7 @@ $('#bshuffle').onclick = () => {
 })();
 main.addEventListener('click', e => {
   if (Date.now() - (+main.dataset.lp || 0) < 700) { main.dataset.lp = 0; e.preventDefault(); e.stopPropagation(); return; }
+  if (Sel.on) { const t = e.target.closest('.tile, .hcard[data-hid]'); if (t) { e.preventDefault(); e.stopPropagation(); const it = byId.get(+(t.dataset.id || t.dataset.hid)); if (it) Sel.toggle(it); return; } }
   const gm = e.target.closest('[data-gmore]'); if (gm) { view.gopen.add(gm.dataset.gmore); render(); return; }
   const hc = e.target.closest('[data-row]'); if (hc && view.home) { const l = view.home.rows[hc.dataset.row]; if (l && l[+hc.dataset.i]) openViewer(l, +hc.dataset.i); return; }
   const sc = e.target.closest('[data-smart]'); if (sc) { openGroup(null, null, sc.dataset.smart); return; }
@@ -4436,6 +4474,8 @@ addEventListener('keydown', e => {
   if (Locks.on) { if (e.key === 'Escape') Locks.close(); else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); Locks.tap(); } return; }
   if (Rain.on) { if (e.key === 'Escape') Rain.close(); return; }
   if (sheetOpen) { if (e.key === 'Escape') closeSheet(); return; }
+  if (Feed.on && !V.open) { if (e.key === 'Escape') Feed.close(); else if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); Feed.go(1); } else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); Feed.go(-1); } else if (e.key === 'l') Feed.like(Feed.i); return; }
+  if (Sel.on && e.key === 'Escape') { Sel.close(); return; }
   if (!V.open) return;
   if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
@@ -7147,6 +7187,163 @@ sheet.addEventListener('click', e => {
   else Puz.slide(+a);
 }, true);
 
+/* ---------- picking several files at once ---------- */
+const Sel = {
+  on: false, ids: new Set(), layer: null,
+  start(it) {
+    main.dataset.lp = 0;   // the press that opened the menu shouldn't eat the next tap
+    if (!this.on) { this.on = true; document.body.classList.add('selecting'); this.layer = () => this.stop(); pushLayer(this.layer); }
+    if (it) { this.ids.add(it.id); refreshTile(it); }
+    this.bar();
+  },
+  toggle(it) { if (this.ids.has(it.id)) this.ids.delete(it.id); else this.ids.add(it.id); refreshTile(it); Sfx.play('tap'); this.bar(); },
+  list() { return [...this.ids].map(id => byId.get(id)).filter(it => it && !it.hidden); },
+  bar() {
+    let b = $('#selbar');
+    if (!b) { b = document.createElement('div'); b.id = 'selbar'; b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', 'Selected files'); document.body.append(b); b.addEventListener('click', e => { const x = e.target.closest('[data-sel]'); if (x && !x.disabled) this.act(x.dataset.sel); }); }
+    const l = this.list(), vids = l.filter(it => it.kind === 'video'), inIrl = vids.filter(it => it.irl).length;
+    b.innerHTML = `<button class="ib" data-sel="cancel" aria-label="Stop selecting">${icon('x')}</button><b>${l.length ? `${l.length} picked` : 'Tap files'}</b>
+      <button class="btn ghost" data-sel="all">All</button><button class="btn primary" data-sel="irl"${vids.length > inIrl ? '' : ' disabled'}>To IRL</button><button class="btn ghost" data-sel="out"${inIrl ? '' : ' disabled'}>Out of IRL</button>`;
+  },
+  act(a) {
+    if (a === 'cancel') { this.close(); return; }
+    if (a === 'all') { for (const it of view.list) this.ids.add(it.id); render(); this.bar(); return; }
+    const l = this.list(), vids = l.filter(it => it.kind === 'video'), pics = l.length - vids.length;
+    if (a === 'irl') { const m = vids.filter(it => !it.irl); for (const it of m) setMeta(it, { irl: true }); toast(`Moved ${plural(m.length, 'video', 'videos')} to IRL${pics ? `. ${plural(pics, 'picture', 'pictures')} can’t go in IRL, so they stayed` : ''}`); }
+    if (a === 'out') { const m = vids.filter(it => it.irl); for (const it of m) setMeta(it, { irl: false }); toast(`Moved ${plural(m.length, 'video', 'videos')} out of IRL`); }
+    Sfx.play('pick'); this.close();
+  },
+  close() { if (Layers[Layers.length - 1] === this.layer) popLayer(1); else this.stop(); },
+  stop() {
+    if (!this.on) return;
+    this.on = false; const ids = [...this.ids]; this.ids.clear(); document.body.classList.remove('selecting');
+    const b = $('#selbar'); if (b) b.remove();
+    for (const id of ids) { const it = byId.get(id); if (it) refreshTile(it); }
+  },
+};
+
+/* ---------- Feed: swipe up through your files, one at a time ---------- */
+const FEEDK = [['images', 'Images'], ['videos', 'Videos'], ['mixed', 'Mixed']];
+const Feed = {
+  on: false, el: null, sc: null, list: [], rest: [], i: -1, mode: 'mixed', layer: null, urls: new Map(), io: null, tapT: 0, tapTimer: 0, tick: 0,
+  pool(mode) {
+    const base = view.kind === 'irl' ? items.filter(it => it.irl && !it.hidden && !held(it) && !held(it, true) && !Vault.sealed(it)) : playPool();
+    return base.filter(it => !Week.away(it) && (mode === 'mixed' || (mode === 'videos' ? it.kind === 'video' : it.kind !== 'video')));
+  },
+  muted: () => !!LS.get('feedMute', false),
+  sheet() {
+    const m = LS.get('feedMode', 'mixed');
+    openSheet(`<h3>Feed</h3><p class="pnote">Swipe up for the next one. Videos play on their own and loop. Tap to pause, double-tap to like.${view.kind === 'irl' ? ' You’re on IRL, so it shows IRL videos.' : ''}</p>
+      <div class="seg diffs" role="group" aria-label="What to show">${FEEDK.map(([k, l]) => `<button data-fd="mode" data-v="${k}" aria-pressed="${k === m}">${l}<small>${this.pool(k).length}</small></button>`).join('')}</div>
+      <div class="btns"><button class="btn primary" data-fd="go">Start</button></div>`, { type: 'feed' });
+  },
+  start(mode) {
+    LS.set('feedMode', mode);
+    const l = shuffled(this.pool(mode));
+    if (!l.length) { toast(mode === 'images' ? 'No open images to show' : mode === 'videos' ? 'No open videos to show' : 'Nothing open to show'); return; }
+    const go = () => this.open(l, mode);
+    if (sheetOpen || V.open) { closeAll(); setTimeout(go, 260); } else go();
+  },
+  open(l, mode) {
+    if (this.on) this.stop();
+    this.on = true; this.mode = mode; this.list = l.slice(0, 150); this.rest = l.slice(150); this.i = -1;
+    const el = document.createElement('div'); el.id = 'feed'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Feed');
+    el.innerHTML = `<div class="fdtop"><button class="ib" data-fd="x" aria-label="Close the feed">${icon('back')}</button><b>${FEEDK.find(x => x[0] === mode)[1]}</b><button class="ib" data-fd="snd" aria-label="${this.muted() ? 'Turn sound on' : 'Turn sound off'}">${icon(this.muted() ? 'mute' : 'vol')}</button></div><div class="fdsc"></div>`;
+    document.body.append(el); this.el = el; this.sc = el.querySelector('.fdsc');
+    this.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && e.intersectionRatio >= .6) this.active(+e.target.dataset.k); }, { root: this.sc, threshold: [.6] });
+    this.append(this.list);
+    el.addEventListener('click', e => this.click(e));
+    this.layer = () => this.stop(); pushLayer(this.layer);
+    this.tick = setInterval(() => { if (Rest.open || document.hidden) this.pauseAll(); if (Rest.open) this.close(); }, 1000);
+    this.sc.tabIndex = -1; this.sc.focus({ preventScroll: true });
+    setTimeout(() => this.active(0), 30);
+    Sfx.play('deal');
+  },
+  append(l) {
+    const n0 = this.sc.children.length;
+    this.sc.insertAdjacentHTML('beforeend', l.map((_, j) => `<section class="fds" data-k="${n0 + j}"></section>`).join(''));
+    for (let k = n0; k < this.sc.children.length; k++) this.io.observe(this.sc.children[k]);
+  },
+  src(it) { if (it.doc) return mediaURL(it); let u = this.urls.get(it.id); if (!u) { u = URL.createObjectURL(it.file); this.urls.set(it.id, u); } return u; },
+  fill(k) {
+    const s = this.sc.children[k], it = this.list[k]; if (!s || !it || s.dataset.f) return;
+    s.dataset.f = '1';
+    const m = M(it), r = Vault.rarity(it);
+    s.innerHTML = `${it.kind === 'video' ? `<video playsinline loop preload="metadata" src="${esc(this.src(it))}"></video><span class="fdpause">${icon('play', 'i f')}</span><div class="fdbar"><i></i></div>` : `<img alt="" decoding="async" src="${esc(this.src(it))}">`}
+      <div class="fdrail"><button class="fdb${m.like ? ' on' : ''}" data-fd="like" aria-label="Like">${icon('heart', m.like ? 'i f' : 'i')}</button><button class="fdb fav${m.fav ? ' on' : ''}" data-fd="fav" aria-label="Favorite">${icon('star', m.fav ? 'i f' : 'i')}</button><button class="fdb" data-fd="more" aria-label="More for this file">${icon('more')}</button></div>
+      <div class="fdcap r-${r}"><b>${esc(cardTitle(it))}</b><small>${STARS(r)} ${RARITY[r].name}${it.kind === 'video' && it.dur ? `, ${fmtT(it.dur)}` : ''}</small></div>`;
+    const v = s.querySelector('video');
+    if (v) { v.muted = this.muted(); v.addEventListener('timeupdate', () => { const b = s.querySelector('.fdbar i'); if (b && v.duration) b.style.width = (v.currentTime / v.duration * 100).toFixed(2) + '%'; }); }
+  },
+  empty(k) {
+    const s = this.sc.children[k], it = this.list[k]; if (!s || !s.dataset.f) return;
+    const v = s.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+    s.innerHTML = ''; delete s.dataset.f; s.classList.remove('paused');
+    if (it && this.urls.has(it.id)) { URL.revokeObjectURL(this.urls.get(it.id)); this.urls.delete(it.id); }
+  },
+  pauseAll() { if (this.sc) for (const v of this.sc.querySelectorAll('video')) v.pause(); },
+  active(k) {
+    if (!this.on || k === this.i) return; this.i = k;
+    for (let j = 0; j < this.sc.children.length; j++) { if (Math.abs(j - k) <= 2) this.fill(j); else if (this.sc.children[j].dataset.f) this.empty(j); }
+    const s = this.sc.children[k];
+    for (const v of this.sc.querySelectorAll('video')) if (v.closest('.fds') !== s) v.pause();
+    const v = s && s.querySelector('video');
+    if (v) { s.classList.remove('paused'); v.muted = this.muted(); v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); }
+    const it = this.list[k]; if (it) Vault.viewed(it);
+    if (k >= this.list.length - 4) this.more();
+  },
+  more() {
+    let add = this.rest.splice(0, 100);
+    if (!add.length) add = shuffled(this.pool(this.mode)).slice(0, 100);
+    if (!add.length) return;
+    this.list.push(...add); this.append(add);
+  },
+  go(d) { const s = this.sc.children[Math.max(0, Math.min(this.sc.children.length - 1, this.i + d))]; if (s) s.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); },
+  click(e) {
+    const b = e.target.closest('[data-fd]');
+    if (b) {
+      const it = this.list[this.i];
+      switch (b.dataset.fd) {
+        case 'x': this.close(); break;
+        case 'snd': { LS.set('feedMute', !this.muted()); const m = this.muted(); for (const v of this.sc.querySelectorAll('video')) v.muted = m; b.innerHTML = icon(m ? 'mute' : 'vol'); b.setAttribute('aria-label', m ? 'Turn sound on' : 'Turn sound off'); break; }
+        case 'like': this.like(this.i); break;
+        case 'fav': if (it) { const on = !M(it).fav; setMeta(it, { fav: on ? Date.now() : 0 }); b.classList.toggle('on', on); b.innerHTML = icon('star', on ? 'i f' : 'i'); Sfx.play(on ? 'fav' : 'unpick'); } break;
+        case 'more': if (it) { this.pauseAll(); fileMenu(it); } break;
+      }
+      return;
+    }
+    const s = e.target.closest('.fds'); if (!s) return;
+    const now = Date.now();
+    if (now - this.tapT < 300) { clearTimeout(this.tapTimer); this.tapT = 0; this.like(+s.dataset.k, true, e); return; }
+    this.tapT = now;
+    this.tapTimer = setTimeout(() => { const v = s.querySelector('video'); if (!v) return; if (v.paused) v.play().catch(() => {}); else v.pause(); s.classList.toggle('paused', v.paused); }, 300);
+  },
+  like(k, onlyOn, e) {
+    const it = this.list[k], s = this.sc.children[k]; if (!it || !s) return;
+    const was = !!M(it).like;
+    if (!(onlyOn && was)) setMeta(it, { like: was ? 0 : Date.now() });
+    const on = onlyOn ? true : !was, b = s.querySelector('[data-fd="like"]');
+    if (b) { b.classList.toggle('on', on); b.innerHTML = icon('heart', on ? 'i f' : 'i'); }
+    Sfx.play(on ? 'fav' : 'unpick'); if (on) buzz('tick', false);
+    if (on && e && !reduced) { const h = document.createElement('span'); h.className = 'fdheart'; h.innerHTML = icon('heart', 'i f'); const r = s.getBoundingClientRect(); h.style.left = (e.clientX - r.left) + 'px'; h.style.top = (e.clientY - r.top) + 'px'; s.append(h); setTimeout(() => h.remove(), 900); }
+  },
+  close() { if (Layers[Layers.length - 1] === this.layer) popLayer(1); else this.stop(); },
+  stop() {
+    if (!this.on) return;
+    this.on = false; clearInterval(this.tick); clearTimeout(this.tapTimer);
+    if (this.io) this.io.disconnect();
+    for (let k = 0; k < this.sc.children.length; k++) this.empty(k);
+    for (const u of this.urls.values()) URL.revokeObjectURL(u); this.urls.clear();
+    this.el.remove(); this.el = null; this.sc = null;
+  },
+};
+sheet.addEventListener('click', e => {
+  const b = e.target.closest('[data-fd]'); if (!b || !sheetCtx || sheetCtx.type !== 'feed') return;
+  e.stopPropagation();
+  if (b.dataset.fd === 'mode') { LS.set('feedMode', b.dataset.v); Sfx.play('tap'); Feed.sheet(); }
+  else if (b.dataset.fd === 'go') Feed.start(LS.get('feedMode', 'mixed'));
+}, true);
+
 /* ---------- Play: the games that pay keys ---------- */
 const best = (k, l = '') => { const b = +LS.get(k, 0) || 0; return b ? `Best: ${b}${l}. ` : ''; };
 const DIFF = { easy: { name: 'Easy', pay: 1 }, normal: { name: 'Normal', pay: 1.6 }, hard: { name: 'Hard', pay: 2.5 } };   // harder pays more
@@ -7187,6 +7384,7 @@ const Play = {
     this.g = null;
     const host = Cut.pick(1), on = Vault.on();
     this.sheet(`<div class="phead">${host ? `<img class="phost" alt="" src="${host.url}">` : ''}<div><h3>Play</h3><p class="pnote">${on ? `Games that pay keys. You have ${plural(Vault.st.keys, 'key', 'keys')}.` : 'Games that pay keys. Turn on the Vault to start earning.'}</p></div></div>
+      <button class="game feedc" data-play="feed">${icon('video')}<b>Feed</b><small>Swipe up through your files, TikTok style. Images, videos or both.</small></button>
       <div class="games">${GAMES.map(g => `<button class="game" data-play="game" data-g="${g.id}">${icon(g.icon)}<b>${esc(g.name)}</b><small>${esc(g.sub())}</small></button>`).join('')}
         <button class="game small" data-play="surprise">${icon('sparkle')}<b>Surprise me</b><small>Straight to a random file.</small></button>
       </div>`);
@@ -7225,6 +7423,7 @@ const Play = {
       case 'diff': LS.set('diff-' + el.dataset.g, el.dataset.v); Sfx.play('tap'); this.setup(el.dataset.g); break;
       case 'go': this.start(el.dataset.g, true, true); break;
       case 'surprise': this.surprise(); break;
+      case 'feed': Feed.sheet(); break;
     }
   },
 };
